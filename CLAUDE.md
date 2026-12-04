@@ -53,7 +53,13 @@ Lengo: mfumo wa daraja la juu (premium), mobile-first, ukurasa wa mgeni ufunguke
 ## 📁 Muundo wa project
 ```
 config/          # settings.py (zote kutoka env), urls.py, wsgi/asgi
-apps/core/       # vitu vya jumla: /healthz (app + DB)
+apps/core/       # SiteSettings (singleton), Theme, picha->WebP, kinga ya RLS ya Supabase, /healthz
+apps/hotels/     # Hotel: qr_token (URL ya QR) + ref_code (ZAD-H001) visivyobadilika, asilimia ya gawio
+apps/catalog/    # Category (huduma 8) + Experience (huduma ndogo, mfano Safari Blue)
+apps/analytics/  # ScanEvent, BookClick (visitor_hash ya kila siku, is_bot)
+apps/bookings/   # Booking iliyothibitishwa + gawio (asilimia inanakiliwa wakati wa kuhifadhi)
+apps/guest/      # kurasa za wageni (/, /h/<token>, /go/...)
+apps/portal/     # portal ya mteja
 templates/       # templates za pamoja (base layouts)
 static/          # CSS/JS/fonts za chanzo (collectstatic -> staticfiles/)
 .env.example     # orodha ya env vars; nakili kuwa .env
@@ -93,6 +99,10 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - Takwimu zinaonyesha scan zote na wageni halisi (unique kwa siku) na zinachuja bots, kwa sababu takwimu zinatumika kugawa pesa.
 - Link ya siri ya ripoti kwa kila hoteli ni hiari (haijaamuliwa kama ni ya ziada au ndani ya invoice).
 - Hakuna homepage/website kubwa: landing page ya kuuza moja kwa moja tu, kwa sababu mteja ameomba hivyo.
+- QR inatumia `qr_token` ya nasibu (herufi 8) na WhatsApp inatumia `ref_code` (ZAD-H001); vyote haviwezi kubadilishwa, kwa sababu QR zilizochapishwa na ripoti za gawio lazima zibaki sahihi.
+- Baada ya kila migrate, RLS inawashwa na ruhusa za `anon`/`authenticated` zinaondolewa kwenye tables zote za `public` (apps/core/supabase.py), kwa sababu Supabase inafungua public schema kupitia Data API.
+- Kurasa za wageni zinawekwa kwenye cache; `SiteSettings.content_version` inaongezwa kila maudhui yakibadilika, ili cache ibatilike bila Redis.
+- Picha zote zinabadilishwa kuwa WebP (1600 + 720) wakati wa kupakia.
 - Django 5.2 LTS badala ya 6.x, kwa sababu ina support ndefu (hadi 2028) kwa mfumo utakaokabidhiwa mteja.
 - Picha: Unsplash/Pexels tu (leseni huru) hadi mteja atume zake.
 - Hoteli zote zinaanza na theme moja, lakini kila hoteli inaweza kupewa theme yake baadaye.
@@ -108,6 +118,7 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 ## ✅ Hali ilivyo sasa
 Imekamilika:
 - Mahitaji, invoice, majibu ya maswali 12 na voice note ya mteja yamechambuliwa; stack imeamuliwa.
+- Models + migrations (core, hotels, catalog, analytics, bookings), tests za codes, gawio, picha na kinga ya RLS (imejaribiwa kwa roles za anon/authenticated).
 - Scaffold ya Django: settings kutoka env, Supabase DB (pamoja na pooler) na Storage, WhiteNoise, security headers, `/healthz` + tests. Imethibitishwa: tests, `check --deploy`, gunicorn.
 
 Inaendelea:
@@ -117,11 +128,10 @@ Inaendelea:
 - Hakuna bado.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. Models: Hotel (code ya kudumu, asilimia ya gawio), Theme, ServiceCategory, Service, ScanEvent, BookClick, ConfirmedBooking.
-2. Landing page ya mgeni (premium, <1s) na hoteli za mfano.
-3. Portal: hoteli + QR (kutengeneza/kupakua), huduma, theme, picha.
-4. Dashboard ya takwimu + ripoti ya gawio ya mwezi + Excel export.
-5. Ukaguzi wa kasi (Lighthouse) na deploy.
-6. Bado zinasubiriwa: orodha ya hoteli 20, picha halisi, funguo za Supabase (kwenye .env/secrets, sio chat), uamuzi wa hosting.
+1. Landing page ya mgeni (premium, <1s) na hoteli za mfano.
+2. Portal: hoteli + QR (kutengeneza/kupakua), huduma, theme, picha.
+3. Dashboard ya takwimu + ripoti ya gawio ya mwezi + Excel export.
+4. Ukaguzi wa kasi (Lighthouse) na deploy.
+5. Bado zinasubiriwa: orodha ya hoteli 20, picha halisi, funguo za Supabase (kwenye .env/secrets, sio chat), uamuzi wa hosting.
 
 Ilisasishwa mwisho: 2026-12-04
