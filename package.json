@@ -1,0 +1,14 @@
+{
+  "name": "zanzibar-after-dark",
+  "private": true,
+  "description": "Build ya CSS tu (Tailwind). Production haihitaji Node: CSS iliyocompiliwa iko static/css/.",
+  "scripts": {
+    "build": "tailwindcss -i assets/css/guest.css -o static/css/guest.css --minify && tailwindcss -i assets/css/portal.css -o static/css/portal.css --minify",
+    "watch:guest": "tailwindcss -i assets/css/guest.css -o static/css/guest.css --watch",
+    "watch:portal": "tailwindcss -i assets/css/portal.css -o static/css/portal.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

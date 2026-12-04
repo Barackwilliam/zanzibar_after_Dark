@@ -58,10 +58,14 @@ apps/hotels/     # Hotel: qr_token (URL ya QR) + ref_code (ZAD-H001) visivyobadi
 apps/catalog/    # Category (huduma 8) + Experience (huduma ndogo, mfano Safari Blue)
 apps/analytics/  # ScanEvent, BookClick (visitor_hash ya kila siku, is_bot)
 apps/bookings/   # Booking iliyothibitishwa + gawio (asilimia inanakiliwa wakati wa kuhifadhi)
-apps/guest/      # kurasa za wageni (/, /h/<token>, /go/...)
+apps/guest/      # kurasa za wageni: / (bila hoteli), /h/<token> (scan), /go/<token>/<kundi>/<huduma>/ (click -> WhatsApp)
+apps/catalog/management/commands/seed_demo.py  # maudhui ya mwanzo (huduma 8 za mteja) + hoteli 3 za mfano
+apps/catalog/demo_images/  # picha za mfano (Unsplash, leseni huru) mpaka mteja atume zake
 apps/portal/     # portal ya mteja
-templates/       # templates za pamoja (base layouts)
-static/          # CSS/JS/fonts za chanzo (collectstatic -> staticfiles/)
+templates/guest/ # ukurasa wa mgeni (page.html); templates/icons/ = SVG za inline
+assets/css/      # chanzo cha Tailwind (guest.css, portal.css)
+static/          # CSS iliyocompiliwa (static/css/, iko kwenye git), fonts (Outfit, OFL), brand/ (logo, icons)
+package.json     # Tailwind CLI tu (dev). Production haihitaji Node.
 .env.example     # orodha ya env vars; nakili kuwa .env
 requirements.txt # dependencies zilizofungwa (pinned)
 ```
@@ -72,6 +76,8 @@ Django admin iko `/dj-admin/` (kwa developer tu). Apps mpya ziwekwe ndani ya `ap
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp .env.example .env            # jaza SECRET_KEY; DATABASE_URL ya Postgres ya local
 .venv/bin/python manage.py migrate
+.venv/bin/python manage.py seed_demo --whatsapp 2557XXXXXXXX   # maudhui ya mwanzo
+npm install && npm run build    # baada ya kubadilisha templates/CSS (Tailwind)
 .venv/bin/python manage.py runserver
 .venv/bin/python manage.py test
 .venv/bin/python manage.py collectstatic --noinput   # production
@@ -86,6 +92,8 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`: domains, zimetenganishwa kwa koma.
 - `DATABASE_URL`: Postgres (dev local; production Supabase). Port 6543 (transaction pooler) inazima prepared statements kiotomatiki.
 - `SUPABASE_PROJECT_REF`, `SUPABASE_STORAGE_BUCKET`, `SUPABASE_STORAGE_REGION`, `SUPABASE_S3_ACCESS_KEY_ID`, `SUPABASE_S3_SECRET_ACCESS_KEY`: picha kwenye Supabase Storage. Zikiachwa wazi, picha zinakaa `media/` ya local.
+- `NUM_PROXIES`: idadi ya reverse proxies (nginx = 1) ili IP halisi ya mgeni itumike kwenye visitor_hash.
+- `WHATSAPP_NUMBER`: hiari, inatumiwa na `seed_demo` tu (namba halisi inakaa kwenye SiteSettings, sio git).
 - `SECURE_SSL_REDIRECT`, `SECURE_HSTS_SECONDS`, `LOG_LEVEL`: hiari.
 
 ## 🧭 Maamuzi muhimu
@@ -103,6 +111,9 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - Baada ya kila migrate, RLS inawashwa na ruhusa za `anon`/`authenticated` zinaondolewa kwenye tables zote za `public` (apps/core/supabase.py), kwa sababu Supabase inafungua public schema kupitia Data API.
 - Kurasa za wageni zinawekwa kwenye cache; `SiteSettings.content_version` inaongezwa kila maudhui yakibadilika, ili cache ibatilike bila Redis.
 - Picha zote zinabadilishwa kuwa WebP (1600 + 720) wakati wa kupakia.
+- Ukurasa wa mgeni: CSS yote inline (~15KB), font moja (Outfit) ya ndani yenye preload, hakuna JS; animations ni CSS tu. Kwa sababu ya lengo la kufunguka <1s.
+- HTML ya ukurasa wa mgeni inawekwa cache (LocMem, dakika 10) lakini scan inarekodiwa kila mara; DEBUG=true inazima cache hiyo.
+- Hoteli iliyozimwa: QR inaonyesha ukurasa wa kawaida (Ref WEB) na scan hazihesabiwi.
 - Django 5.2 LTS badala ya 6.x, kwa sababu ina support ndefu (hadi 2028) kwa mfumo utakaokabidhiwa mteja.
 - Picha: Unsplash/Pexels tu (leseni huru) hadi mteja atume zake.
 - Hoteli zote zinaanza na theme moja, lakini kila hoteli inaweza kupewa theme yake baadaye.
@@ -118,6 +129,7 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 ## ✅ Hali ilivyo sasa
 Imekamilika:
 - Mahitaji, invoice, majibu ya maswali 12 na voice note ya mteja yamechambuliwa; stack imeamuliwa.
+- Ukurasa wa mgeni (premium, dark, mobile-first) + kurekodi scan/click + redirect ya WhatsApp yenye `Ref`; seed ya huduma 8; tests 18. Imekaguliwa kwa screenshots (iPhone na desktop).
 - Models + migrations (core, hotels, catalog, analytics, bookings), tests za codes, gawio, picha na kinga ya RLS (imejaribiwa kwa roles za anon/authenticated).
 - Scaffold ya Django: settings kutoka env, Supabase DB (pamoja na pooler) na Storage, WhiteNoise, security headers, `/healthz` + tests. Imethibitishwa: tests, `check --deploy`, gunicorn.
 
@@ -128,10 +140,9 @@ Inaendelea:
 - Hakuna bado.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. Landing page ya mgeni (premium, <1s) na hoteli za mfano.
-2. Portal: hoteli + QR (kutengeneza/kupakua), huduma, theme, picha.
-3. Dashboard ya takwimu + ripoti ya gawio ya mwezi + Excel export.
-4. Ukaguzi wa kasi (Lighthouse) na deploy.
-5. Bado zinasubiriwa: orodha ya hoteli 20, picha halisi, funguo za Supabase (kwenye .env/secrets, sio chat), uamuzi wa hosting.
+1. Portal: hoteli + QR (kutengeneza/kupakua), huduma, theme, picha.
+2. Dashboard ya takwimu + ripoti ya gawio ya mwezi + Excel export.
+3. Ukaguzi wa kasi (Lighthouse) na deploy.
+4. Bado zinasubiriwa: orodha ya hoteli 20, picha halisi, funguo za Supabase (kwenye .env/secrets, sio chat), uamuzi wa hosting.
 
 Ilisasishwa mwisho: 2026-12-04

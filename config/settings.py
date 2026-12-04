@@ -193,6 +193,19 @@ SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 X_FRAME_OPTIONS = "DENY"
 
 
+# --- Takwimu ----------------------------------------------------------------
+# Idadi ya reverse proxies (mfano nginx = 1) zinazoaminika kwa X-Forwarded-For.
+NUM_PROXIES = int(os.environ.get("NUM_PROXIES", "0"))
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "zad",
+        "OPTIONS": {"MAX_ENTRIES": 2000},
+    }
+}
+
+
 # --- Logging ----------------------------------------------------------------
 
 LOGGING = {

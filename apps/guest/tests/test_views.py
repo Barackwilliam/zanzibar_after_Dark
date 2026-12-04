@@ -1,0 +1,105 @@
+from urllib.parse import parse_qs, urlparse
+
+from django.core.cache import cache
+from django.test import TestCase, override_settings
+
+from apps.analytics.models import BookClick, ScanEvent
+from apps.catalog.models import Category, Experience
+from apps.core.models import SiteSettings
+from apps.hotels.models import Hotel
+
+PHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
+BOT_UA = "WhatsApp/2.23.20.0"
+
+
+class GuestViewTests(TestCase):
+    def setUp(self):
+        cache.clear()
+        site = SiteSettings.load()
+        site.whatsapp_number = "255700000000"
+        site.save()
+        self.hotel = Hotel.objects.create(name="Coral Bay")
+        self.excursions = Category.objects.create(name="Zanzibar Excursions")
+        self.safari_blue = Experience.objects.create(category=self.excursions, name="Safari Blue Paradise")
+        self.transfers = Category.objects.create(name="Transfers")
+
+    def get(self, url, ua=PHONE_UA, **extra):
+        return self.client.get(url, HTTP_USER_AGENT=ua, **extra)
+
+    def test_hotel_page_shows_hotel_and_records_scan(self):
+        response = self.get(f"/h/{self.hotel.qr_token}")
+        self.assertContains(response, "Coral Bay")
+        self.assertContains(response, "Safari Blue Paradise")
+        self.assertEqual(response["Cache-Control"], "private, no-cache")
+        self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
+        scan = ScanEvent.objects.get()
+        self.assertEqual((scan.hotel, scan.device, scan.is_bot), (self.hotel, "mobile", False))
+
+    def test_same_visitor_same_day_has_same_hash(self):
+        self.get(f"/h/{self.hotel.qr_token}")
+        self.get(f"/h/{self.hotel.qr_token}")
+        self.assertEqual(ScanEvent.objects.count(), 2)
+        self.assertEqual(ScanEvent.objects.values("visitor_hash").distinct().count(), 1)
+
+    def test_bots_and_prefetch_are_flagged_or_ignored(self):
+        self.get(f"/h/{self.hotel.qr_token}", ua=BOT_UA)
+        self.assertTrue(ScanEvent.objects.get().is_bot)
+        self.get(f"/h/{self.hotel.qr_token}", HTTP_SEC_PURPOSE="prefetch")
+        self.assertEqual(ScanEvent.objects.count(), 1)
+
+    def test_unknown_token_is_404(self):
+        self.assertEqual(self.get("/h/nope1234").status_code, 404)
+
+    def test_inactive_hotel_shows_generic_page_without_scan(self):
+        self.hotel.is_active = False
+        self.hotel.save()
+        response = self.get(f"/h/{self.hotel.qr_token}")
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, "Coral Bay")
+        self.assertFalse(ScanEvent.objects.exists())
+
+    def test_book_experience_redirects_to_whatsapp_with_hotel_ref(self):
+        url = f"/go/{self.hotel.qr_token}/{self.excursions.slug}/{self.safari_blue.slug}/"
+        response = self.get(url)
+        self.assertEqual(response.status_code, 302)
+        target = urlparse(response["Location"])
+        self.assertEqual((target.netloc, target.path), ("wa.me", "/255700000000"))
+        text = parse_qs(target.query)["text"][0]
+        self.assertIn("Safari Blue Paradise (Zanzibar Excursions)", text)
+        self.assertIn("I'm staying at: Coral Bay.", text)
+        self.assertIn(f"Ref: {self.hotel.ref_code}", text)
+        click = BookClick.objects.get()
+        self.assertEqual((click.hotel, click.category, click.experience), (self.hotel, self.excursions, self.safari_blue))
+
+    def test_book_category_and_general_and_direct(self):
+        self.get(f"/go/{self.hotel.qr_token}/{self.transfers.slug}/")
+        self.get(f"/go/{self.hotel.qr_token}/")
+        response = self.get("/go/direct/transfers/")
+        self.assertIn("Ref%3A%20WEB", response["Location"])
+        labels = list(BookClick.objects.order_by("id").values_list("label", "hotel_id"))
+        self.assertEqual(labels, [("Transfers", self.hotel.pk), ("General enquiry", self.hotel.pk), ("Transfers", None)])
+
+    def test_book_unknown_category_is_404(self):
+        self.assertEqual(self.get(f"/go/{self.hotel.qr_token}/nothing/").status_code, 404)
+
+    def test_landing_page_and_robots(self):
+        self.assertContains(self.get("/"), "Zanzibar After Dark")
+        self.assertFalse(ScanEvent.objects.exists())
+        self.assertContains(self.client.get("/robots.txt"), "Disallow: /h/")
+
+    @override_settings(DEBUG=False)
+    def test_page_is_cached_and_invalidated_on_content_change(self):
+        url = f"/h/{self.hotel.qr_token}"
+        self.get(url)
+        Category.objects.filter(pk=self.transfers.pk).update(name="Airport Rides")  # bila save(): cache ibaki
+        self.assertNotContains(self.get(url), "Airport Rides")
+        self.transfers.refresh_from_db()
+        self.transfers.save()  # save() inaongeza content_version
+        self.assertContains(self.get(url), "Airport Rides")
+        self.assertEqual(ScanEvent.objects.count(), 3)
+
+    @override_settings(NUM_PROXIES=1)
+    def test_forwarded_ip_is_used_behind_proxy(self):
+        self.get(f"/h/{self.hotel.qr_token}", HTTP_X_FORWARDED_FOR="1.1.1.1", REMOTE_ADDR="10.0.0.1")
+        self.get(f"/h/{self.hotel.qr_token}", HTTP_X_FORWARDED_FOR="2.2.2.2", REMOTE_ADDR="10.0.0.1")
+        self.assertEqual(ScanEvent.objects.values("visitor_hash").distinct().count(), 2)

@@ -1,0 +1,130 @@
+{% load static guest_tags %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if hotel %}{{ hotel.name }} · {% endif %}{{ site.brand_name }}</title>
+<meta name="description" content="{{ site.intro|truncatechars:155 }}">
+<meta name="theme-color" content="{{ theme.background }}">
+<meta property="og:title" content="{{ site.brand_name }}{% if hotel %} · {{ hotel.name }}{% endif %}">
+<meta property="og:description" content="{{ site.intro|truncatechars:155 }}">
+{% if theme.hero_image %}<meta property="og:image" content="{{ theme.hero_image_small.url }}">{% endif %}
+<link rel="icon" href="{% static 'brand/favicon.ico' %}" sizes="any">
+<link rel="apple-touch-icon" href="{% static 'brand/apple-touch-icon.png' %}">
+<link rel="preload" href="{% static 'fonts/outfit-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+{% if theme.hero_image %}<link rel="preload" as="image" imagesrcset="{{ theme.hero_image_small.url }} 720w, {{ theme.hero_image.url }} 1600w" imagesizes="100vw" fetchpriority="high">{% endif %}
+<style>
+@font-face{font-family:"Outfit";font-style:normal;font-weight:300 700;font-display:swap;src:url("{% static 'fonts/outfit-latin.woff2' %}") format("woff2")}
+:root{--bg:{{ theme.background }};--surface:{{ theme.surface }};--accent:{{ theme.accent }};--accent-2:{{ theme.accent_2 }};--text:{{ theme.text }};--muted:{{ theme.muted }};--accent-rgb:{{ theme.accent_rgb }}}
+{{ inline_css|safe }}
+</style>
+</head>
+<body class="{% if theme.show_glow %}has-glow{% endif %} layout-{{ theme.layout }}">
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="{{ site.brand_name }}">
+    <img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'brand/logo-128.webp' %}{% endif %}" width="40" height="40" alt="">
+    <span>{{ site.brand_name }}</span>
+  </a>
+  <a class="btn btn-ghost btn-sm" href="{% url 'guest:book-general' token %}" rel="nofollow">
+    {% include "icons/whatsapp.svg" %}<span>Chat</span>
+  </a>
+</header>
+
+<section class="hero" id="top">
+  {% if theme.hero_image %}
+  <img class="hero-img" src="{{ theme.hero_image_small.url }}" srcset="{{ theme.hero_image_small.url }} 720w, {{ theme.hero_image.url }} 1600w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
+  {% endif %}
+  <div class="hero-shade"></div>
+  <div class="hero-body wrap">
+    {% if hotel %}
+    <p class="welcome">{% include "icons/pin.svg" %}<span>{% if hotel.welcome_message %}{{ hotel.welcome_message }}{% else %}Welcome, guest of <strong>{{ hotel.name }}</strong>{% endif %}</span></p>
+    {% endif %}
+    <h1>{% headline site.tagline %}</h1>
+    <p class="lead">{{ site.intro }}</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#experiences">Explore experiences {% include "icons/arrow.svg" %}</a>
+      <a class="btn btn-ghost" href="{% url 'guest:book-general' token %}" rel="nofollow">{% include "icons/whatsapp.svg" %}Ask us anything</a>
+    </div>
+    <ul class="trust">
+      <li>{% include "icons/check.svg" %}Local Zanzibar team</li>
+      <li>{% include "icons/check.svg" %}Book in one WhatsApp message</li>
+      {% if hotel %}<li>{% include "icons/check.svg" %}Partner of {{ hotel.name }}</li>{% endif %}
+    </ul>
+  </div>
+</section>
+
+<nav class="chips" id="experiences" aria-label="Experiences">
+  <div class="chips-track">
+    {% for c in categories %}<a class="chip" href="#{{ c.slug }}">{{ c.name }}</a>{% endfor %}
+  </div>
+</nav>
+
+<main class="wrap">
+  {% for c in categories %}
+  <section class="cat reveal" id="{{ c.slug }}" aria-labelledby="h-{{ c.slug }}">
+    <header class="cat-head">
+      <p class="cat-index">{{ forloop.counter|pad2 }} <span>/ {{ categories|length|pad2 }}</span></p>
+      <h2 id="h-{{ c.slug }}">{{ c.name }}</h2>
+      {% if c.headline %}<p class="cat-headline">{{ c.headline }}</p>{% endif %}
+      {% if c.description and c.active_experiences %}<p class="cat-desc">{{ c.description|linebreaksbr }}</p>{% endif %}
+    </header>
+
+    {% if c.active_experiences %}
+    <div class="rail" role="list">
+      {% for e in c.active_experiences %}
+      <article class="xp" role="listitem">
+        <div class="xp-media">
+          {% if e.image %}<img src="{{ e.image_small.url }}" srcset="{{ e.image_small.url }} 720w, {{ e.image.url }} 1600w" sizes="(min-width: 1024px) 25vw, 78vw" alt="{{ e.name }}" loading="lazy" decoding="async">{% endif %}
+        </div>
+        <div class="xp-body">
+          <h3>{{ e.name }}</h3>
+          {% if e.summary %}<p>{{ e.summary }}</p>{% endif %}
+          <div class="meta">
+            {% if e.duration %}<span>{% include "icons/clock.svg" %}{{ e.duration }}</span>{% endif %}
+            {% if e.price_from %}<span class="price">From {{ e.price_from|money:e.currency }}</span>{% endif %}
+          </div>
+          <a class="btn btn-primary btn-block" href="{% url 'guest:book-experience' token c.slug e.slug %}" rel="nofollow">{% include "icons/whatsapp.svg" %}Book now</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <article class="feature">
+      <div class="feature-media">
+        {% if c.image %}<img src="{{ c.image_small.url }}" srcset="{{ c.image_small.url }} 720w, {{ c.image.url }} 1600w" sizes="(min-width: 1024px) 50vw, 92vw" alt="{{ c.name }}" loading="lazy" decoding="async">{% endif %}
+      </div>
+      <div class="feature-body">
+        {% if c.description %}<p class="feature-desc">{{ c.description|linebreaksbr }}</p>{% endif %}
+        {% if c.price_from %}<p class="price">From {{ c.price_from|money:c.currency }}</p>{% endif %}
+        <a class="btn btn-primary btn-block" href="{% url 'guest:book-category' token c.slug %}" rel="nofollow">{% include "icons/whatsapp.svg" %}Book {{ c.name|title }}</a>
+        <p class="note">Opens WhatsApp with your request ready to send.</p>
+      </div>
+    </article>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  <section class="how reveal" aria-labelledby="h-how">
+    <h2 id="h-how">Booking is <span class="glow-text">this simple</span></h2>
+    <ol>
+      <li><b>1</b><div><h3>Choose</h3><p>Pick any experience above and tap Book.</p></div></li>
+      <li><b>2</b><div><h3>Message</h3><p>WhatsApp opens with your request ready. Just press send.</p></div></li>
+      <li><b>3</b><div><h3>Enjoy</h3><p>We confirm the details with you and take care of the rest.</p></div></li>
+    </ol>
+    <a class="btn btn-primary" href="{% url 'guest:book-general' token %}" rel="nofollow">{% include "icons/whatsapp.svg" %}Chat with us on WhatsApp</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'brand/logo-128.webp' %}{% endif %}" width="64" height="64" alt="" loading="lazy">
+    <p class="foot-brand">{{ site.brand_name }}</p>
+    {% if site.footer_note %}<p>{{ site.footer_note }}</p>{% endif %}
+    <p class="ref">Ref {{ ref_code }}{% if hotel %} · {{ hotel.name }}{% endif %}</p>
+  </div>
+</footer>
+
+<a class="fab" href="{% url 'guest:book-general' token %}" rel="nofollow" aria-label="Chat on WhatsApp">{% include "icons/whatsapp.svg" %}</a>
+</body>
+</html>
