@@ -47,13 +47,13 @@ Lengo: mfumo wa daraja la juu (premium), mobile-first, ukurasa wa mgeni ufunguke
 - Auth: Django auth (admin wa mteja)
 - QR: segno (SVG/PNG/PDF za kuchapisha)
 - Excel export: openpyxl
-- Hosting / Deploy: Render (web service, Frankfurt, plan starter) kupitia `render.yaml`; Supabase eu-central-1
+- Hosting / Deploy: Render free (web service, Frankfurt) kupitia `render.yaml`; Supabase Free eu-central-1
 - Huduma za nje: WhatsApp (link za wa.me), Supabase. Malipo (Tunzaa/M-Pesa) ni awamu tofauti ya baadaye.
 
 ## 📁 Muundo wa project
 ```
 config/          # settings.py (zote kutoka env), urls.py, wsgi/asgi
-apps/core/       # SiteSettings (singleton), Theme, picha->WebP, kinga ya RLS ya Supabase, /healthz
+apps/core/       # SiteSettings (singleton), Theme, picha->WebP, kinga ya RLS ya Supabase, /healthz, ensure_admin
 apps/hotels/     # Hotel: qr_token (URL ya QR) + ref_code (ZAD-H001) visivyobadilika, asilimia ya gawio
 apps/catalog/    # Category (huduma 8) + Experience (huduma ndogo, mfano Safari Blue)
 apps/analytics/  # ScanEvent, BookClick (visitor_hash ya kila siku, is_bot)
@@ -70,7 +70,7 @@ static/          # CSS iliyocompiliwa (static/css/, iko kwenye git), fonts (Outf
 package.json     # Tailwind CLI tu (dev). Production haihitaji Node.
 .env.example     # orodha ya env vars; nakili kuwa .env
 requirements.txt # dependencies zilizofungwa (pinned)
-render.yaml      # Render Blueprint (build, migrate kabla ya deploy, gunicorn, /healthz, env vars)
+render.yaml      # Render Blueprint (build = collectstatic+migrate+seed --once+ensure_admin, gunicorn, /healthz)
 .python-version  # 3.13 (Render inaisoma)
 docs/DEPLOY.md   # mwongozo wa production: Supabase + Render (VPS ni mbadala)
 ```
@@ -104,6 +104,7 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - `RENDER`, `RENDER_EXTERNAL_HOSTNAME`: zinawekwa na Render yenyewe; hostname inaongezwa kwenye ALLOWED_HOSTS/CSRF na ndiyo PUBLIC_BASE_URL ya muda.
 - `WEB_CONCURRENCY`: idadi ya gunicorn workers.
 - `WHATSAPP_NUMBER`: hiari, inatumiwa na `seed_demo` tu (namba halisi inakaa kwenye SiteSettings, sio git).
+- `ADMIN_EMAIL`, `ADMIN_PASSWORD`: `ensure_admin` inatengeneza admin wa kwanza tu (hosts bila shell); futa password baada ya deploy ya kwanza.
 - `SERVE_LOCAL_MEDIA`: majaribio tu (Django inatoa media/ hata DEBUG ikiwa off). Production: off.
 - `SECURE_SSL_REDIRECT`, `SECURE_HSTS_SECONDS`, `LOG_LEVEL`: hiari.
 
@@ -131,7 +132,8 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - Charts ni SVG za server + JS ndogo ya hover; palette ya series (#10AFD6 wageni, #D4842A clicks) imepita validator ya dataviz (dark).
 - Login ya portal: akaunti lazima iwe is_staff; majaribio 5 mabaya kwa IP = kufungiwa dakika 15.
 - Hoteli yenye bookings haifutwi (PROTECT); njia sahihi ya kusitisha ni kuizima.
-- Hosting ni Render (plan starter, sio free), kwa sababu mmiliki amechagua Render na free inalala (cold start ~1 dakika) kitu kinachoua lengo la <1s.
+- Hosting ni Render free + Supabase Free, kwa sababu mmiliki ameamua kutumia free plans. Free inalala baada ya dk 15, kwa hiyo pinger ya nje (UptimeRobot) inagonga /healthz kila dk 5 ili cold start (~1 dakika) isimkute mgeni.
+- Free haina Shell: `seed_demo --once` na `ensure_admin` zinaendeshwa kwenye build; `--once` ipo ili deploy isirudishe huduma ambazo mteja amebadilisha/kufuta.
 - Kwenye Render, settings zinakataa kuanza bila Supabase Storage, kwa sababu disk ya Render inafutwa kila deploy.
 - IP ya mgeni inasomwa kutoka `True-Client-IP` kwanza, kwa sababu X-Forwarded-For ya Render inaweza kughushiwa na kuharibu takwimu/lockout.
 - Django 5.2 LTS badala ya 6.x, kwa sababu ina support ndefu (hadi 2028) kwa mfumo utakaokabidhiwa mteja.
@@ -150,7 +152,7 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 Imekamilika:
 - Mahitaji, invoice, majibu ya maswali 12 na voice note ya mteja yamechambuliwa; stack imeamuliwa.
 - Kasi (production mode, iPhone, CPU x4): 4G -> FCP/LCP 0.36s; Slow 4G -> FCP 0.39s, LCP 0.89s; CLS 0; ukurasa wote ~396KB (HTML ~9KB gzip). Seva ya kweli itaongeza latency ya mtandao (TTFB).
-- Maandalizi ya Render: render.yaml, settings za Render, IP kutoka True-Client-IP (+test), /healthz bila HTTPS redirect; imejaribiwa kwa gunicorn production mode. docs/DEPLOY.md ina hatua za Render (na VPS kama mbadala).
+- Maandalizi ya Render free: render.yaml, settings za Render, IP kutoka True-Client-IP, /healthz bila HTTPS redirect, `ensure_admin` + `seed_demo --once` (zote na tests); imejaribiwa kwa gunicorn production mode. docs/DEPLOY.md sehemu R (VPS ni mbadala).
 - Portal kamili: dashboard (KPIs, chart ya kila siku, hoteli bora, huduma zinazoombwa), hoteli + QR (SVG/PNG/kadi PDF, ZIP ya zote), huduma, muonekano (themes + preview), bookings + gawio, ripoti ya mwezi, Excel (ripoti + shughuli ghafi), kubadilisha password. Tests 34.
 - Ukurasa wa mgeni (premium, dark, mobile-first) + kurekodi scan/click + redirect ya WhatsApp yenye `Ref`; seed ya huduma 8; tests 18. Imekaguliwa kwa screenshots (iPhone na desktop).
 - Models + migrations (core, hotels, catalog, analytics, bookings), tests za codes, gawio, picha na kinga ya RLS (imejaribiwa kwa roles za anon/authenticated).
@@ -163,7 +165,7 @@ Inaendelea:
 - Hakuna bado.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. Kufungua project ya Supabase (eu-central-1) na Blueprint ya Render kutoka branch `main`, kwa docs/DEPLOY.md (sehemu R); kisha seed_demo + createsuperuser kwenye Shell.
+1. Kufungua project ya Supabase (eu-central-1) na Blueprint ya Render kutoka branch `main`, kwa docs/DEPLOY.md (sehemu R); kisha kufuta ADMIN_PASSWORD na kuweka pinger ya /healthz.
    Baada ya deploy: thibitisha True-Client-IP inafika (wageni wawili tofauti = hash mbili).
 2. Kusajili domain zanzibarafterdark.com na kuweka PUBLIC_BASE_URL KABLA ya kuchapisha QR.
 3. Kutoka kwa mteja: orodha ya hoteli 20 (jina, eneo, asilimia ya gawio), picha halisi, bei (hiari).

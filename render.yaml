@@ -5,9 +5,14 @@ services:
     name: zanzibar-after-dark
     runtime: python
     region: frankfurt        # karibu na Supabase eu-central-1; haiwezi kubadilishwa baadaye
-    plan: starter            # free inalala baada ya dk 15 (cold start ~1 dakika)
-    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
-    preDeployCommand: python manage.py migrate --noinput
+    plan: free               # inalala baada ya dk 15 bila request: tumia pinger ya /healthz (docs/DEPLOY.md)
+    # Free haina preDeployCommand wala Shell: migrate, seed (mara ya kwanza tu) na admin vinafanyika kwenye build.
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      python manage.py collectstatic --noinput &&
+      python manage.py migrate --noinput &&
+      python manage.py seed_demo --no-hotels --once &&
+      python manage.py ensure_admin
     startCommand: gunicorn config.wsgi --bind 0.0.0.0:$PORT --access-logfile -
     healthCheckPath: /healthz
     envVars:
@@ -15,7 +20,7 @@ services:
         value: "false"
       - key: SECRET_KEY
         generateValue: true
-      - key: WEB_CONCURRENCY      # gunicorn workers (starter = 512MB RAM)
+      - key: WEB_CONCURRENCY      # gunicorn workers (free = 512MB RAM)
         value: "2"
       - key: CLIENT_IP_HEADER
         value: True-Client-IP
@@ -40,4 +45,10 @@ services:
       - key: SUPABASE_S3_ACCESS_KEY_ID
         sync: false
       - key: SUPABASE_S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: WHATSAPP_NUMBER      # namba ya mteja kwa seed ya kwanza (tarakimu, 255...)
+        sync: false
+      - key: ADMIN_EMAIL          # admin wa portal; anatengenezwa mara moja tu
+        sync: false
+      - key: ADMIN_PASSWORD       # futa baada ya deploy ya kwanza
         sync: false

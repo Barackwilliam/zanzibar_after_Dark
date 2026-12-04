@@ -1,3 +1,6 @@
+import io
+import os
+
 from django.test import TestCase
 
 
@@ -9,3 +12,34 @@ class HealthzTests(TestCase):
 
     def test_healthz_rejects_post(self):
         self.assertEqual(self.client.post("/healthz").status_code, 405)
+
+
+class DeployCommandsTests(TestCase):
+    def test_ensure_admin_creates_once_and_never_resets_password(self):
+        from unittest import mock
+
+        from django.contrib.auth import get_user_model
+        from django.core.management import call_command
+
+        env = {"ADMIN_EMAIL": "Boss@Example.com", "ADMIN_PASSWORD": "Strong-Pass-123"}
+        with mock.patch.dict(os.environ, env):
+            call_command("ensure_admin", stdout=io.StringIO())
+        user = get_user_model().objects.get(username="boss@example.com")
+        self.assertTrue(user.is_staff and user.is_superuser)
+        user.set_password("Changed-In-Portal-9")
+        user.save()
+        with mock.patch.dict(os.environ, {**env, "ADMIN_PASSWORD": "Other-Pass-456"}):
+            call_command("ensure_admin", stdout=io.StringIO())
+        user.refresh_from_db()
+        self.assertTrue(user.check_password("Changed-In-Portal-9"))
+
+    def test_seed_once_does_not_restore_edited_services(self):
+        from django.core.management import call_command
+
+        from apps.catalog.models import Category
+
+        call_command("seed_demo", "--no-hotels", "--once", stdout=io.StringIO())
+        count = Category.objects.count()
+        Category.objects.order_by("sort_order").first().delete()
+        call_command("seed_demo", "--no-hotels", "--once", stdout=io.StringIO())
+        self.assertEqual(Category.objects.count(), count - 1)

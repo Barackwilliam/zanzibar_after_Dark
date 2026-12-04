@@ -93,9 +93,15 @@ class Command(BaseCommand):
         parser.add_argument("--whatsapp", default=os.environ.get("WHATSAPP_NUMBER", ""),
                             help="Namba ya WhatsApp kwa mfumo wa kimataifa, mfano 2557XXXXXXXX.")
         parser.add_argument("--no-hotels", action="store_true", help="Usitengeneze hoteli za mfano.")
+        parser.add_argument("--once", action="store_true",
+                            help="Ruka kama huduma zipo tayari (kwa build ya kila deploy).")
 
     @transaction.atomic
-    def handle(self, *args, whatsapp, no_hotels, **options):
+    def handle(self, *args, whatsapp, no_hotels, once=False, **options):
+        if once and Category.objects.exists():
+            # Mteja akishabadilisha/futa huduma, deploy isizirudishe.
+            self.stdout.write("Maudhui yapo tayari: seed imerukwa.")
+            return
         theme, created = Theme.objects.get_or_create(
             name="After Dark",
             defaults={"background": "#060C1D", "surface": "#0D1830", "accent": "#1CC8F0",
