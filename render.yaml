@@ -1,0 +1,43 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> chagua repo hii.
+# Siri (sync: false) zinaulizwa kwenye dashboard wakati wa kuunda; hazikai kwenye git.
+services:
+  - type: web
+    name: zanzibar-after-dark
+    runtime: python
+    region: frankfurt        # karibu na Supabase eu-central-1; haiwezi kubadilishwa baadaye
+    plan: starter            # free inalala baada ya dk 15 (cold start ~1 dakika)
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    preDeployCommand: python manage.py migrate --noinput
+    startCommand: gunicorn config.wsgi --bind 0.0.0.0:$PORT --access-logfile -
+    healthCheckPath: /healthz
+    envVars:
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: WEB_CONCURRENCY      # gunicorn workers (starter = 512MB RAM)
+        value: "2"
+      - key: CLIENT_IP_HEADER
+        value: True-Client-IP
+      - key: NUM_PROXIES
+        value: "1"
+      - key: SECURE_HSTS_SECONDS
+        value: "3600"             # ongeza hadi 31536000 domain ikishathibitika
+      - key: ALLOWED_HOSTS        # domain ya mteja (onrender.com inaongezwa yenyewe)
+        value: zanzibarafterdark.com,www.zanzibarafterdark.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://zanzibarafterdark.com,https://www.zanzibarafterdark.com
+      - key: PUBLIC_BASE_URL      # acha wazi mpaka domain ifanye kazi (itatumia onrender.com)
+        sync: false
+      - key: DATABASE_URL         # Supabase session pooler (port 5432)
+        sync: false
+      - key: SUPABASE_PROJECT_REF
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: media
+      - key: SUPABASE_STORAGE_REGION
+        value: eu-central-1
+      - key: SUPABASE_S3_ACCESS_KEY_ID
+        sync: false
+      - key: SUPABASE_S3_SECRET_ACCESS_KEY
+        sync: false

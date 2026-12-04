@@ -103,3 +103,11 @@ class GuestViewTests(TestCase):
         self.get(f"/h/{self.hotel.qr_token}", HTTP_X_FORWARDED_FOR="1.1.1.1", REMOTE_ADDR="10.0.0.1")
         self.get(f"/h/{self.hotel.qr_token}", HTTP_X_FORWARDED_FOR="2.2.2.2", REMOTE_ADDR="10.0.0.1")
         self.assertEqual(ScanEvent.objects.values("visitor_hash").distinct().count(), 2)
+
+    @override_settings(NUM_PROXIES=1, CLIENT_IP_HEADER="True-Client-IP")
+    def test_client_ip_header_beats_spoofed_forwarded_for(self):
+        # Mgeni yule yule (True-Client-IP moja) akighushi X-Forwarded-For bado ni mgeni mmoja.
+        for fake in ("9.9.9.9", "8.8.8.8"):
+            self.get(f"/h/{self.hotel.qr_token}", HTTP_TRUE_CLIENT_IP="3.3.3.3",
+                     HTTP_X_FORWARDED_FOR=fake, REMOTE_ADDR="10.0.0.1")
+        self.assertEqual(ScanEvent.objects.values("visitor_hash").distinct().count(), 1)

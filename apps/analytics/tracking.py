@@ -17,6 +17,11 @@ BOT_PATTERN = re.compile(
 
 def client_ip(request) -> str:
     """IP halisi ya mgeni. Nyuma ya proxy (nginx), NUM_PROXIES inasema tuamini hops ngapi."""
+    if settings.CLIENT_IP_HEADER:
+        meta_key = "HTTP_" + settings.CLIENT_IP_HEADER.upper().replace("-", "_")
+        value = request.META.get(meta_key, "").strip()
+        if value:
+            return value
     hops = settings.NUM_PROXIES
     forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
     if hops and forwarded:

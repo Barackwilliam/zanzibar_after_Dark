@@ -1,14 +1,14 @@
-# Kuweka mfumo hewani (Supabase + VPS)
+# Kuweka mfumo hewani (Supabase + Render)
 
 Mwongozo huu unaeleza jinsi ya kuweka Zanzibar After Dark kwenye production: database na picha
-kwenye Supabase, app ya Django kwenye VPS ndogo (Ubuntu) nyuma ya nginx.
+kwenye Supabase, app ya Django kwenye Render (njia iliyochaguliwa). Sehemu ya VPS (2-5) ni mbadala tu.
 
 > Kabla ya kuchapisha QR yoyote: `PUBLIC_BASE_URL` lazima iwe domain halisi
 > (`https://zanzibarafterdark.com`). QR zinachapisha link hii milele.
 
 ## 1. Supabase
 
-1. Tengeneza project. Chagua region moja na VPS (mfano Frankfurt `eu-central-1`), ili kila query isichelewe.
+1. Tengeneza project. Chagua region moja na server (Render Frankfurt = `eu-central-1`), ili kila query isichelewe.
 2. **Database → Connect → Session pooler**: nakili connection string (port 5432). Hiyo ndiyo `DATABASE_URL`.
    (Direct connection ya Supabase ni IPv6 tu; session pooler inafanya kazi kwenye VPS yoyote.)
 3. **Storage → New bucket**: jina `media`, weka **Public**.
@@ -19,7 +19,38 @@ kwenye Supabase, app ya Django kwenye VPS ndogo (Ubuntu) nyuma ya nginx.
 Kinga: kila `migrate` inawasha RLS na kuondoa ruhusa za `anon`/`authenticated` kwenye tables zote,
 kwa hiyo anon key ya Supabase haiwezi kusoma data ya mfumo (apps/core/supabase.py).
 
-## 2. VPS (Ubuntu 24.04)
+## R. Render (njia kuu)
+
+Repo ina `render.yaml` (Blueprint) na `.python-version`. Hatua:
+
+1. Fanya hatua ya 1 (Supabase) kwanza: unahitaji connection string na funguo za S3.
+2. render.com → **New → Blueprint** → unganisha GitHub → chagua repo hii (branch ya default).
+3. Render itauliza values za siri (`sync: false`). Zijaze **kwenye dashboard tu**, sio kwenye chat wala git:
+   - `DATABASE_URL`: session pooler string (port 5432).
+   - `SUPABASE_PROJECT_REF`, `SUPABASE_S3_ACCESS_KEY_ID`, `SUPABASE_S3_SECRET_ACCESS_KEY`.
+   - `PUBLIC_BASE_URL`: acha wazi mwanzoni (itatumia `https://<service>.onrender.com`).
+     Weka `https://zanzibarafterdark.com` domain ikishafanya kazi, KABLA ya kuchapisha QR.
+4. Deploy ya kwanza: build → `migrate` (preDeployCommand) → gunicorn. Kagua
+   `https://<service>.onrender.com/healthz` → `{"status": "ok", "database": true}`.
+5. Service → **Shell**:
+   ```bash
+   python manage.py seed_demo --whatsapp 2557XXXXXXXX --no-hotels
+   python manage.py createsuperuser
+   ```
+6. Domain: Service → Settings → **Custom Domains** → ongeza `zanzibarafterdark.com` na `www`.
+   Weka DNS records ambazo Render inaonyesha; HTTPS (TLS) inawekwa yenyewe.
+
+Mambo ya kujua:
+- **Plan**: `starter`. Free inalala baada ya dakika 15 bila wageni, na mgeni wa kwanza anasubiri karibu
+  dakika nzima: haifai kwa QR. (Free pia haina `preDeployCommand`: ukilazimika kuitumia, hamisha
+  `migrate` kwenye `buildCommand`.)
+- **Picha**: disk ya Render inafutwa kila deploy, kwa hiyo settings zinakataa kuanza bila Supabase Storage.
+- **IP ya mgeni**: X-Forwarded-For ya Render inaweza kughushiwa, kwa hiyo `CLIENT_IP_HEADER=True-Client-IP`
+  (header ya Cloudflare iliyo mbele ya Render) inatumika kwanza; bila header hiyo, `NUM_PROXIES=1`.
+- **Kusasisha**: kila push kwenye branch iliyounganishwa ina-deploy yenyewe (migrate inajiendesha).
+- **Backups**: tumia Supabase (Pro ina za kila siku) au endesha `pg_dump "$DATABASE_URL"` kutoka kompyuta yako.
+
+## 2. VPS (mbadala, Ubuntu 24.04)
 
 ```bash
 sudo apt update && sudo apt install -y python3-venv python3-dev nginx certbot python3-certbot-nginx git
@@ -137,5 +168,5 @@ Supabase Free haina backups za kila siku. Kwenye Free, weka cron ya `pg_dump` ki
 ## Makabidhiano kwa mteja
 
 - Akaunti ya portal: `/portal/` (mteja abadilishe password mara ya kwanza: Change password).
-- Funguo zote ziko kwenye `.env` ya VPS na Supabase dashboard ya mteja.
+- Funguo zote ziko kwenye Environment ya Render (au `.env` ya VPS) na Supabase dashboard ya mteja.
 - QR zinaelekeza `PUBLIC_BASE_URL/h/<token>`: zitaendelea kufanya kazi madamu domain inaelekeza kwenye mfumo huu.

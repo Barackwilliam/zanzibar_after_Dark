@@ -35,6 +35,12 @@ if not SECRET_KEY:
 ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "localhost,127.0.0.1")
 CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
 
+# Render inaweka hostname ya service (xxx.onrender.com) yenyewe: iruhusiwe bila kuiandika.
+RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "")
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+    CSRF_TRUSTED_ORIGINS.append(f"https://{RENDER_EXTERNAL_HOSTNAME}")
+
 
 # --- Apps -------------------------------------------------------------------
 
@@ -144,6 +150,9 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 SUPABASE_PROJECT_REF = os.environ.get("SUPABASE_PROJECT_REF", "")
 SUPABASE_STORAGE_BUCKET = os.environ.get("SUPABASE_STORAGE_BUCKET", "")
 USE_SUPABASE_STORAGE = bool(SUPABASE_PROJECT_REF and SUPABASE_STORAGE_BUCKET)
+if os.environ.get("RENDER") and not DEBUG and not USE_SUPABASE_STORAGE:
+    # Disk ya Render inafutwa kila deploy: picha zingepotea bila Supabase Storage.
+    raise ImproperlyConfigured("Kwenye Render, SUPABASE_PROJECT_REF na SUPABASE_STORAGE_BUCKET lazima ziwekwe.")
 
 if USE_SUPABASE_STORAGE:
     _media_storage = {
@@ -191,6 +200,7 @@ WHITENOISE_MAX_AGE = 31536000
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", True)
+    SECURE_REDIRECT_EXEMPT = [r"^healthz$"]  # health check ya host inaweza kuja kwa http
     SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "31536000"))
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
@@ -203,12 +213,17 @@ X_FRAME_OPTIONS = "DENY"
 
 
 # Domain ya umma: QR codes zinaelekeza hapa. Lazima iwe sahihi kabla ya kuchapisha QR.
-PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "http://localhost:8000")
+PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL") or (
+    f"https://{RENDER_EXTERNAL_HOSTNAME}" if RENDER_EXTERNAL_HOSTNAME else "http://localhost:8000"
+)
 
 
 # --- Takwimu ----------------------------------------------------------------
 # Idadi ya reverse proxies (mfano nginx = 1) zinazoaminika kwa X-Forwarded-For.
 NUM_PROXIES = int(os.environ.get("NUM_PROXIES", "0"))
+# Header moja inayobeba IP halisi, ikiwekwa na proxy ya host (Render/Cloudflare: True-Client-IP).
+# Ikiwepo inatumika kwanza; X-Forwarded-For kwenye Render inaweza kughushiwa na mgeni.
+CLIENT_IP_HEADER = os.environ.get("CLIENT_IP_HEADER", "")
 
 CACHES = {
     "default": {
