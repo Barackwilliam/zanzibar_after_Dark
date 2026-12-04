@@ -170,6 +170,8 @@ else:
     _media_storage = {"BACKEND": "django.core.files.storage.FileSystemStorage"}
     MEDIA_URL = "/media/"
     MEDIA_ROOT = BASE_DIR / "media"
+# Majaribio tu: Django itoe picha za media/ hata DEBUG ikiwa off.
+SERVE_LOCAL_MEDIA = env_bool("SERVE_LOCAL_MEDIA", False)
 
 STORAGES = {
     "default": _media_storage,

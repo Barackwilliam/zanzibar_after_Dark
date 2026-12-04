@@ -3,6 +3,7 @@ from django.core.cache import cache
 from django.http import Http404, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
+from django.views.decorators.gzip import gzip_page
 from django.views.decorators.http import require_GET
 
 from apps.analytics.tracking import record_click, record_scan
@@ -67,11 +68,13 @@ def _page_response(html: str, index: bool) -> HttpResponse:
     return response
 
 
+@gzip_page
 @require_GET
 def landing(request):
     return _page_response(_render_page(request, None), index=True)
 
 
+@gzip_page
 @require_GET
 def hotel_page(request, token):
     hotel = _hotel_or_none(token)

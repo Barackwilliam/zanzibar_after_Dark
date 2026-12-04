@@ -12,7 +12,9 @@ urlpatterns = [
     path("", include("apps.guest.urls")),
 ]
 
-if settings.DEBUG and not settings.USE_SUPABASE_STORAGE:
-    from django.conf.urls.static import static
+if not settings.USE_SUPABASE_STORAGE and (settings.DEBUG or settings.SERVE_LOCAL_MEDIA):
+    # Picha za disk ya local (dev/majaribio). Production inatumia Supabase Storage.
+    from django.urls import re_path
+    from django.views.static import serve
 
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    urlpatterns.insert(0, re_path(r"^media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT}))

@@ -75,7 +75,7 @@
       {% for e in c.active_experiences %}
       <article class="xp" role="listitem">
         <div class="xp-media">
-          {% if e.image %}<img src="{{ e.image_small.url }}" srcset="{{ e.image_small.url }} 720w, {{ e.image.url }} 1600w" sizes="(min-width: 1024px) 25vw, 78vw" alt="{{ e.name }}" loading="lazy" decoding="async">{% endif %}
+          {% if e.image %}<img src="{{ e.image_small.url }}" srcset="{{ e.image_small.url }} 720w, {{ e.image.url }} 1600w" sizes="(min-width: 1024px) 25vw, 40vw" alt="{{ e.name }}" loading="lazy" decoding="async">{% endif %}
         </div>
         <div class="xp-body">
           <h3>{{ e.name }}</h3>
@@ -92,7 +92,7 @@
     {% else %}
     <article class="feature">
       <div class="feature-media">
-        {% if c.image %}<img src="{{ c.image_small.url }}" srcset="{{ c.image_small.url }} 720w, {{ c.image.url }} 1600w" sizes="(min-width: 1024px) 50vw, 92vw" alt="{{ c.name }}" loading="lazy" decoding="async">{% endif %}
+        {% if c.image %}<img src="{{ c.image_small.url }}" srcset="{{ c.image_small.url }} 720w, {{ c.image.url }} 1600w" sizes="(min-width: 1024px) 50vw, 60vw" alt="{{ c.name }}" loading="lazy" decoding="async">{% endif %}
       </div>
       <div class="feature-body">
         {% if c.description %}<p class="feature-desc">{{ c.description|linebreaksbr }}</p>{% endif %}
