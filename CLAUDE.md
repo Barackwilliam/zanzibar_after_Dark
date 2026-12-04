@@ -40,7 +40,7 @@ Lengo: mfumo wa daraja la juu (premium), mobile-first, ukurasa wa mgeni ufunguke
 
 ## 🛠️ Tech stack
 - Lugha: Python 3.12+
-- Backend: Django 5.x (server-rendered templates)
+- Backend: Django 5.2 LTS (server-rendered templates), gunicorn, WhiteNoise kwa static
 - Frontend: Django templates + Tailwind CSS (imecompiliwa, ndogo) + HTMX/Alpine.js kwa portal tu. Hakuna SPA framework.
 - Database: Supabase (Postgres)
 - Media/picha: Supabase Storage (bucket) kupitia django-storages (S3-compatible)
@@ -51,21 +51,49 @@ Lengo: mfumo wa daraja la juu (premium), mobile-first, ukurasa wa mgeni ufunguke
 - Huduma za nje: WhatsApp (link za wa.me), Supabase. Malipo (Tunzaa/M-Pesa) ni awamu tofauti ya baadaye.
 
 ## 📁 Muundo wa project
-[Bado haujaundwa. Itajazwa baada ya scaffold ya Django.]
+```
+config/          # settings.py (zote kutoka env), urls.py, wsgi/asgi
+apps/core/       # vitu vya jumla: /healthz (app + DB)
+templates/       # templates za pamoja (base layouts)
+static/          # CSS/JS/fonts za chanzo (collectstatic -> staticfiles/)
+.env.example     # orodha ya env vars; nakili kuwa .env
+requirements.txt # dependencies zilizofungwa (pinned)
+```
+Django admin iko `/dj-admin/` (kwa developer tu). Apps mpya ziwekwe ndani ya `apps/` na `name = "apps.<jina>"`.
 
 ## ▶️ Jinsi ya ku-run
-[Itajazwa baada ya scaffold.]
+```
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+cp .env.example .env            # jaza SECRET_KEY; DATABASE_URL ya Postgres ya local
+.venv/bin/python manage.py migrate
+.venv/bin/python manage.py runserver
+.venv/bin/python manage.py test
+.venv/bin/python manage.py collectstatic --noinput   # production
+.venv/bin/gunicorn config.wsgi -w 3                  # production
+```
+Dev inatumia Postgres ya local (sio SQLite) ili ilingane na Supabase.
 
 ## 🔑 Environment variables
 Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
-[Itajazwa baada ya scaffold: DATABASE_URL, SECRET_KEY, Supabase storage keys, n.k.]
+- `DEBUG`: true kwenye dev tu.
+- `SECRET_KEY`: lazima kwenye production.
+- `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`: domains, zimetenganishwa kwa koma.
+- `DATABASE_URL`: Postgres (dev local; production Supabase). Port 6543 (transaction pooler) inazima prepared statements kiotomatiki.
+- `SUPABASE_PROJECT_REF`, `SUPABASE_STORAGE_BUCKET`, `SUPABASE_STORAGE_REGION`, `SUPABASE_S3_ACCESS_KEY_ID`, `SUPABASE_S3_SECRET_ACCESS_KEY`: picha kwenye Supabase Storage. Zikiachwa wazi, picha zinakaa `media/` ya local.
+- `SECURE_SSL_REDIRECT`, `SECURE_HSTS_SECONDS`, `LOG_LEVEL`: hiari.
 
 ## 🧭 Maamuzi muhimu
 - Django + Supabase Postgres + Supabase Storage, kwa sababu ndiyo stack ambayo mmiliki wa project amechagua.
 - Booking inaenda WhatsApp (sio malipo), kwa sababu mteja amechagua hivyo; ujumbe uje umejazwa jina la hoteli na huduma.
 - QR inaelekeza kwenye link ya kudumu (`/h/<code>`) isiyobadilika kamwe, kwa sababu QR zilizochapishwa lazima ziishi hata mfumo ukibadilishwa.
 - Scan na click za "Book" zinahesabiwa upande wa server, kwa sababu dashboard inahitaji takwimu kwa hoteli/huduma bila JS nzito.
+- Kila ujumbe wa WhatsApp wa booking unabeba code ya hoteli (mfano `Ref: ZAD-H07`), kwa sababu mteja anagawana faida na hoteli na lazima kusiwe na utata booking imetoka wapi.
 - Booking zilizothibitishwa na kiasi cha pesa zinaingizwa na admin kwa mkono, kwa sababu WhatsApp haiwezi kuripoti booking/malipo kiotomatiki.
+- Kila hoteli ina asilimia yake ya gawio; mfumo unatoa ripoti ya mwezi (booking, mauzo, gawio) kwa Excel/PDF, kwa sababu ya mikataba ya kugawana faida.
+- Takwimu zinaonyesha scan zote na wageni halisi (unique kwa siku) na zinachuja bots, kwa sababu takwimu zinatumika kugawa pesa.
+- Link ya siri ya ripoti kwa kila hoteli ni hiari (haijaamuliwa kama ni ya ziada au ndani ya invoice).
+- Hakuna homepage/website kubwa: landing page ya kuuza moja kwa moja tu, kwa sababu mteja ameomba hivyo.
+- Django 5.2 LTS badala ya 6.x, kwa sababu ina support ndefu (hadi 2028) kwa mfumo utakaokabidhiwa mteja.
 - Picha: Unsplash/Pexels tu (leseni huru) hadi mteja atume zake.
 - Hoteli zote zinaanza na theme moja, lakini kila hoteli inaweza kupewa theme yake baadaye.
 
@@ -79,22 +107,21 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 
 ## ✅ Hali ilivyo sasa
 Imekamilika:
-- Mahitaji, invoice na majibu ya maswali 12 ya mteja yamekubaliwa.
-- Stack imeamuliwa (angalia hapo juu).
+- Mahitaji, invoice, majibu ya maswali 12 na voice note ya mteja yamechambuliwa; stack imeamuliwa.
+- Scaffold ya Django: settings kutoka env, Supabase DB (pamoja na pooler) na Storage, WhiteNoise, security headers, `/healthz` + tests. Imethibitishwa: tests, `check --deploy`, gunicorn.
 
 Inaendelea:
-- Mpango wa ujenzi (unasubiri maelezo ya voice note ya mmiliki).
+- Hakuna.
 
 ## 🐛 Bugs zinazojulikana
 - Hakuna bado.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. Scaffold ya Django + settings (Supabase DB, Storage, env vars).
-2. Models: Hotel, Theme, ServiceCategory, Service, ScanEvent, BookClick, ConfirmedBooking.
-3. Landing page ya mgeni (premium, <1s) na hoteli za mfano.
-4. Portal: hoteli + QR (kutengeneza/kupakua), huduma, theme, picha.
-5. Dashboard ya takwimu + Excel export.
-6. Ukaguzi wa kasi (Lighthouse) na deploy.
-7. Bado zinasubiriwa kutoka kwa mteja: orodha ya hoteli 20, picha halisi.
+1. Models: Hotel (code ya kudumu, asilimia ya gawio), Theme, ServiceCategory, Service, ScanEvent, BookClick, ConfirmedBooking.
+2. Landing page ya mgeni (premium, <1s) na hoteli za mfano.
+3. Portal: hoteli + QR (kutengeneza/kupakua), huduma, theme, picha.
+4. Dashboard ya takwimu + ripoti ya gawio ya mwezi + Excel export.
+5. Ukaguzi wa kasi (Lighthouse) na deploy.
+6. Bado zinasubiriwa: orodha ya hoteli 20, picha halisi, funguo za Supabase (kwenye .env/secrets, sio chat), uamuzi wa hosting.
 
 Ilisasishwa mwisho: 2026-12-04
