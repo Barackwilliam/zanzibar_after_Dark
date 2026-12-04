@@ -1,0 +1,37 @@
+{% extends "portal/base.html" %}{% load portal_tags %}
+{% block title %}Bookings{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Bookings</h1><p class="page-sub">Record each booking after it is confirmed on WhatsApp. Commission is calculated automatically.</p></div>
+  <a class="btn btn-primary" href="{% url 'portal:booking-new' %}">{% include "portal/includes/icon.html" with name="plus" %}Record booking</a>
+</div>
+<div class="card">
+  <form method="get" class="mb-4 grid gap-2 sm:grid-cols-[10rem_14rem_1fr_auto]">
+    <input class="input" type="month" name="month" value="{{ month }}" aria-label="Month">
+    <select class="input" name="hotel" aria-label="Hotel"><option value="">All hotels</option>{% for h in hotels %}<option value="{{ h.pk }}" {% if hotel_id == h.pk|stringformat:"s" %}selected{% endif %}>{{ h.ref_code }} · {{ h.name }}</option>{% endfor %}</select>
+    <input class="input" type="search" name="q" value="{{ q }}" placeholder="Search service, guest or ref">
+    <button class="btn btn-ghost">Filter</button>
+  </form>
+  <p class="mb-3 text-sm text-mute">{{ period.label }}: {{ paginator.count }} booking{{ paginator.count|pluralize }}{% for cur, m in money.items %} · <b class="text-ink">{{ m.amount|money:cur }}</b> sales, <b class="text-ink">{{ m.commission|money:cur }}</b> commission{% endfor %}</p>
+  <div class="table-wrap"><table class="table">
+    <thead><tr><th>Date</th><th>Hotel</th><th>Service</th><th>Guest</th><th class="num">Amount</th><th class="num">Commission</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for b in object_list %}
+      <tr>
+        <td class="whitespace-nowrap">{{ b.service_date|date:"d M" }}</td>
+        <td><span class="ref">{{ b.hotel.ref_code }}</span> <span class="text-mute">{{ b.hotel.name }}</span></td>
+        <td><a class="no-underline hover:text-cyan" href="{% url 'portal:booking-edit' b.pk %}">{{ b.service_label }}</a></td>
+        <td class="text-mute">{{ b.guest_name|default:"–" }}{% if b.guests > 1 %} ({{ b.guests }}){% endif %}</td>
+        <td class="num">{{ b.amount|money:b.currency }}</td>
+        <td class="num">{{ b.commission_amount|money:b.currency }} <span class="text-xs text-mute">{{ b.commission_rate|floatformat:"-2" }}%</span></td>
+        <td>{% if b.status == 'confirmed' %}<span class="badge badge-on">Confirmed</span>{% else %}<span class="badge badge-bad">Cancelled</span>{% endif %}</td>
+      </tr>
+    {% empty %}<tr><td colspan="7" class="py-10 text-center text-mute">No bookings for this filter.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+  {% if is_paginated %}<div class="mt-4 flex justify-between text-sm">
+    {% if page_obj.has_previous %}<a class="btn btn-ghost btn-sm" href="?month={{ month }}&hotel={{ hotel_id }}&q={{ q|urlencode }}&page={{ page_obj.previous_page_number }}">Previous</a>{% else %}<span></span>{% endif %}
+    {% if page_obj.has_next %}<a class="btn btn-ghost btn-sm" href="?month={{ month }}&hotel={{ hotel_id }}&q={{ q|urlencode }}&page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+  </div>{% endif %}
+</div>
+{% endblock %}

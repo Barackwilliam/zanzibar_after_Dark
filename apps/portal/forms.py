@@ -1,0 +1,92 @@
+from django import forms
+
+from apps.bookings.models import Booking
+from apps.catalog.models import Category, Experience
+from apps.core.models import SiteSettings, Theme
+from apps.hotels.models import Hotel
+
+
+class ColorInput(forms.TextInput):
+    input_type = "color"
+
+
+class HotelForm(forms.ModelForm):
+    class Meta:
+        model = Hotel
+        fields = ["name", "area", "commission_rate", "contact_name", "contact_phone",
+                  "welcome_message", "theme", "is_active", "notes"]
+        widgets = {"notes": forms.Textarea(attrs={"rows": 3})}
+
+
+class CategoryForm(forms.ModelForm):
+    class Meta:
+        model = Category
+        fields = ["name", "headline", "description", "image", "image_credit", "price_from", "currency",
+                  "sort_order", "is_active"]
+        widgets = {"description": forms.Textarea(attrs={"rows": 4})}
+        help_texts = {"sort_order": "Lower numbers appear first.",
+                      "price_from": "Optional. Leave empty to hide the price."}
+
+
+class ExperienceForm(forms.ModelForm):
+    class Meta:
+        model = Experience
+        fields = ["category", "name", "summary", "duration", "price_from", "currency", "image", "image_credit",
+                  "sort_order", "is_active"]
+        help_texts = {"sort_order": "Lower numbers appear first.",
+                      "price_from": "Optional. Leave empty to hide the price."}
+
+
+class ThemeForm(forms.ModelForm):
+    class Meta:
+        model = Theme
+        fields = ["name", "background", "surface", "accent", "accent_2", "text", "muted", "layout",
+                  "show_glow", "hero_image"]
+        widgets = {f: ColorInput() for f in ["background", "surface", "accent", "accent_2", "text", "muted"]}
+
+
+class SiteSettingsForm(forms.ModelForm):
+    class Meta:
+        model = SiteSettings
+        fields = ["brand_name", "tagline", "intro", "whatsapp_number", "default_theme", "logo", "footer_note"]
+        widgets = {"intro": forms.Textarea(attrs={"rows": 3})}
+        help_texts = {"tagline": "The big headline of the guest page. Put | before the words to highlight, "
+                                 "e.g. Discover Zanzibar | & beyond"}
+
+
+class BookingForm(forms.ModelForm):
+    class Meta:
+        model = Booking
+        fields = ["hotel", "category", "experience", "service_label", "guest_name", "guests", "service_date",
+                  "amount", "currency", "status", "notes"]
+        widgets = {"service_date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+                   "notes": forms.Textarea(attrs={"rows": 2})}
+        labels = {"category": "Service category", "experience": "Experience (hiari)",
+                  "service_label": "Service description"}
+        help_texts = {"hotel": "Check the Ref in the guest's WhatsApp message (e.g. ZAD-H001).",
+                      "service_label": "Leave empty to use the selected service name.",
+                      "amount": "Total amount the guest paid."}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["hotel"].queryset = Hotel.objects.order_by("ref_code")
+        self.fields["hotel"].label_from_instance = lambda h: f"{h.ref_code} · {h.name}"
+        self.fields["experience"].queryset = Experience.objects.select_related("category")
+        self.fields["experience"].label_from_instance = lambda e: f"{e.category.name} › {e.name}"
+        self.fields["service_label"].required = False
+
+    def clean(self):
+        data = super().clean()
+        experience, category = data.get("experience"), data.get("category")
+        if experience and not category:
+            data["category"] = category = experience.category
+        if experience and category and experience.category_id != category.pk:
+            self.add_error("experience", "This experience is not in the selected category.")
+        if not data.get("service_label"):
+            if experience:
+                data["service_label"] = f"{experience.name} ({experience.category.name})"
+            elif category:
+                data["service_label"] = category.name
+            else:
+                self.add_error("service_label", "Choose a service or describe it.")
+        return data

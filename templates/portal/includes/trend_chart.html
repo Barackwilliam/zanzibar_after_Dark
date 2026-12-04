@@ -1,0 +1,24 @@
+{# Chart ya mwenendo: wageni na clicks (kipimo kimoja: idadi). Hover = crosshair + tooltip (portal.js). #}
+<div class="chart-scroll"><div class="chart" data-chart='{{ chart_json }}'>
+  <svg viewBox="0 0 {{ chart.width }} {{ chart.height }}" role="img" aria-label="Daily unique visitors and book clicks">
+    <defs>
+      <linearGradient id="fill-visitors" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10AFD6" stop-opacity=".28"/><stop offset="1" stop-color="#10AFD6" stop-opacity="0"/></linearGradient>
+    </defs>
+    {% for t in chart.ticks %}
+      <line x1="{{ chart.pad_l }}" x2="{{ chart.right }}" y1="{{ t.y }}" y2="{{ t.y }}" stroke="rgb(255 255 255 / {% if forloop.first %}.18{% else %}.06{% endif %})" stroke-width="1"/>
+      <text x="{{ chart.pad_l|add:'-8' }}" y="{{ t.y }}" dy="4" text-anchor="end" fill="#93A9C2" font-size="11">{{ t.value }}</text>
+    {% endfor %}
+    {% for l in chart.xlabels %}<text x="{{ l.x }}" y="{{ chart.height }}" dy="-4" text-anchor="middle" fill="#93A9C2" font-size="11">{{ l.text }}</text>{% endfor %}
+    {% with s=chart.series.0 %}<path d="{{ s.area }}" fill="url(#fill-visitors)"/>{% endwith %}
+    {% for s in chart.series %}
+      <path d="{{ s.line }}" fill="none" stroke="{{ s.color }}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="{{ s.last_x }}" cy="{{ s.last_y }}" r="4" fill="{{ s.color }}" stroke="#0D1830" stroke-width="2"/>
+    {% endfor %}
+    <line class="crosshair" y1="{{ chart.pad_t }}" y2="{{ chart.bottom }}" stroke="rgb(255 255 255 / .35)" stroke-width="1" visibility="hidden"/>
+    <rect class="hit" x="{{ chart.pad_l }}" y="0" width="{{ chart.right|add:'-36' }}" height="{{ chart.height }}" fill="transparent"/>
+  </svg>
+  <div class="chart-tip"></div>
+</div></div>
+<div class="legend mt-3">
+  {% for s in chart.series %}<span><i style="background:{{ s.color }}"></i>{{ s.label }} <b class="text-ink tabular-nums">{{ s.last }}</b> <span class="opacity-70">today</span></span>{% endfor %}
+</div>

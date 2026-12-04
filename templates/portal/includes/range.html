@@ -1,0 +1,4 @@
+<div class="seg" role="group" aria-label="Date range">
+  {% for key, r in ranges.items %}<a class="{% if period.key == key %}on{% endif %}" href="?range={{ key }}{% if q %}&q={{ q|urlencode }}{% endif %}">{{ key }}</a>{% endfor %}
+  <a class="{% if period.key == 'month' %}on{% endif %}" href="?range=month{% if q %}&q={{ q|urlencode }}{% endif %}">Month</a>
+</div>

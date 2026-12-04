@@ -159,12 +159,12 @@ class Migration(migrations.Migration):
                     "whatsapp_number",
                     models.CharField(
                         blank=True,
-                        help_text="Kimataifa bila +, mfano 255712345678.",
+                        help_text="International format without +, e.g. 255712345678.",
                         max_length=15,
                         validators=[
                             django.core.validators.RegexValidator(
                                 "^\\d{9,15}$",
-                                "Andika tarakimu tu, kwa mfumo wa kimataifa (mfano 2557...).",
+                                "Digits only, in international format (e.g. 2557...).",
                             )
                         ],
                     ),

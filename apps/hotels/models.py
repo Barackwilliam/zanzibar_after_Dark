@@ -35,19 +35,19 @@ class Hotel(models.Model):
         decimal_places=2,
         default=Decimal("10.00"),
         validators=[MinValueValidator(0), MaxValueValidator(100)],
-        help_text="Asilimia ya faida inayogawiwa hoteli hii kwa kila booking iliyothibitishwa.",
+        help_text="Share of each confirmed booking paid to this hotel.",
     )
     contact_name = models.CharField(max_length=120, blank=True)
     contact_phone = models.CharField(max_length=30, blank=True)
     welcome_message = models.CharField(
-        max_length=200, blank=True, help_text="Hiari. Inaonekana juu ya page ya hoteli hii."
+        max_length=200, blank=True, help_text="Optional. Replaces the welcome line at the top of this hotel's page."
     )
     theme = models.ForeignKey(
         Theme, on_delete=models.SET_NULL, null=True, blank=True, related_name="hotels",
-        help_text="Acha wazi kutumia theme ya kawaida.",
+        help_text="Leave empty to use the default theme.",
     )
     is_active = models.BooleanField(
-        default=True, help_text="Ikizimwa, QR bado inafanya kazi lakini scan hazihesabiwi kwa hoteli hii."
+        default=True, help_text="When off, the QR code still opens the guest page, but scans are no longer credited to this hotel."
     )
     notes = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

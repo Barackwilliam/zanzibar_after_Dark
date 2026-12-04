@@ -1,0 +1,375 @@
+import io
+import json
+import zipfile
+
+from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.db.models import Count, ProtectedError, Q
+from django.http import Http404, HttpResponse
+from django.shortcuts import get_object_or_404, redirect
+from django.urls import reverse, reverse_lazy
+from django.utils.text import slugify
+from django.views.generic import CreateView, DeleteView, ListView, TemplateView, UpdateView, View
+
+from apps.bookings.models import Booking
+from apps.catalog.models import Category, Experience
+from apps.core.models import SiteSettings, Theme
+from apps.hotels.models import Hotel
+
+from . import charts, exports, qr, stats
+from .forms import BookingForm, CategoryForm, ExperienceForm, HotelForm, SiteSettingsForm, ThemeForm
+
+
+class StaffRequired(LoginRequiredMixin, UserPassesTestMixin):
+    login_url = reverse_lazy("portal:login")
+
+    def test_func(self):
+        return self.request.user.is_staff
+
+
+class FormPage(StaffRequired):
+    """CreateView/UpdateView zote zinatumia template moja ya form."""
+
+    template_name = "portal/form.html"
+    title = ""
+    back_url = None
+    success_message = "Saved."
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx["title"] = self.title or (f"Edit {self.object}" if getattr(self, "object", None) else "New")
+        ctx["back_url"] = self.back_url
+        ctx["delete_url"] = self.get_delete_url() if getattr(self, "object", None) else None
+        return ctx
+
+    def get_delete_url(self):
+        return None
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        messages.success(self.request, self.success_message)
+        return response
+
+
+class ConfirmDelete(StaffRequired, DeleteView):
+    template_name = "portal/confirm_delete.html"
+    warning = ""
+
+    def get_context_data(self, **kwargs):
+        return {**super().get_context_data(**kwargs), "warning": self.warning, "back_url": self.success_url}
+
+    def form_valid(self, form):
+        try:
+            response = super().form_valid(form)
+        except ProtectedError:
+            messages.error(self.request, "This cannot be deleted because it has bookings. Pause it instead.")
+            return redirect(self.success_url)
+        messages.success(self.request, "Deleted.")
+        return response
+
+
+# --- Dashboard ----------------------------------------------------------------
+
+
+class DashboardView(StaffRequired, TemplateView):
+    template_name = "portal/dashboard.html"
+
+    def get_context_data(self, **kwargs):
+        period = stats.period_from_request(self.request)
+        rows = stats.hotel_rows(period)
+        daily = stats.daily_series(period)
+        chart = charts.trend_chart(daily)
+        ranked = sorted([r for r in rows if r["visitors"] or r["clicks"] or r["bookings"]],
+                        key=lambda r: (-r["visitors"], -r["clicks"]))[:10]
+        return {
+            **super().get_context_data(**kwargs),
+            "period": period,
+            "ranges": stats.RANGES,
+            "summary": stats.summary(period),
+            "chart": chart,
+            "chart_json": json.dumps(chart["points"]),
+            "daily": daily,
+            "top_hotels": charts.bar_rows(ranked, "visitors"),
+            "top_services": charts.bar_rows(stats.top_services(period), "n"),
+            "devices": stats.device_split(period),
+            "hotel_counts": stats.lifetime_counts(),
+            "site": SiteSettings.load(),
+        }
+
+
+# --- Hotels -------------------------------------------------------------------
+
+
+class HotelListView(StaffRequired, TemplateView):
+    template_name = "portal/hotels/list.html"
+
+    def get_context_data(self, **kwargs):
+        period = stats.period_from_request(self.request)
+        q = self.request.GET.get("q", "").strip()
+        rows = stats.hotel_rows(period)
+        if q:
+            rows = [r for r in rows if q.lower() in f"{r['hotel'].name} {r['hotel'].area} {r['hotel'].ref_code}".lower()]
+        return {**super().get_context_data(**kwargs), "rows": rows, "period": period, "ranges": stats.RANGES, "q": q}
+
+
+class HotelDetailView(StaffRequired, TemplateView):
+    template_name = "portal/hotels/detail.html"
+
+    def get_context_data(self, **kwargs):
+        hotel = get_object_or_404(Hotel, pk=self.kwargs["pk"])
+        period = stats.period_from_request(self.request)
+        chart = charts.trend_chart(stats.daily_series(period, hotel))
+        return {
+            **super().get_context_data(**kwargs),
+            "hotel": hotel, "period": period, "ranges": stats.RANGES,
+            "summary": stats.summary(period, hotel),
+            "chart": chart, "chart_json": json.dumps(chart["points"]),
+            "top_services": charts.bar_rows(stats.top_services(period, hotel), "n"),
+            "public_url": qr.hotel_url(hotel),
+            "recent_bookings": hotel.bookings.select_related("category")[:8],
+        }
+
+
+class HotelCreateView(FormPage, CreateView):
+    model, form_class, title = Hotel, HotelForm, "Add hotel"
+    back_url = reverse_lazy("portal:hotels")
+    success_message = "Hotel added. Its QR code is ready to download."
+
+    def get_success_url(self):
+        return reverse("portal:hotel", args=[self.object.pk])
+
+
+class HotelUpdateView(FormPage, UpdateView):
+    model, form_class = Hotel, HotelForm
+
+    def get_success_url(self):
+        return reverse("portal:hotel", args=[self.object.pk])
+
+    def get_context_data(self, **kwargs):
+        self.back_url = reverse("portal:hotel", args=[self.object.pk])
+        return super().get_context_data(**kwargs)
+
+    def get_delete_url(self):
+        return reverse("portal:hotel-delete", args=[self.object.pk])
+
+
+class HotelDeleteView(ConfirmDelete):
+    model = Hotel
+    success_url = reverse_lazy("portal:hotels")
+    warning = ("All scans and clicks of this hotel will be deleted and its printed QR code will stop working. "
+               "To end a partnership, it is better to pause the hotel (untick Active).")
+
+
+class HotelQRView(StaffRequired, View):
+    def get(self, request, pk, kind):
+        hotel = get_object_or_404(Hotel, pk=pk)
+        name = f"{hotel.ref_code}-{slugify(hotel.name)}"
+        site = SiteSettings.load()
+        makers = {
+            "svg": (lambda: qr.qr_svg(hotel), "image/svg+xml", f"{name}-qr.svg"),
+            "png": (lambda: qr.qr_png(hotel), "image/png", f"{name}-qr.png"),
+            "card": (lambda: qr.card_png(hotel, site), "image/png", f"{name}-card.png"),
+            "pdf": (lambda: qr.card_pdf(hotel, site), "application/pdf", f"{name}-card.pdf"),
+        }
+        if kind not in makers:
+            raise Http404
+        make, content_type, filename = makers[kind]
+        response = HttpResponse(make(), content_type=content_type)
+        disposition = "inline" if request.GET.get("preview") else "attachment"
+        response["Content-Disposition"] = f'{disposition}; filename="{filename}"'
+        return response
+
+
+class QRPackView(StaffRequired, View):
+    """Kadi za PDF + QR za PNG za hoteli zote hai, ndani ya ZIP moja (kwa kuchapisha kwa pamoja)."""
+
+    def get(self, request):
+        site = SiteSettings.load()
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as zf:
+            for hotel in Hotel.objects.filter(is_active=True).order_by("ref_code"):
+                name = f"{hotel.ref_code}-{slugify(hotel.name)}"
+                zf.writestr(f"cards/{name}-card.pdf", qr.card_pdf(hotel, site))
+                zf.writestr(f"qr/{name}-qr.png", qr.qr_png(hotel))
+                zf.writestr(f"qr/{name}-qr.svg", qr.qr_svg(hotel))
+        response = HttpResponse(buffer.getvalue(), content_type="application/zip")
+        response["Content-Disposition"] = 'attachment; filename="zanzibar-after-dark-qr-codes.zip"'
+        return response
+
+
+# --- Huduma -------------------------------------------------------------------
+
+
+class ServicesView(StaffRequired, TemplateView):
+    template_name = "portal/services/list.html"
+
+    def get_context_data(self, **kwargs):
+        categories = Category.objects.prefetch_related("experiences").annotate(n=Count("experiences"))
+        return {**super().get_context_data(**kwargs), "categories": categories}
+
+
+class CategoryCreateView(FormPage, CreateView):
+    model, form_class, title = Category, CategoryForm, "Add service category"
+    back_url = success_url = reverse_lazy("portal:services")
+
+
+class CategoryUpdateView(FormPage, UpdateView):
+    model, form_class = Category, CategoryForm
+    back_url = success_url = reverse_lazy("portal:services")
+
+    def get_delete_url(self):
+        return reverse("portal:category-delete", args=[self.object.pk])
+
+
+class CategoryDeleteView(ConfirmDelete):
+    model = Category
+    success_url = reverse_lazy("portal:services")
+    warning = "All experiences in this category are deleted too. Past bookings are kept."
+
+
+class ExperienceCreateView(FormPage, CreateView):
+    model, form_class, title = Experience, ExperienceForm, "Add experience"
+    back_url = success_url = reverse_lazy("portal:services")
+
+    def get_initial(self):
+        return {"category": self.request.GET.get("category")}
+
+
+class ExperienceUpdateView(FormPage, UpdateView):
+    model, form_class = Experience, ExperienceForm
+    back_url = success_url = reverse_lazy("portal:services")
+
+    def get_delete_url(self):
+        return reverse("portal:experience-delete", args=[self.object.pk])
+
+
+class ExperienceDeleteView(ConfirmDelete):
+    model = Experience
+    success_url = reverse_lazy("portal:services")
+
+
+# --- Muonekano na mipangilio ---------------------------------------------------
+
+
+class AppearanceView(StaffRequired, TemplateView):
+    template_name = "portal/appearance.html"
+
+    def get_context_data(self, **kwargs):
+        site = SiteSettings.load()
+        themes = Theme.objects.annotate(n_hotels=Count("hotels"))
+        return {**super().get_context_data(**kwargs), "site": site, "themes": themes}
+
+
+class SiteSettingsView(FormPage, UpdateView):
+    form_class, title = SiteSettingsForm, "Brand & WhatsApp settings"
+    back_url = success_url = reverse_lazy("portal:appearance")
+
+    def get_object(self, queryset=None):
+        return SiteSettings.load()
+
+
+class ThemeCreateView(FormPage, CreateView):
+    model, form_class, title = Theme, ThemeForm, "New theme"
+    template_name = "portal/theme_form.html"
+    back_url = success_url = reverse_lazy("portal:appearance")
+
+
+class ThemeUpdateView(FormPage, UpdateView):
+    model, form_class = Theme, ThemeForm
+    template_name = "portal/theme_form.html"
+    back_url = success_url = reverse_lazy("portal:appearance")
+
+    def get_delete_url(self):
+        return reverse("portal:theme-delete", args=[self.object.pk])
+
+
+class ThemeDeleteView(ConfirmDelete):
+    model = Theme
+    success_url = reverse_lazy("portal:appearance")
+    warning = "Hotels using this theme go back to the default theme."
+
+    def form_valid(self, form):
+        if SiteSettings.load().default_theme_id == self.object.pk:
+            messages.error(self.request, "This is the default theme. Choose another default in Brand settings first.")
+            return redirect(self.success_url)
+        return super().form_valid(form)
+
+
+# --- Bookings -----------------------------------------------------------------
+
+
+class BookingListView(StaffRequired, ListView):
+    template_name = "portal/bookings/list.html"
+    paginate_by = 50
+
+    def get_queryset(self):
+        self.period = stats.month_period(self.request.GET.get("month"))
+        qs = Booking.objects.select_related("hotel").filter(
+            service_date__gte=self.period.start, service_date__lte=self.period.end)
+        self.hotel_id = self.request.GET.get("hotel") or ""
+        if self.hotel_id.isdigit():
+            qs = qs.filter(hotel_id=self.hotel_id)
+        self.q = self.request.GET.get("q", "").strip()
+        if self.q:
+            qs = qs.filter(Q(service_label__icontains=self.q) | Q(guest_name__icontains=self.q)
+                           | Q(hotel__name__icontains=self.q) | Q(hotel__ref_code__iexact=self.q))
+        return qs
+
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        confirmed = self.object_list.filter(status=Booking.STATUS_CONFIRMED)
+        return {**ctx, "period": self.period, "month": f"{self.period.start:%Y-%m}", "hotel_id": self.hotel_id,
+                "q": self.q, "hotels": Hotel.objects.order_by("ref_code"),
+                "money": stats._money_by_currency(confirmed)}
+
+
+class BookingCreateView(FormPage, CreateView):
+    model, form_class, title = Booking, BookingForm, "Record a booking"
+    back_url = success_url = reverse_lazy("portal:bookings")
+    success_message = "Booking saved and commission calculated."
+
+    def get_initial(self):
+        return {"hotel": self.request.GET.get("hotel")}
+
+    def form_valid(self, form):
+        form.instance.created_by = self.request.user
+        return super().form_valid(form)
+
+
+class BookingUpdateView(FormPage, UpdateView):
+    model, form_class = Booking, BookingForm
+    back_url = success_url = reverse_lazy("portal:bookings")
+
+    def get_delete_url(self):
+        return reverse("portal:booking-delete", args=[self.object.pk])
+
+
+class BookingDeleteView(ConfirmDelete):
+    model = Booking
+    success_url = reverse_lazy("portal:bookings")
+    warning = "Tip: setting the status to Cancelled keeps the history instead."
+
+
+# --- Ripoti -------------------------------------------------------------------
+
+
+class ReportView(StaffRequired, TemplateView):
+    template_name = "portal/reports.html"
+
+    def get_context_data(self, **kwargs):
+        period = stats.month_period(self.request.GET.get("month"))
+        rows = stats.hotel_rows(period)
+        return {**super().get_context_data(**kwargs), "period": period, "month": f"{period.start:%Y-%m}",
+                "rows": rows, "totals": stats.totals_by_currency(rows)}
+
+
+class ReportExportView(StaffRequired, View):
+    def get(self, request):
+        period = stats.month_period(request.GET.get("month"))
+        rows = stats.hotel_rows(period)
+        return exports.monthly_report(period, rows, stats.totals_by_currency(rows))
+
+
+class ActivityExportView(StaffRequired, View):
+    def get(self, request):
+        return exports.raw_events(stats.period_from_request(request))

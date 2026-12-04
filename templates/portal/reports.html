@@ -1,0 +1,35 @@
+{% extends "portal/base.html" %}{% load portal_tags %}
+{% block title %}Monthly report{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Monthly commission report</h1><p class="page-sub">What each partner hotel brought in {{ period.label }}, and the commission owed to it.</p></div>
+  <form method="get" class="flex gap-2">
+    <input class="input w-40" type="month" name="month" value="{{ month }}" aria-label="Month" onchange="this.form.submit()">
+    <a class="btn btn-primary" href="{% url 'portal:report-export' %}?month={{ month }}">{% include "portal/includes/icon.html" with name="download" %}Excel</a>
+  </form>
+</div>
+<section class="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+  {% for cur, t in totals.items %}
+    <div class="card"><p class="stat-label">Sales {{ cur }}</p><p class="stat-value">{{ t.amount|money:cur }}</p><p class="stat-note">{{ t.n }} booking{{ t.n|pluralize }}</p></div>
+    <div class="card"><p class="stat-label">Commission due {{ cur }}</p><p class="stat-value text-cyan">{{ t.commission|money:cur }}</p><p class="stat-note">To partner hotels</p></div>
+  {% empty %}
+    <div class="card col-span-2 lg:col-span-4 text-sm text-mute">No confirmed bookings in {{ period.label }} yet.</div>
+  {% endfor %}
+</section>
+<div class="card"><div class="table-wrap"><table class="table">
+  <thead><tr><th>Ref</th><th>Hotel</th><th class="num">Scans</th><th class="num">Visitors</th><th class="num">Book clicks</th><th class="num">Bookings</th><th class="num">Sales</th><th class="num">Rate</th><th class="num">Commission due</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td><span class="ref">{{ r.hotel.ref_code }}</span></td>
+      <td><a class="no-underline hover:text-cyan" href="{% url 'portal:hotel' r.hotel.pk %}?range=month">{{ r.hotel.name }}</a></td>
+      <td class="num">{{ r.scans }}</td><td class="num">{{ r.visitors }}</td><td class="num">{{ r.clicks }}</td><td class="num">{{ r.bookings }}</td>
+      <td class="num">{% for cur, m in r.money.items %}{{ m.amount|money:cur }}<br>{% empty %}–{% endfor %}</td>
+      <td class="num">{{ r.hotel.commission_rate|floatformat:"-2" }}%</td>
+      <td class="num font-semibold">{% for cur, m in r.money.items %}{{ m.commission|money:cur }}<br>{% empty %}–{% endfor %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<p class="mt-4 text-xs text-mute">Commission uses the rate saved on each booking, so changing a hotel's rate never changes past reports.</p></div>
+{% endblock %}

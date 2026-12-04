@@ -1,0 +1,59 @@
+{% extends "portal/base.html" %}{% load portal_tags %}
+{% block title %}{{ hotel.name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <a href="{% url 'portal:hotels' %}" class="mb-2 inline-flex items-center gap-1.5 text-sm text-mute no-underline hover:text-ink"><span class="size-4">{% include "portal/includes/icon.html" with name="back" %}</span>Hotels</a>
+    <h1 class="page-title flex flex-wrap items-center gap-3">{{ hotel.name }} <span class="ref text-sm">{{ hotel.ref_code }}</span>{% if not hotel.is_active %}<span class="badge badge-off">Paused</span>{% endif %}</h1>
+    <p class="page-sub">{% if hotel.area %}{{ hotel.area }} · {% endif %}Commission {{ hotel.commission_rate|floatformat:"-2" }}%{% if hotel.contact_name %} · Contact: {{ hotel.contact_name }} {{ hotel.contact_phone }}{% endif %}</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <a class="btn btn-ghost" href="{% url 'portal:booking-new' %}?hotel={{ hotel.pk }}">{% include "portal/includes/icon.html" with name="plus" %}Record booking</a>
+    <a class="btn btn-ghost" href="{% url 'portal:hotel-edit' hotel.pk %}">{% include "portal/includes/icon.html" with name="edit" %}Edit</a>
+  </div>
+</div>
+
+<div class="grid gap-4 lg:grid-cols-3">
+  <section class="card lg:row-span-2">
+    <h2 class="card-title">QR code</h2>
+    <p class="mt-1 text-sm text-mute">This code never changes. Print it once and it keeps working.</p>
+    <img src="{% url 'portal:hotel-qr' hotel.pk 'card' %}?preview=1" alt="QR card for {{ hotel.name }}" class="mt-4 w-full rounded-xl border border-line" loading="lazy">
+    <div class="mt-4 grid grid-cols-2 gap-2">
+      <a class="btn btn-primary col-span-2" href="{% url 'portal:hotel-qr' hotel.pk 'pdf' %}">{% include "portal/includes/icon.html" with name="download" %}Print card (PDF)</a>
+      <a class="btn btn-ghost" href="{% url 'portal:hotel-qr' hotel.pk 'png' %}">QR · PNG</a>
+      <a class="btn btn-ghost" href="{% url 'portal:hotel-qr' hotel.pk 'svg' %}">QR · SVG</a>
+    </div>
+    <div class="mt-4 rounded-xl border border-line bg-night/50 p-3">
+      <p class="text-xs text-mute">Guest link</p>
+      <div class="mt-1 flex items-center gap-2"><code class="min-w-0 flex-1 truncate text-sm">{{ public_url }}</code>
+        <button type="button" class="btn btn-ghost btn-sm" data-copy="{{ public_url }}">Copy</button></div>
+    </div>
+  </section>
+
+  <section class="lg:col-span-2">
+    <div class="mb-3 flex justify-end">{% include "portal/includes/range.html" %}</div>
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div class="card"><p class="stat-label">Scans</p><p class="stat-value">{{ summary.scans }}</p></div>
+      <div class="card"><p class="stat-label">Visitors</p><p class="stat-value">{{ summary.visitors }}</p></div>
+      <div class="card"><p class="stat-label">Book clicks</p><p class="stat-value">{{ summary.clicks }}</p><p class="stat-note">{{ summary.conversion }}% conversion</p></div>
+      <div class="card"><p class="stat-label">Bookings</p><p class="stat-value">{{ summary.bookings }}</p>
+        <p class="stat-note">{% for cur, m in summary.money.items %}{{ m.commission|money:cur }} due{% if not forloop.last %} · {% endif %}{% empty %}–{% endfor %}</p></div>
+    </div>
+    <div class="card mt-4"><h2 class="card-title mb-4">Daily activity</h2>{% include "portal/includes/trend_chart.html" %}</div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title mb-4">Services requested</h2>
+    {% if top_services %}<ol class="space-y-3">{% for s in top_services %}
+      <li><div class="mb-1.5 flex justify-between gap-3 text-sm"><span class="truncate">{{ s.label }}</span><b class="tabular-nums">{{ s.n }}</b></div><div class="hbar"><span style="width:{{ s.pct }}%;background:#10AFD6"></span></div></li>
+    {% endfor %}</ol>{% else %}<p class="text-sm text-mute">No Book clicks in this period.</p>{% endif %}
+  </section>
+  <section class="card">
+    <h2 class="card-title mb-4">Recent bookings</h2>
+    {% if recent_bookings %}<ul class="divide-y divide-line">{% for b in recent_bookings %}
+      <li class="flex justify-between gap-3 py-2.5 text-sm"><a class="truncate no-underline hover:text-cyan" href="{% url 'portal:booking-edit' b.pk %}">{{ b.service_label }}<span class="block text-xs text-mute">{{ b.service_date|date:"d M Y" }}{% if b.status == 'cancelled' %} · cancelled{% endif %}</span></a>
+        <span class="shrink-0 text-right tabular-nums">{{ b.amount|money:b.currency }}<span class="block text-xs text-mute">{{ b.commission_amount|money:b.currency }} commission</span></span></li>
+    {% endfor %}</ul>{% else %}<p class="text-sm text-mute">No bookings recorded yet.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

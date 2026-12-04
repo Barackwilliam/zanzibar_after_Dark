@@ -6,8 +6,9 @@ from apps.core.views import healthz
 
 urlpatterns = [
     path("healthz", healthz, name="healthz"),
-    # Django admin ni ya developer tu; mteja atatumia portal yake (hatua ya 4).
+    # Django admin ni ya developer tu; mteja anatumia /portal/.
     path("dj-admin/", admin.site.urls),
+    path("portal/", include("apps.portal.urls")),
     path("", include("apps.guest.urls")),
 ]
 

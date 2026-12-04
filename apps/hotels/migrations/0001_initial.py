@@ -48,7 +48,7 @@ class Migration(migrations.Migration):
                     models.DecimalField(
                         decimal_places=2,
                         default=Decimal("10.00"),
-                        help_text="Asilimia ya faida inayogawiwa hoteli hii kwa kila booking iliyothibitishwa.",
+                        help_text="Share of each confirmed booking paid to this hotel.",
                         max_digits=5,
                         validators=[
                             django.core.validators.MinValueValidator(0),
@@ -63,7 +63,7 @@ class Migration(migrations.Migration):
                     "welcome_message",
                     models.CharField(
                         blank=True,
-                        help_text="Hiari. Inaonekana juu ya page ya hoteli hii.",
+                        help_text="Optional. Replaces the welcome line at the top of this hotel's page.",
                         max_length=200,
                     ),
                 ),
@@ -71,7 +71,7 @@ class Migration(migrations.Migration):
                     "is_active",
                     models.BooleanField(
                         default=True,
-                        help_text="Ikizimwa, QR bado inafanya kazi lakini scan hazihesabiwi kwa hoteli hii.",
+                        help_text="When off, the QR code still opens the guest page, but scans are no longer credited to this hotel.",
                     ),
                 ),
                 ("notes", models.TextField(blank=True)),
@@ -81,7 +81,7 @@ class Migration(migrations.Migration):
                     "theme",
                     models.ForeignKey(
                         blank=True,
-                        help_text="Acha wazi kutumia theme ya kawaida.",
+                        help_text="Leave empty to use the default theme.",
                         null=True,
                         on_delete=django.db.models.deletion.SET_NULL,
                         related_name="hotels",

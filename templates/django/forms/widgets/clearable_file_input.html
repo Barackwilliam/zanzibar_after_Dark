@@ -1,0 +1,8 @@
+<div class="filebox">
+  {% if widget.is_initial %}
+    {% if widget.value.url %}<img src="{{ widget.value.url }}" alt="" loading="lazy">{% endif %}
+    {% if not widget.required %}<label class="flex items-center gap-2 text-sm text-mute"><input type="checkbox" name="{{ widget.checkbox_name }}" id="{{ widget.checkbox_id }}"{% if widget.attrs.disabled %} disabled{% endif %}{% if widget.attrs.checked %} checked{% endif %}> Remove</label>{% endif %}
+  {% endif %}
+  <input type="{{ widget.type }}" name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %} accept="image/*">
+</div>
+<p class="help">JPG, PNG or WebP. Converted to a light WebP automatically.</p>

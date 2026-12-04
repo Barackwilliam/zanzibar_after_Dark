@@ -61,7 +61,9 @@ apps/bookings/   # Booking iliyothibitishwa + gawio (asilimia inanakiliwa wakati
 apps/guest/      # kurasa za wageni: / (bila hoteli), /h/<token> (scan), /go/<token>/<kundi>/<huduma>/ (click -> WhatsApp)
 apps/catalog/management/commands/seed_demo.py  # maudhui ya mwanzo (huduma 8 za mteja) + hoteli 3 za mfano
 apps/catalog/demo_images/  # picha za mfano (Unsplash, leseni huru) mpaka mteja atume zake
-apps/portal/     # portal ya mteja
+apps/portal/     # portal ya mteja (/portal/): views.py, forms.py, stats.py (takwimu), charts.py, qr.py (QR + kadi A6), exports.py (Excel), auth.py (login yenye lockout)
+templates/portal/ # kurasa za portal; templates/django/forms/ = widgets zilizobadilishwa (picha)
+static/js/portal.js # hover ya chart, copy link, preview ya theme (vanilla JS)
 templates/guest/ # ukurasa wa mgeni (page.html); templates/icons/ = SVG za inline
 assets/css/      # chanzo cha Tailwind (guest.css, portal.css)
 static/          # CSS iliyocompiliwa (static/css/, iko kwenye git), fonts (Outfit, OFL), brand/ (logo, icons)
@@ -78,6 +80,7 @@ cp .env.example .env            # jaza SECRET_KEY; DATABASE_URL ya Postgres ya l
 .venv/bin/python manage.py migrate
 .venv/bin/python manage.py seed_demo --whatsapp 2557XXXXXXXX   # maudhui ya mwanzo
 npm install && npm run build    # baada ya kubadilisha templates/CSS (Tailwind)
+.venv/bin/python manage.py createsuperuser   # akaunti ya admin wa portal (lazima is_staff)
 .venv/bin/python manage.py runserver
 .venv/bin/python manage.py test
 .venv/bin/python manage.py collectstatic --noinput   # production
@@ -92,6 +95,7 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`: domains, zimetenganishwa kwa koma.
 - `DATABASE_URL`: Postgres (dev local; production Supabase). Port 6543 (transaction pooler) inazima prepared statements kiotomatiki.
 - `SUPABASE_PROJECT_REF`, `SUPABASE_STORAGE_BUCKET`, `SUPABASE_STORAGE_REGION`, `SUPABASE_S3_ACCESS_KEY_ID`, `SUPABASE_S3_SECRET_ACCESS_KEY`: picha kwenye Supabase Storage. Zikiachwa wazi, picha zinakaa `media/` ya local.
+- `PUBLIC_BASE_URL`: domain ya umma ambayo QR zinaelekeza (mfano https://zanzibarafterdark.com). LAZIMA iwe sahihi kabla ya kuchapisha QR.
 - `NUM_PROXIES`: idadi ya reverse proxies (nginx = 1) ili IP halisi ya mgeni itumike kwenye visitor_hash.
 - `WHATSAPP_NUMBER`: hiari, inatumiwa na `seed_demo` tu (namba halisi inakaa kwenye SiteSettings, sio git).
 - `SECURE_SSL_REDIRECT`, `SECURE_HSTS_SECONDS`, `LOG_LEVEL`: hiari.
@@ -114,6 +118,11 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - Ukurasa wa mgeni: CSS yote inline (~15KB), font moja (Outfit) ya ndani yenye preload, hakuna JS; animations ni CSS tu. Kwa sababu ya lengo la kufunguka <1s.
 - HTML ya ukurasa wa mgeni inawekwa cache (LocMem, dakika 10) lakini scan inarekodiwa kila mara; DEBUG=true inazima cache hiyo.
 - Hoteli iliyozimwa: QR inaonyesha ukurasa wa kawaida (Ref WEB) na scan hazihesabiwi.
+- QR: error correction H, navy juu ya nyeupe, logo katikati ~20%; imethibitishwa kusomeka hata ikipunguzwa 25%. Rangi za kinyume hazitumiki kwa sababu baadhi ya kamera haziwezi kuzisoma.
+- Portal ni ya Kiingereza (UI, help texts, messages); comments za code zinaweza kuwa Kiswahili.
+- Charts ni SVG za server + JS ndogo ya hover; palette ya series (#10AFD6 wageni, #D4842A clicks) imepita validator ya dataviz (dark).
+- Login ya portal: akaunti lazima iwe is_staff; majaribio 5 mabaya kwa IP = kufungiwa dakika 15.
+- Hoteli yenye bookings haifutwi (PROTECT); njia sahihi ya kusitisha ni kuizima.
 - Django 5.2 LTS badala ya 6.x, kwa sababu ina support ndefu (hadi 2028) kwa mfumo utakaokabidhiwa mteja.
 - Picha: Unsplash/Pexels tu (leseni huru) hadi mteja atume zake.
 - Hoteli zote zinaanza na theme moja, lakini kila hoteli inaweza kupewa theme yake baadaye.
@@ -129,6 +138,7 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 ## ✅ Hali ilivyo sasa
 Imekamilika:
 - Mahitaji, invoice, majibu ya maswali 12 na voice note ya mteja yamechambuliwa; stack imeamuliwa.
+- Portal kamili: dashboard (KPIs, chart ya kila siku, hoteli bora, huduma zinazoombwa), hoteli + QR (SVG/PNG/kadi PDF, ZIP ya zote), huduma, muonekano (themes + preview), bookings + gawio, ripoti ya mwezi, Excel (ripoti + shughuli ghafi), kubadilisha password. Tests 34.
 - Ukurasa wa mgeni (premium, dark, mobile-first) + kurekodi scan/click + redirect ya WhatsApp yenye `Ref`; seed ya huduma 8; tests 18. Imekaguliwa kwa screenshots (iPhone na desktop).
 - Models + migrations (core, hotels, catalog, analytics, bookings), tests za codes, gawio, picha na kinga ya RLS (imejaribiwa kwa roles za anon/authenticated).
 - Scaffold ya Django: settings kutoka env, Supabase DB (pamoja na pooler) na Storage, WhiteNoise, security headers, `/healthz` + tests. Imethibitishwa: tests, `check --deploy`, gunicorn.
@@ -140,9 +150,7 @@ Inaendelea:
 - Hakuna bado.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. Portal: hoteli + QR (kutengeneza/kupakua), huduma, theme, picha.
-2. Dashboard ya takwimu + ripoti ya gawio ya mwezi + Excel export.
-3. Ukaguzi wa kasi (Lighthouse) na deploy.
-4. Bado zinasubiriwa: orodha ya hoteli 20, picha halisi, funguo za Supabase (kwenye .env/secrets, sio chat), uamuzi wa hosting.
+1. Ukaguzi wa kasi (Lighthouse) na deploy.
+2. Bado zinasubiriwa: orodha ya hoteli 20, picha halisi, funguo za Supabase (kwenye .env/secrets, sio chat), uamuzi wa hosting.
 
 Ilisasishwa mwisho: 2026-12-04

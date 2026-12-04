@@ -1,0 +1,57 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#060C1D">
+<title>{% block title %}Portal{% endblock %} · Zanzibar After Dark</title>
+<link rel="icon" href="{% static 'brand/favicon.ico' %}" sizes="any">
+<link rel="preload" href="{% static 'fonts/outfit-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'css/portal.css' %}">
+<script src="{% static 'js/portal.js' %}" defer></script>
+</head>
+<body>
+{% with section=request.resolver_match.url_name %}
+<div class="shell">
+  <aside class="sidebar">
+    <a href="{% url 'portal:dashboard' %}" class="mb-6 flex items-center gap-3 px-2 no-underline">
+      <img src="{% static 'brand/logo-128.webp' %}" width="40" height="40" alt="" class="rounded-full shadow-[0_0_24px_rgb(28_200_240/.45)]">
+      <span class="text-xs font-semibold tracking-[.18em] uppercase leading-tight">Zanzibar<br>After Dark</span>
+    </a>
+    {% include "portal/includes/nav.html" with variant="side" %}
+    <div class="mt-auto border-t border-line pt-4">
+      <a class="nav-link" href="/" target="_blank" rel="noopener">{% include "portal/includes/icon.html" with name="external" %}View guest page</a>
+      <a class="nav-link {% if section == 'password' %}active{% endif %}" href="{% url 'portal:password' %}">{% include "portal/includes/icon.html" with name="key" %}Change password</a>
+      <form method="post" action="{% url 'portal:logout' %}">{% csrf_token %}
+        <button class="nav-link w-full cursor-pointer">{% include "portal/includes/icon.html" with name="logout" %}Log out</button>
+      </form>
+      <p class="mt-3 px-3 text-xs text-mute">Signed in as {{ request.user.get_username }}</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="mb-5 flex items-center justify-between lg:hidden">
+      <a href="{% url 'portal:dashboard' %}" class="flex items-center gap-2.5 no-underline">
+        <img src="{% static 'brand/logo-128.webp' %}" width="34" height="34" alt="" class="rounded-full">
+        <span class="text-[.7rem] font-semibold tracking-[.18em] uppercase">Zanzibar After Dark</span>
+      </a>
+      <details class="relative">
+        <summary class="btn btn-ghost btn-sm list-none">Menu</summary>
+        <div class="absolute right-0 z-50 mt-2 w-56 rounded-xl border border-line bg-panel-2 p-2 shadow-2xl">
+          <a class="nav-link" href="{% url 'portal:appearance' %}">{% include "portal/includes/icon.html" with name="appearance" %}Appearance</a>
+          <a class="nav-link" href="/" target="_blank" rel="noopener">{% include "portal/includes/icon.html" with name="external" %}Guest page</a>
+          <a class="nav-link" href="{% url 'portal:password' %}">{% include "portal/includes/icon.html" with name="key" %}Change password</a>
+          <form method="post" action="{% url 'portal:logout' %}">{% csrf_token %}<button class="nav-link w-full cursor-pointer">{% include "portal/includes/icon.html" with name="logout" %}Log out</button></form>
+        </div>
+      </details>
+    </div>
+
+    {% for message in messages %}<div class="flash {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<nav class="mobile-nav" aria-label="Main">{% include "portal/includes/nav.html" with variant="bottom" %}</nav>
+{% endwith %}
+</body>
+</html>

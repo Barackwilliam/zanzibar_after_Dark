@@ -1,0 +1,29 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#060C1D">
+<title>Sign in · Zanzibar After Dark</title>
+<link rel="icon" href="{% static 'brand/favicon.ico' %}" sizes="any">
+<link rel="stylesheet" href="{% static 'css/portal.css' %}">
+</head>
+<body class="grid min-h-dvh place-items-center px-5">
+  <main class="w-full max-w-sm">
+    <div class="mb-8 text-center">
+      <img src="{% static 'brand/logo-256.webp' %}" width="112" height="112" alt="Zanzibar After Dark" class="mx-auto rounded-full shadow-[0_0_60px_rgb(28_200_240/.45)]">
+      <h1 class="mt-6 text-2xl font-semibold tracking-tight">Welcome back</h1>
+      <p class="mt-1 text-sm text-mute">Sign in to manage hotels, QR codes and bookings.</p>
+    </div>
+    <form method="post" class="card space-y-5">
+      {% csrf_token %}
+      {% for error in form.non_field_errors %}<div class="flash error">{{ error }}</div>{% endfor %}
+      <div class="field"><label for="id_username">Username</label>
+        <input id="id_username" name="username" autocomplete="username" required autofocus value="{{ form.username.value|default:'' }}"></div>
+      <div class="field"><label for="id_password">Password</label>
+        <input id="id_password" name="password" type="password" autocomplete="current-password" required></div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn btn-primary w-full py-3">Sign in</button>
+    </form>
+  </main>
+</body>
+</html>

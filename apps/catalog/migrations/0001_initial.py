@@ -29,7 +29,7 @@ class Migration(migrations.Migration):
                     "headline",
                     models.CharField(
                         blank=True,
-                        help_text="Mfano: Unforgettable Island Adventures",
+                        help_text="Example: Unforgettable Island Adventures",
                         max_length=120,
                     ),
                 ),
@@ -83,7 +83,7 @@ class Migration(migrations.Migration):
                 (
                     "duration",
                     models.CharField(
-                        blank=True, help_text="Mfano: Full day, 3 hours", max_length=40
+                        blank=True, help_text="Example: Full day, 3 hours", max_length=40
                     ),
                 ),
                 (

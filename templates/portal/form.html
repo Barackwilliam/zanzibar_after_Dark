@@ -1,0 +1,22 @@
+{% extends "portal/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    {% if back_url %}<a href="{{ back_url }}" class="mb-2 inline-flex items-center gap-1.5 text-sm text-mute no-underline hover:text-ink"><span class="size-4">{% include "portal/includes/icon.html" with name="back" %}</span>Back</a>{% endif %}
+    <h1 class="page-title">{{ title }}</h1>
+  </div>
+</div>
+<form method="post" enctype="multipart/form-data" class="card max-w-3xl">
+  {% csrf_token %}
+  {% for error in form.non_field_errors %}<div class="flash error">{{ error }}</div>{% endfor %}
+  <div class="form-grid">
+    {% for field in form %}{% include "portal/includes/field.html" with wide="name description intro notes summary tagline" %}{% endfor %}
+  </div>
+  <div class="mt-8 flex flex-wrap items-center gap-3 border-t border-line pt-5">
+    <button class="btn btn-primary">Save</button>
+    {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}">Cancel</a>{% endif %}
+    {% if delete_url %}<a class="btn btn-danger ml-auto" href="{{ delete_url }}">Delete</a>{% endif %}
+  </div>
+</form>
+{% endblock %}

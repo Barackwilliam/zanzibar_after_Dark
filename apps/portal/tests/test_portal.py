@@ -1,0 +1,163 @@
+import zipfile
+from datetime import timedelta
+from decimal import Decimal
+from io import BytesIO
+
+from django.contrib.auth.models import User
+from django.core.cache import cache
+from django.test import TestCase, override_settings
+from django.utils import timezone
+from openpyxl import load_workbook
+
+from apps.analytics.models import BookClick, ScanEvent
+from apps.bookings.models import Booking
+from apps.catalog.models import Category
+from apps.hotels.models import Hotel
+from apps.portal import stats
+
+
+class PortalTestCase(TestCase):
+    def setUp(self):
+        cache.clear()
+        self.admin = User.objects.create_user("boss", password="Strong-Pass-123", is_staff=True)
+        self.client.force_login(self.admin)
+        self.hotel = Hotel.objects.create(name="Coral Bay", commission_rate=Decimal("10"))
+        self.safari = Category.objects.create(name="Safari")
+
+
+class AccessTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def test_anonymous_is_redirected_to_login(self):
+        response = self.client.get("/portal/")
+        self.assertRedirects(response, "/portal/login/?next=/portal/")
+
+    def test_non_staff_cannot_log_in(self):
+        User.objects.create_user("guest", password="Strong-Pass-123")
+        response = self.client.post("/portal/login/", {"username": "guest", "password": "Strong-Pass-123"})
+        self.assertContains(response, "not allowed")
+        self.assertEqual(self.client.get("/portal/").status_code, 302)
+
+    def test_login_is_locked_after_repeated_failures(self):
+        User.objects.create_user("boss", password="Strong-Pass-123", is_staff=True)
+        for _ in range(5):
+            self.client.post("/portal/login/", {"username": "boss", "password": "wrong"})
+        response = self.client.post("/portal/login/", {"username": "boss", "password": "Strong-Pass-123"})
+        self.assertEqual(response.status_code, 429)
+        self.assertEqual(self.client.get("/portal/").status_code, 302)
+
+    def test_staff_login_works(self):
+        User.objects.create_user("boss", password="Strong-Pass-123", is_staff=True)
+        response = self.client.post("/portal/login/", {"username": "boss", "password": "Strong-Pass-123"})
+        self.assertRedirects(response, "/portal/")
+
+
+class PageTests(PortalTestCase):
+    def test_all_pages_render(self):
+        Booking.objects.create(hotel=self.hotel, service_label="Safari", amount=Decimal("100"))
+        for url in ["/portal/", "/portal/?range=7d", "/portal/?range=custom&start=2026-01-01&end=2026-01-31",
+                    "/portal/hotels/", f"/portal/hotels/{self.hotel.pk}/", "/portal/hotels/new/",
+                    f"/portal/hotels/{self.hotel.pk}/edit/", "/portal/services/", "/portal/appearance/",
+                    "/portal/appearance/settings/", "/portal/appearance/themes/new/", "/portal/bookings/",
+                    "/portal/bookings/new/", "/portal/reports/", "/portal/reports/?month=2026-02", "/portal/password/"]:
+            with self.subTest(url=url):
+                self.assertEqual(self.client.get(url).status_code, 200)
+
+    def test_create_hotel_generates_codes_and_qr(self):
+        response = self.client.post("/portal/hotels/new/", {"name": "Sunset Villas", "area": "Paje",
+                                                            "commission_rate": "12.5", "is_active": "on"})
+        hotel = Hotel.objects.get(name="Sunset Villas")
+        self.assertRedirects(response, f"/portal/hotels/{hotel.pk}/")
+        self.assertEqual(hotel.ref_code, "ZAD-H002")
+        for kind, ctype in [("svg", "image/svg+xml"), ("png", "image/png"), ("card", "image/png"),
+                            ("pdf", "application/pdf")]:
+            r = self.client.get(f"/portal/hotels/{hotel.pk}/qr/{kind}/")
+            self.assertEqual((r.status_code, r["Content-Type"]), (200, ctype))
+        self.assertEqual(self.client.get(f"/portal/hotels/{hotel.pk}/qr/exe/").status_code, 404)
+
+    @override_settings(PUBLIC_BASE_URL="https://zanzibarafterdark.com")
+    def test_qr_svg_encodes_permanent_url(self):
+        from apps.portal.qr import hotel_url
+
+        self.assertEqual(hotel_url(self.hotel), f"https://zanzibarafterdark.com/h/{self.hotel.qr_token}")
+
+    def test_qr_pack_contains_active_hotels_only(self):
+        Hotel.objects.create(name="Paused Inn", is_active=False)
+        r = self.client.get("/portal/hotels/qr-pack.zip")
+        names = zipfile.ZipFile(BytesIO(r.content)).namelist()
+        self.assertIn("cards/ZAD-H001-coral-bay-card.pdf", names)
+        self.assertFalse(any("paused" in n for n in names))
+
+    def test_hotel_with_bookings_cannot_be_deleted(self):
+        Booking.objects.create(hotel=self.hotel, service_label="Safari", amount=Decimal("100"))
+        self.client.post(f"/portal/hotels/{self.hotel.pk}/delete/")
+        self.assertTrue(Hotel.objects.filter(pk=self.hotel.pk).exists())
+
+    def test_booking_form_fills_label_and_commission(self):
+        r = self.client.post("/portal/bookings/new/", {
+            "hotel": self.hotel.pk, "category": self.safari.pk, "guests": 2, "service_date": "2026-11-20",
+            "amount": "250", "currency": "USD", "status": "confirmed"})
+        self.assertRedirects(r, "/portal/bookings/")
+        booking = Booking.objects.get()
+        self.assertEqual((booking.service_label, booking.commission_amount, booking.created_by),
+                         ("Safari", Decimal("25.00"), self.admin))
+
+    def test_booking_form_requires_some_service(self):
+        r = self.client.post("/portal/bookings/new/", {"hotel": self.hotel.pk, "guests": 1, "service_date": "2026-11-20",
+                                                       "amount": "10", "currency": "USD", "status": "confirmed"})
+        self.assertContains(r, "Choose a service")
+        self.assertFalse(Booking.objects.exists())
+
+
+class StatsAndExportTests(PortalTestCase):
+    def setUp(self):
+        super().setUp()
+        other = Hotel.objects.create(name="Other", commission_rate=Decimal("20"))
+        for visitor in ["a", "a", "b"]:
+            ScanEvent.objects.create(hotel=self.hotel, visitor_hash=visitor, device="mobile")
+        ScanEvent.objects.create(hotel=self.hotel, visitor_hash="bot", is_bot=True)
+        old = ScanEvent.objects.create(hotel=self.hotel, visitor_hash="old")
+        ScanEvent.objects.filter(pk=old.pk).update(created_at=timezone.now() - timedelta(days=60))
+        BookClick.objects.create(hotel=self.hotel, category=self.safari, label="Safari", visitor_hash="a")
+        today = timezone.localdate()
+        Booking.objects.create(hotel=self.hotel, service_label="Safari", amount=Decimal("100"), service_date=today)
+        Booking.objects.create(hotel=other, service_label="Safari", amount=Decimal("50"), service_date=today)
+        Booking.objects.create(hotel=other, service_label="Safari", amount=Decimal("999"), service_date=today,
+                               status=Booking.STATUS_CANCELLED)
+        self.period = stats.Period(today - timedelta(days=29), today)
+
+    def test_summary_excludes_bots_old_events_and_cancelled(self):
+        s = stats.summary(self.period)
+        self.assertEqual((s.scans, s.visitors, s.clicks, s.bookings), (3, 2, 1, 2))
+        self.assertEqual(s.conversion, 50.0)
+        self.assertEqual(s.money["USD"]["amount"], Decimal("150"))
+
+    def test_hotel_rows_and_commission_totals(self):
+        rows = {r["hotel"].name: r for r in stats.hotel_rows(self.period)}
+        self.assertEqual(rows["Coral Bay"]["money"]["USD"]["commission"], Decimal("10.00"))
+        self.assertEqual(rows["Other"]["money"]["USD"]["commission"], Decimal("10.00"))
+        totals = stats.totals_by_currency(rows.values())
+        self.assertEqual(totals["USD"]["commission"], Decimal("20.00"))
+
+    def test_daily_series_has_every_day(self):
+        series = stats.daily_series(self.period)
+        self.assertEqual(len(series), 30)
+        self.assertEqual(series[-1]["scans"], 3)
+
+    def test_monthly_excel_report(self):
+        r = self.client.get(f"/portal/reports/export.xlsx?month={timezone.localdate():%Y-%m}")
+        wb = load_workbook(BytesIO(r.content))
+        summary = wb.worksheets[0]
+        header = [c.value for c in summary[1]]
+        self.assertIn("Commission due USD", header)
+        last = [c.value for c in summary[summary.max_row]]
+        self.assertEqual(last[1], "TOTAL")
+        self.assertEqual(last[header.index("Commission due USD")], 20.0)
+        self.assertEqual(wb["Bookings"].max_row, 4)  # header + 3 (pamoja na iliyofutwa, ina status yake)
+
+    def test_activity_excel_export(self):
+        r = self.client.get("/portal/activity.xlsx?range=30d")
+        wb = load_workbook(BytesIO(r.content))
+        self.assertEqual(wb["Scans"].max_row, 4)  # header + scans 3 za binadamu
+        self.assertEqual(wb["Book clicks"].max_row, 2)

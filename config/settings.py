@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "whitenoise.runserver_nostatic",
     "django.contrib.staticfiles",
+    "django.forms",
     "storages",
     "apps.core",
     "apps.hotels",
@@ -85,6 +86,8 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = "config.wsgi.application"
+# Templates za widgets za forms zinaweza kubadilishwa kutoka templates/django/forms/.
+FORM_RENDERER = "django.forms.renderers.TemplatesSetting"
 
 
 # --- Database (Supabase Postgres) -------------------------------------------
@@ -116,6 +119,10 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
+
+
+LOGIN_URL = "portal:login"
+LOGIN_REDIRECT_URL = "portal:dashboard"
 
 
 # --- Lugha na muda ----------------------------------------------------------
@@ -191,6 +198,10 @@ if not DEBUG:
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 X_FRAME_OPTIONS = "DENY"
+
+
+# Domain ya umma: QR codes zinaelekeza hapa. Lazima iwe sahihi kabla ya kuchapisha QR.
+PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "http://localhost:8000")
 
 
 # --- Takwimu ----------------------------------------------------------------

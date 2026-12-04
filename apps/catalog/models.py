@@ -10,7 +10,7 @@ class Category(models.Model):
 
     name = models.CharField(max_length=80)
     slug = models.SlugField(max_length=90, unique=True)
-    headline = models.CharField(max_length=120, blank=True, help_text="Mfano: Unforgettable Island Adventures")
+    headline = models.CharField(max_length=120, blank=True, help_text="Example: Unforgettable Island Adventures")
     description = models.TextField(blank=True)
     image = models.ImageField(upload_to="categories/", blank=True)
     image_small = models.ImageField(upload_to="categories/", blank=True, editable=False)
@@ -43,7 +43,7 @@ class Experience(models.Model):
     name = models.CharField(max_length=100)
     slug = models.SlugField(max_length=110)
     summary = models.CharField(max_length=200, blank=True)
-    duration = models.CharField(max_length=40, blank=True, help_text="Mfano: Full day, 3 hours")
+    duration = models.CharField(max_length=40, blank=True, help_text="Example: Full day, 3 hours")
     price_from = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     currency = models.CharField(max_length=3, default="USD", choices=[("USD", "USD"), ("TZS", "TZS")])
     image = models.ImageField(upload_to="experiences/", blank=True)

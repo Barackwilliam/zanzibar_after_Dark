@@ -64,8 +64,8 @@ class SiteSettings(models.Model):
     whatsapp_number = models.CharField(
         max_length=15,
         blank=True,
-        help_text="Kimataifa bila +, mfano 255712345678.",
-        validators=[RegexValidator(r"^\d{9,15}$", "Andika tarakimu tu, kwa mfumo wa kimataifa (mfano 2557...).")],
+        help_text="International format without +, e.g. 255712345678.",
+        validators=[RegexValidator(r"^\d{9,15}$", "Digits only, in international format (e.g. 2557...).")],
     )
     default_theme = models.ForeignKey(Theme, on_delete=models.PROTECT, null=True, blank=True, related_name="+")
     logo = models.ImageField(upload_to="brand/", blank=True)
@@ -83,7 +83,7 @@ class SiteSettings(models.Model):
         if self.whatsapp_number:
             self.whatsapp_number = re.sub(r"\D", "", self.whatsapp_number)
         if self.pk and self.pk != 1:
-            raise ValidationError("Kuna mpangilio mmoja tu.")
+            raise ValidationError("There is only one settings record.")
 
     def save(self, *args, **kwargs):
         self.pk = 1

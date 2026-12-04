@@ -1,0 +1,37 @@
+{% extends "portal/base.html" %}
+{% block title %}Appearance{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1 class="page-title">Appearance</h1><p class="page-sub">Brand, WhatsApp number, colours and layout of the guest pages.</p></div>
+</div>
+<div class="grid gap-4 lg:grid-cols-2">
+  <section class="card">
+    <div class="flex items-start justify-between gap-3">
+      <div><h2 class="card-title">Brand &amp; WhatsApp</h2><p class="mt-1 text-sm text-mute">Shown on every guest page.</p></div>
+      <a class="btn btn-ghost btn-sm" href="{% url 'portal:settings' %}">{% include "portal/includes/icon.html" with name="edit" %}Edit</a>
+    </div>
+    <dl class="mt-4 grid grid-cols-[8rem_1fr] gap-x-4 gap-y-2.5 text-sm">
+      <dt class="text-mute">Name</dt><dd>{{ site.brand_name }}</dd>
+      <dt class="text-mute">Headline</dt><dd>{{ site.tagline }}</dd>
+      <dt class="text-mute">WhatsApp</dt><dd>{% if site.whatsapp_number %}+{{ site.whatsapp_number }}{% else %}<span class="text-bad">Not set</span>{% endif %}</dd>
+      <dt class="text-mute">Default theme</dt><dd>{{ site.default_theme|default:"–" }}</dd>
+    </dl>
+  </section>
+  <section class="card">
+    <div class="flex items-start justify-between gap-3">
+      <div><h2 class="card-title">Themes</h2><p class="mt-1 text-sm text-mute">Give a hotel its own look by choosing a theme on the hotel.</p></div>
+      <a class="btn btn-ghost btn-sm" href="{% url 'portal:theme-new' %}">{% include "portal/includes/icon.html" with name="plus" %}New theme</a>
+    </div>
+    <ul class="mt-4 grid gap-2">
+      {% for t in themes %}
+      <li><a href="{% url 'portal:theme-edit' t.pk %}" class="flex items-center gap-3 rounded-xl border border-line bg-night/40 p-3 no-underline hover:border-cyan/40">
+        <span class="flex -space-x-1.5">
+          <i class="size-6 rounded-full ring-2 ring-panel" style="background:{{ t.background }}"></i><i class="size-6 rounded-full ring-2 ring-panel" style="background:{{ t.surface }}"></i><i class="size-6 rounded-full ring-2 ring-panel" style="background:{{ t.accent }}"></i><i class="size-6 rounded-full ring-2 ring-panel" style="background:{{ t.accent_2 }}"></i></span>
+        <span class="flex-1 font-medium">{{ t.name }}{% if site.default_theme_id == t.pk %} <span class="badge badge-on ml-1">Default</span>{% endif %}</span>
+        <span class="text-xs text-mute">{{ t.n_hotels }} hotel{{ t.n_hotels|pluralize }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "portal/base.html" %}{% load portal_tags %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-sub">{{ period.label }} · {{ period.start|date:"d M" }} – {{ period.end|date:"d M Y" }} · {{ hotel_counts.active }} active hotel{{ hotel_counts.active|pluralize }}</p>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    {% include "portal/includes/range.html" %}
+    <a class="btn btn-ghost" href="{% url 'portal:activity-export' %}?range={{ period.key }}">{% include "portal/includes/icon.html" with name="download" %}Excel</a>
+  </div>
+</div>
+
+{% if not site.whatsapp_number %}<div class="flash error">The WhatsApp number is not set, so the Book buttons cannot work yet. <a href="{% url 'portal:settings' %}" class="font-semibold underline">Add it now</a>.</div>{% endif %}
+
+<section class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+  <div class="card"><p class="stat-label">QR scans</p><p class="stat-value">{{ summary.scans }}</p><p class="stat-note">All page opens from hotel QR codes</p></div>
+  <div class="card"><p class="stat-label">Unique visitors</p><p class="stat-value">{{ summary.visitors }}</p><p class="stat-note">Different guests per day</p></div>
+  <div class="card"><p class="stat-label">Book clicks</p><p class="stat-value">{{ summary.clicks }}</p><p class="stat-note">{{ summary.conversion }}% of visitors tapped Book</p></div>
+  <div class="card"><p class="stat-label">Confirmed bookings</p><p class="stat-value">{{ summary.bookings }}</p>
+    <p class="stat-note">{% for cur, m in summary.money.items %}{{ m.amount|money:cur }} sales{% if not forloop.last %} · {% endif %}{% empty %}Recorded in Bookings{% endfor %}</p></div>
+</section>
+
+<section class="card mt-4">
+  <div class="mb-4 flex items-baseline justify-between gap-3">
+    <h2 class="card-title">Daily activity</h2>
+    <details class="text-sm text-mute"><summary class="cursor-pointer">View as table</summary>
+      <div class="absolute right-6 z-20 mt-2 max-h-80 w-72 overflow-auto rounded-xl border border-line bg-panel-2 p-3 shadow-2xl">
+        <table class="table"><thead><tr><th>Day</th><th class="num">Visitors</th><th class="num">Clicks</th></tr></thead>
+        <tbody>{% for d in daily reversed %}<tr><td>{{ d.day|date:"d M" }}</td><td class="num">{{ d.visitors }}</td><td class="num">{{ d.clicks }}</td></tr>{% endfor %}</tbody></table>
+      </div>
+    </details>
+  </div>
+  {% include "portal/includes/trend_chart.html" %}
+</section>
+
+<section class="mt-4 grid gap-4 lg:grid-cols-5">
+  <div class="card lg:col-span-3">
+    <div class="mb-4 flex items-baseline justify-between"><h2 class="card-title">Top hotels</h2><a class="text-sm text-cyan no-underline" href="{% url 'portal:hotels' %}?range={{ period.key }}">All hotels →</a></div>
+    {% if top_hotels %}
+    <ol class="space-y-3.5">
+      {% for r in top_hotels %}
+      <li>
+        <div class="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-sm">
+          <a class="min-w-0 truncate no-underline hover:text-cyan" href="{% url 'portal:hotel' r.hotel.pk %}"><span class="ref mr-2">{{ r.hotel.ref_code }}</span>{{ r.hotel.name }}</a>
+          <span class="tabular-nums text-xs text-mute sm:text-sm"><b class="text-ink">{{ r.visitors }}</b> visitors · {{ r.clicks }} clicks · {{ r.bookings }} booked</span>
+        </div>
+        <div class="hbar"><span style="width:{{ r.pct }}%;background:#10AFD6"></span></div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}<p class="text-sm text-mute">No scans yet in this period. Once guests scan a hotel QR code it appears here.</p>{% endif %}
+  </div>
+  <div class="card lg:col-span-2">
+    <h2 class="card-title mb-4">Most requested services</h2>
+    {% if top_services %}
+    <ol class="space-y-3.5">
+      {% for s in top_services %}
+      <li><div class="mb-1.5 flex justify-between gap-3 text-sm"><span class="truncate">{{ s.label }}</span><b class="tabular-nums">{{ s.n }}</b></div>
+        <div class="hbar"><span style="width:{{ s.pct }}%;background:#10AFD6"></span></div></li>
+      {% endfor %}
+    </ol>
+    {% else %}<p class="text-sm text-mute">No Book clicks yet in this period.</p>{% endif %}
+    {% if devices %}<p class="mt-5 border-t border-line pt-4 text-xs text-mute">Devices: {% for k, v in devices.items %}{{ k|capfirst }} {{ v|pct:summary.scans }}%{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  </div>
+</section>
+{% endblock %}
