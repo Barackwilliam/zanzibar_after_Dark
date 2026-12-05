@@ -19,7 +19,10 @@ from apps.hotels.models import Hotel
 IMAGES = Path(__file__).resolve().parents[2] / "demo_images"
 CREDIT = "Photo: Unsplash (placeholder)"
 # Picha halisi za mteja (zinachukua nafasi ya placeholder za Unsplash).
-CLIENT_PHOTOS = {"hero", "safari-blue-paradise", "stone-town-time-travel", "zanzibar-excursions"}
+CLIENT_PHOTOS = {
+    "hero", "safari-blue-paradise", "stone-town-time-travel", "zanzibar-excursions",
+    "prison-island-escape", "sandbank-heaven",
+}
 CLIENT_CREDIT = "Photo: Zanzibar After Dark"
 
 CATEGORIES = [
