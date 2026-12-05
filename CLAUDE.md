@@ -61,7 +61,7 @@ apps/bookings/   # Booking iliyothibitishwa + gawio (asilimia inanakiliwa wakati
 apps/guest/      # kurasa za wageni: / (bila hoteli), /h/<token> (scan), /go/<token>/<kundi>/<huduma>/ (click -> WhatsApp)
 apps/catalog/management/commands/seed_demo.py  # maudhui ya mwanzo (huduma 8 za mteja) + hoteli 3 za mfano
 apps/catalog/demo_images/  # picha za mfano (Unsplash, leseni huru) mpaka mteja atume zake
-apps/portal/     # portal ya mteja (/portal/): views.py, forms.py, stats.py (takwimu), charts.py, qr.py (QR + kadi A6), exports.py (Excel), pdf.py (ripoti PDF bila library), auth.py (login yenye lockout)
+apps/portal/     # portal ya mteja (/portal/): views.py, forms.py, stats.py (takwimu), charts.py, qr.py (QR, poster ya ukutani A4 + kadi ya meza A6), exports.py (Excel), pdf.py (ripoti PDF bila library), auth.py (login yenye lockout)
 templates/portal/ # kurasa za portal; templates/django/forms/ = widgets zilizobadilishwa (picha)
 static/js/portal.js # hover ya chart, copy link, preview ya theme, kuona password, Caps Lock (vanilla JS)
 templates/guest/ # base.html + page_app.html (simu/tablet) + page_desktop.html (kompyuta); templates/icons/ = SVG za inline
@@ -129,7 +129,8 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - Ukurasa wa mgeni una layout mbili kwa kifaa (`device_type` ya User-Agent; cache key ina layout, `Vary: User-Agent`): simu/tablet = "Safari App" (hero ya picha nzima yenye salamu ya kioo na kitufe cha Explore, karatasi nyeupe inayopanda juu ya picha, makundi ya duara, kadi zinazoteleza, orodha, upau mmoja wa WhatsApp chini); kompyuta = hero ya picha ya skrini nzima + rangi za theme, makundi kwenye paneli ya kioo, gridi ya kadi za picha, bento ya huduma, hatua 3, CTA ya mwisho (WhatsApp kubwa mara 2 tu). "Jarida" la karatasi liliondolewa kwa sababu mmiliki aliliona halivutii kwenye laptop. Book za huduma moja moja ni links ndogo, kwa sababu mmiliki ameomba vitufe vya WhatsApp viwe vichache.
 - HTML ya ukurasa wa mgeni inawekwa cache (LocMem, dakika 10) lakini scan inarekodiwa kila mara; DEBUG=true inazima cache hiyo.
 - Hoteli iliyozimwa: QR inaonyesha ukurasa wa kawaida (Ref WEB) na scan hazihesabiwi.
-- QR: error correction H, navy juu ya nyeupe, logo katikati ~20%; imethibitishwa kusomeka hata ikipunguzwa 25%. Rangi za kinyume hazitumiki kwa sababu baadhi ya kamera haziwezi kuzisoma.
+- QR: error correction H, navy juu ya nyeupe, logo katikati ~20%. Moduli zina pembe za mviringo lakini "macho" (finder patterns) ni ya mraba, kwa sababu macho ya mviringo yalishindwa kusomwa na OpenCV; imethibitishwa kwa ZXing + OpenCV (kupunguzwa, ukungu, kuzungushwa). Rangi za kinyume hazitumiki kwa sababu baadhi ya kamera haziwezi kuzisoma.
+- Poster ya ukutani (A4, 300dpi, PDF/PNG) na kadi ya meza (A6) zinatumia design moja: picha ya hero ya theme, tagline ya serif, QR kwenye kadi nyeupe, hatua 3, huduma, Ref ya hoteli. Zinatengenezwa na Pillow (hakuna dependency mpya); preview ya WebP inaonekana kwenye ukurasa wa hoteli.
 - Portal ni ya Kiingereza (UI, help texts, messages); comments za code zinaweza kuwa Kiswahili.
 - Muonekano wa portal: dark premium (Plus Jakarta Sans), kadi zenye mpaka wa gradient, sidebar yenye makundi; simu = upau wa juu wenye menu + upau wa chini unaoelea, majedwali (`.table.stack` + `data-label`) yanakuwa kadi. Inputs ni 16px kwenye simu ili iOS isi-zoom. Login = picha + fomu, kitufe cha kuona password na onyo la Caps Lock.
 - Ripoti ya PDF imeandikwa kwa mkono (apps/portal/pdf.py, fonts za ndani za PDF, logo kama JPEG) badala ya kuongeza dependency; ripoti ya mwezi + taarifa ya kila hoteli (`?hotel=`).
@@ -157,7 +158,7 @@ Imekamilika:
 - Mahitaji, invoice, majibu ya maswali 12 na voice note ya mteja yamechambuliwa; stack imeamuliwa.
 - Design ya ukurasa wa mgeni: Safari App (simu/tablet) + hero ya skrini nzima (kompyuta), picha za mteja; imekaguliwa kwa screenshots (iPhone, laptop 1366). Production mode: simu Slow 4G FCP 0.37s, LCP 0.86s; uzito ~924KB simu (duara za makundi zinatumia picha 720px).
 - Maandalizi ya Render free: render.yaml, settings za Render, IP kutoka True-Client-IP, /healthz bila HTTPS redirect, `ensure_admin` + `seed_demo --once` (zote na tests); imejaribiwa kwa gunicorn production mode. docs/DEPLOY.md sehemu R (VPS ni mbadala).
-- Portal kamili (design mpya ya premium, simu kwanza): dashboard (salamu, vitufe vya haraka, KPIs, chart, hoteli bora, huduma zinazoombwa), hoteli + QR (SVG/PNG/kadi PDF, ZIP ya zote), huduma, muonekano (themes + preview), bookings + gawio, ripoti ya mwezi (PDF + Excel), taarifa ya PDF ya kila hoteli, Excel ya shughuli ghafi, kubadilisha password. Kurasa zote 11 zimekaguliwa kwenye iPhone (hakuna kupanuka nje ya skrini). Tests 40 kwa jumla.
+- Portal kamili (design mpya ya premium, simu kwanza): dashboard (salamu, vitufe vya haraka, KPIs, chart, hoteli bora, huduma zinazoombwa), hoteli + QR (SVG/PNG, poster A4 + kadi A6 kwa PDF, ZIP ya zote), huduma, muonekano (themes + preview), bookings + gawio, ripoti ya mwezi (PDF + Excel), taarifa ya PDF ya kila hoteli, Excel ya shughuli ghafi, kubadilisha password. Kurasa zote 11 zimekaguliwa kwenye iPhone (hakuna kupanuka nje ya skrini). Tests 41 kwa jumla.
 - Hoteli 2 za mfano (ZAD-H001, ZAD-H002) zinaundwa kwenye deploy kwa migration (mara moja tu).
 - Ukurasa wa mgeni + kurekodi scan/click + redirect ya WhatsApp yenye `Ref`; seed ya huduma 8.
 - Models + migrations (core, hotels, catalog, analytics, bookings), tests za codes, gawio, picha na kinga ya RLS (imejaribiwa kwa roles za anon/authenticated).

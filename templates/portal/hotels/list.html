@@ -24,7 +24,7 @@
           <td data-label="Status">{% if r.hotel.is_active %}<span class="badge badge-on">Active</span>{% else %}<span class="badge badge-off">Paused</span>{% endif %}</td>
           <td class="num" data-label="Scans">{{ r.scans }}</td><td class="num" data-label="Visitors">{{ r.visitors }}</td><td class="num" data-label="Book clicks">{{ r.clicks }}</td><td class="num" data-label="Bookings">{{ r.bookings }}</td>
           <td class="num" data-label="Commission">{{ r.hotel.commission_rate|floatformat:"-2" }}%</td>
-          <td class="num whitespace-nowrap" data-label="QR card"><a class="btn btn-ghost btn-sm" href="{% url 'portal:hotel-qr' r.hotel.pk 'pdf' %}">{% include "portal/includes/icon.html" with name="qr" %}Card</a></td>
+          <td class="num whitespace-nowrap" data-label="QR poster"><a class="btn btn-ghost btn-sm" href="{% url 'portal:hotel-qr' r.hotel.pk 'poster' %}">{% include "portal/includes/icon.html" with name="qr" %}Poster</a></td>
         </tr>
       {% empty %}
         <tr><td colspan="8" class="empty-row py-10 text-center text-mute">{% if q %}No hotel matches “{{ q }}”.{% else %}No hotels yet. <a class="text-cyan" href="{% url 'portal:hotel-new' %}">Add the first one</a>.{% endif %}</td></tr>

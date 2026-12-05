@@ -170,6 +170,9 @@ class HotelQRView(StaffRequired, View):
             "png": (lambda: qr.qr_png(hotel), "image/png", f"{name}-qr.png"),
             "card": (lambda: qr.card_png(hotel, site), "image/png", f"{name}-card.png"),
             "pdf": (lambda: qr.card_pdf(hotel, site), "application/pdf", f"{name}-card.pdf"),
+            "poster": (lambda: qr.poster_pdf(hotel, site), "application/pdf", f"{name}-poster-A4.pdf"),
+            "poster-png": (lambda: qr.poster_png(hotel, site), "image/png", f"{name}-poster-A4.png"),
+            "poster-preview": (lambda: qr.poster_png(hotel, site, preview=True), "image/webp", f"{name}-poster.webp"),
         }
         if kind not in makers:
             raise Http404
@@ -189,7 +192,8 @@ class QRPackView(StaffRequired, View):
         with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as zf:
             for hotel in Hotel.objects.filter(is_active=True).order_by("ref_code"):
                 name = f"{hotel.ref_code}-{slugify(hotel.name)}"
-                zf.writestr(f"cards/{name}-card.pdf", qr.card_pdf(hotel, site))
+                zf.writestr(f"posters-A4/{name}-poster-A4.pdf", qr.poster_pdf(hotel, site))
+                zf.writestr(f"cards-A6/{name}-card.pdf", qr.card_pdf(hotel, site))
                 zf.writestr(f"qr/{name}-qr.png", qr.qr_png(hotel))
                 zf.writestr(f"qr/{name}-qr.svg", qr.qr_svg(hotel))
         response = HttpResponse(buffer.getvalue(), content_type="application/zip")

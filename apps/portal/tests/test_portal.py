@@ -71,7 +71,8 @@ class PageTests(PortalTestCase):
         self.assertRedirects(response, f"/portal/hotels/{hotel.pk}/")
         self.assertEqual(hotel.ref_code, "ZAD-H002")
         for kind, ctype in [("svg", "image/svg+xml"), ("png", "image/png"), ("card", "image/png"),
-                            ("pdf", "application/pdf")]:
+                            ("pdf", "application/pdf"), ("poster", "application/pdf"),
+                            ("poster-preview", "image/webp")]:
             r = self.client.get(f"/portal/hotels/{hotel.pk}/qr/{kind}/")
             self.assertEqual((r.status_code, r["Content-Type"]), (200, ctype))
         self.assertEqual(self.client.get(f"/portal/hotels/{hotel.pk}/qr/exe/").status_code, 404)
@@ -82,11 +83,22 @@ class PageTests(PortalTestCase):
 
         self.assertEqual(hotel_url(self.hotel), f"https://zanzibarafterdark.com/h/{self.hotel.qr_token}")
 
+    def test_poster_is_a4_at_300dpi_and_qr_has_quiet_zone(self):
+        from apps.core.models import SiteSettings
+        from apps.portal import qr
+
+        image = qr.poster(self.hotel, SiteSettings.load())
+        self.assertEqual(image.size, qr.A4)
+        code = qr.qr_image(self.hotel, size=600).convert("L")
+        # ukingo mweupe (quiet zone) lazima ubaki ili kamera ziweze kuipata QR
+        self.assertEqual(min(code.crop((0, 0, 600, 40)).getdata()), 255)
+
     def test_qr_pack_contains_active_hotels_only(self):
         Hotel.objects.create(name="Paused Inn", is_active=False)
         r = self.client.get("/portal/hotels/qr-pack.zip")
         names = zipfile.ZipFile(BytesIO(r.content)).namelist()
-        self.assertIn("cards/ZAD-H001-coral-bay-card.pdf", names)
+        self.assertIn("cards-A6/ZAD-H001-coral-bay-card.pdf", names)
+        self.assertIn("posters-A4/ZAD-H001-coral-bay-poster-A4.pdf", names)
         self.assertFalse(any("paused" in n for n in names))
 
     def test_hotel_with_bookings_cannot_be_deleted(self):
