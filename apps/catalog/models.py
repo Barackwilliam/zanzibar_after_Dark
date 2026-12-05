@@ -5,7 +5,28 @@ from apps.core.images import optimize_image_fields
 from apps.core.models import bump_content_version
 
 
-class Category(models.Model):
+class DetailPage(models.Model):
+    """Maelezo ya ukurasa wa huduma kwa mgeni. Mteja anayahariri kwenye portal (maandishi rahisi, kitu kimoja kwa mstari)."""
+
+    tagline = models.CharField("Tagline", max_length=160, blank=True,
+                               help_text="Short line under the title. Example: A full day of dhows, coral gardens and seafood.")
+    story = models.TextField("Story", blank=True, help_text="The main text of the page. Leave an empty line between paragraphs.")
+    highlights = models.TextField("Highlights", blank=True, help_text="One highlight per line.")
+    itinerary = models.TextField("Day plan", blank=True,
+                                 help_text="One step per line: <b>When | What happens</b>. Example: Morning | Pick-up from your hotel.")
+    included = models.TextField("Usually included", blank=True, help_text="One item per line.")
+    bring = models.TextField("What to bring", blank=True, help_text="One item per line.")
+    facts = models.TextField("Quick facts", blank=True,
+                             help_text="One fact per line: <b>Label | Value</b>. Example: Duration | Full day.")
+    faq = models.TextField("Questions (FAQ)", blank=True,
+                           help_text="One question per line: <b>Question | Answer</b>. "
+                           "\"How do I book?\" and \"When do I pay?\" are always added.")
+
+    class Meta:
+        abstract = True
+
+
+class Category(DetailPage):
     """Kundi la huduma (mfano Safari). Kama halina experiences, kundi lenyewe linabookiwa."""
 
     name = models.CharField(max_length=80)
@@ -36,7 +57,7 @@ class Category(models.Model):
         bump_content_version()
 
 
-class Experience(models.Model):
+class Experience(DetailPage):
     """Huduma moja ndani ya kundi (mfano Safari Blue Paradise ndani ya Excursions)."""
 
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name="experiences")

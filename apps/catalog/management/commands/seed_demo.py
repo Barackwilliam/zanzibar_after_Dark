@@ -11,9 +11,11 @@ from pathlib import Path
 from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from django.utils.text import slugify
 
 from apps.catalog.models import Category, Experience
 from apps.core.models import SiteSettings, Theme
+from apps.guest.stories import editorial_fields
 from apps.hotels.models import Hotel
 
 IMAGES = Path(__file__).resolve().parents[2] / "demo_images"
@@ -131,7 +133,8 @@ class Command(BaseCommand):
             category, _ = Category.objects.get_or_create(
                 name=data["name"],
                 defaults={"headline": data.get("headline", ""), "description": data["description"],
-                          "sort_order": order * 10, "image_credit": CREDIT},
+                          "sort_order": order * 10, "image_credit": CREDIT,
+                          **editorial_fields(slugify(data["name"]))},
             )
             if not category.image:
                 _attach(category, "image", category.slug)
@@ -142,7 +145,7 @@ class Command(BaseCommand):
                 experience, _ = Experience.objects.get_or_create(
                     category=category, name=name,
                     defaults={"summary": summary, "duration": duration, "sort_order": xp_order * 10,
-                              "image_credit": CREDIT},
+                              "image_credit": CREDIT, **editorial_fields(slugify(name))},
                 )
                 if not experience.image:
                     _attach(experience, "image", experience.slug)

@@ -18,21 +18,37 @@ class HotelForm(forms.ModelForm):
         widgets = {"notes": forms.Textarea(attrs={"rows": 3})}
 
 
-class CategoryForm(forms.ModelForm):
+DETAIL_FIELDS = ["tagline", "story", "highlights", "itinerary", "included", "bring", "facts", "faq"]
+DETAIL_WIDGETS = {"story": forms.Textarea(attrs={"rows": 7}),
+                  **{f: forms.Textarea(attrs={"rows": 5}) for f in DETAIL_FIELDS[2:]}}
+
+
+class DetailPageFormMixin:
+    """Fields za ukurasa wa huduma zinakaa chini ya kichwa chake kwenye fomu."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["tagline"].section = "Guest detail page"
+        self.fields["tagline"].section_help = ("What guests see when they open this service. "
+                                               "Empty sections are hidden from the page.")
+
+
+class CategoryForm(DetailPageFormMixin, forms.ModelForm):
     class Meta:
         model = Category
         fields = ["name", "headline", "description", "image", "image_credit", "price_from", "currency",
-                  "sort_order", "is_active"]
-        widgets = {"description": forms.Textarea(attrs={"rows": 4})}
+                  "sort_order", "is_active", *DETAIL_FIELDS]
+        widgets = {"description": forms.Textarea(attrs={"rows": 4}), **DETAIL_WIDGETS}
         help_texts = {"sort_order": "Lower numbers appear first.",
                       "price_from": "Optional. Leave empty to hide the price."}
 
 
-class ExperienceForm(forms.ModelForm):
+class ExperienceForm(DetailPageFormMixin, forms.ModelForm):
     class Meta:
         model = Experience
         fields = ["category", "name", "summary", "duration", "price_from", "currency", "image", "image_credit",
-                  "sort_order", "is_active"]
+                  "sort_order", "is_active", *DETAIL_FIELDS]
+        widgets = DETAIL_WIDGETS
         help_texts = {"sort_order": "Lower numbers appear first.",
                       "price_from": "Optional. Leave empty to hide the price."}
 

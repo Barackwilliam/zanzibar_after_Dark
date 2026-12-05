@@ -39,6 +39,10 @@ class DeployCommandsTests(TestCase):
         from apps.catalog.models import Category
 
         call_command("seed_demo", "--no-hotels", "--once", stdout=io.StringIO())
+        # maelezo ya kurasa za huduma yanajazwa ili mteja ayakute kwenye portal
+        safari_blue = Category.objects.get(slug="zanzibar-excursions").experiences.get(slug="safari-blue-paradise")
+        self.assertIn("Menai Bay", safari_blue.story)
+        self.assertIn("Morning | ", safari_blue.itinerary)
         count = Category.objects.count()
         Category.objects.order_by("sort_order").first().delete()
         call_command("seed_demo", "--no-hotels", "--once", stdout=io.StringIO())

@@ -120,6 +120,9 @@
   /* ---------- Fomu (16px kwenye simu ili iOS isi-zoom) ---------- */
   .form-grid { @apply grid gap-5 sm:grid-cols-2; }
   .field { @apply flex min-w-0 flex-col gap-1.5; }
+  .form-section { @apply mt-4 border-t border-line pt-6 sm:col-span-2; }
+  .form-section h2 { @apply text-lg font-bold tracking-tight; }
+  .form-section p { @apply mt-1 text-sm text-mute; }
   .filebox { overflow-wrap: anywhere; }
   .field.wide { @apply sm:col-span-2; }
   .field label { @apply text-sm font-semibold; }

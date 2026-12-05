@@ -94,7 +94,7 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
       <p class="eyebrow">{% if experience %}Your day{% else %}How it works{% endif %}</p>
       <h2 id="h-plan">{% if experience %}The day, <em>step by step</em>{% else %}Simple, from <em>start to finish</em>{% endif %}</h2>
       <ol class="plan">
-        {% for when, what in story.plan %}<li><span class="dot">{{ forloop.counter }}</span><div><b>{{ when }}</b><p>{{ what }}</p></div></li>{% endfor %}
+        {% for when, what in story.plan %}<li><span class="dot">{{ forloop.counter }}</span><div>{% if when %}<b>{{ when }}</b>{% endif %}<p>{{ what }}</p></div></li>{% endfor %}
       </ol>
     </section>
     {% endif %}

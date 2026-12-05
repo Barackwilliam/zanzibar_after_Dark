@@ -1,9 +1,9 @@
 """
-Maelezo marefu (editorial) ya kila huduma kwa kurasa za maelezo za wageni.
+Maelezo ya kurasa za huduma za wageni.
 
-Yamewekwa kwa slug. Kama mteja ameandika `description` kwenye portal, hiyo inatumika
-kama aya ya kwanza; mengine (highlights, ratiba, kilichojumuishwa, FAQ) yanatoka hapa.
-Huduma mpya isiyo na slug hapa inapata ukurasa wa jumla (GENERIC) bila kuvunjika.
+Maelezo halisi yanakaa kwenye database (fields za `DetailPage`: tagline, story, highlights...)
+na mteja anayahariri kwenye portal. `STORIES` hapa ni maudhui ya MWANZO tu: yanajaza fields
+hizo kupitia `seed_demo` na migration ya catalog 0003 (usiifute bila kubadilisha hizo mbili).
 Maneno ni ya Kiingereza (UI ya mgeni). Hakuna bei wala ahadi za mwisho: kila kitu
 kinathibitishwa kwenye WhatsApp.
 """
@@ -513,10 +513,55 @@ LANDING_FAQ = [
 ]
 
 
+def editorial_fields(slug: str) -> dict:
+    """Maudhui ya mwanzo ya slug, kama maandishi ya fields za DetailPage (kwa seed na migration)."""
+    data = STORIES.get(slug)
+    if not data:
+        return {}
+    pairs = lambda rows: "\n".join(f"{a} | {b}" for a, b in rows)  # noqa: E731
+    return {
+        "tagline": data.get("tagline", ""),
+        "story": "\n\n".join(data.get("story", [])),
+        "highlights": "\n".join(data.get("highlights", [])),
+        "itinerary": pairs(data.get("plan", [])),
+        "included": "\n".join(data.get("included", [])),
+        "bring": "\n".join(data.get("bring", [])),
+        "facts": pairs(data.get("facts", [])),
+        "faq": pairs(data.get("faq", [])),
+    }
+
+
+def _lines(text: str) -> list[str]:
+    return [line.strip().lstrip("-•*").strip() for line in (text or "").splitlines() if line.strip().lstrip("-•*").strip()]
+
+
+def _pairs(text: str, need_both: bool = True) -> list[tuple[str, str]]:
+    """'Kushoto | Kulia' kwa kila mstari. Mstari bila '|' unaachwa (au unakuwa maelezo tu)."""
+    rows = []
+    for line in _lines(text):
+        left, sep, right = line.partition("|")
+        if sep and left.strip() and right.strip():
+            rows.append((left.strip(), right.strip()))
+        elif not need_both:
+            rows.append(("", line))
+    return rows
+
+
 def story_for(item) -> dict:
-    """Maelezo ya huduma: ya editorial kwa slug; maneno ya mteja (description/summary) ndiyo utangulizi."""
-    base = STORIES.get(item.slug, GENERIC)
-    story = {**GENERIC, **base}
+    """Maelezo ya ukurasa kutoka fields za huduma; huduma isiyo na maelezo kabisa inapata hatua za jumla."""
+    paragraphs = [p.strip() for p in (item.story or "").replace("\r\n", "\n").split("\n\n") if p.strip()]
+    story = {
+        "tagline": item.tagline.strip() or GENERIC["tagline"],
+        "story": paragraphs,
+        "highlights": _lines(item.highlights),
+        "plan": _pairs(item.itinerary, need_both=False),
+        "included": _lines(item.included),
+        "bring": _lines(item.bring),
+        "facts": _pairs(item.facts),
+        "faq": _pairs(item.faq),
+    }
+    if not any([paragraphs, story["highlights"], story["plan"], story["included"], story["bring"], story["facts"]]):
+        story["plan"] = GENERIC["plan"]
     own = (getattr(item, "description", "") or getattr(item, "summary", "") or "").strip()
     story["lede"] = own or story["tagline"]
     story["faq"] = [*story["faq"], *COMMON_FAQ]

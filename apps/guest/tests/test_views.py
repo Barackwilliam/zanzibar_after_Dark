@@ -6,6 +6,7 @@ from django.test import TestCase, override_settings
 from apps.analytics.models import BookClick, ScanEvent
 from apps.catalog.models import Category, Experience
 from apps.core.models import SiteSettings
+from apps.guest.stories import editorial_fields
 from apps.hotels.models import Hotel
 
 PHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
@@ -21,7 +22,8 @@ class GuestViewTests(TestCase):
         site.save()
         self.hotel = Hotel.objects.create(name="Coral Bay")
         self.excursions = Category.objects.create(name="Zanzibar Excursions")
-        self.safari_blue = Experience.objects.create(category=self.excursions, name="Safari Blue Paradise")
+        self.safari_blue = Experience.objects.create(category=self.excursions, name="Safari Blue Paradise",
+                                                     **editorial_fields("safari-blue-paradise"))
         self.transfers = Category.objects.create(name="Transfers")
 
     def get(self, url, ua=PHONE_UA, **extra):
@@ -78,6 +80,19 @@ class GuestViewTests(TestCase):
         custom = self.get(f"/h/{token}/yoga-retreats/")  # huduma mpya bila maelezo ya editorial
         self.assertContains(custom, "Sunrise yoga on the beach.")
         self.assertContains(self.get("/h/direct/transfers/"), 'href="/go/direct/transfers/"')
+
+    def test_detail_page_shows_what_the_client_wrote(self):
+        Experience.objects.filter(pk=self.safari_blue.pk).update(
+            tagline="Our own words", story="First paragraph.\r\n\r\nSecond paragraph.",
+            highlights="- Private dhow\nFresh fish", itinerary="Morning | Leave\nJust a note",
+            facts="Duration | Full day\nbroken line", faq="Kids? | Yes, welcome", included="", bring="")
+        r = self.get(f"/h/{self.hotel.qr_token}/zanzibar-excursions/safari-blue-paradise/")
+        for text in ["Our own words", "<p class=\"drop\">First paragraph.</p>", "Second paragraph.", "Private dhow",
+                     "<b>Morning</b>", "Just a note", "<dd>Full day</dd>", "Kids?", "When do I pay?"]:
+            self.assertContains(r, text, html=False)
+        self.assertNotContains(r, "Menai Bay")
+        self.assertNotContains(r, "broken line")
+        self.assertNotContains(r, "Usually included")  # sehemu tupu inafichwa
 
     def test_unknown_or_inactive_detail_is_404(self):
         token = self.hotel.qr_token

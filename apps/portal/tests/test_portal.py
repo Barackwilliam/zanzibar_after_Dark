@@ -101,6 +101,17 @@ class PageTests(PortalTestCase):
         self.assertIn("posters-A4/ZAD-H001-coral-bay-poster-A4.pdf", names)
         self.assertFalse(any("paused" in n for n in names))
 
+    def test_service_detail_page_is_edited_in_the_portal(self):
+        form = self.client.get(f"/portal/services/categories/{self.safari.pk}/")
+        self.assertContains(form, "Guest detail page")
+        data = {"name": "Safari", "currency": "USD", "sort_order": 0, "is_active": "on",
+                "tagline": "Into the wild", "highlights": "Big five\nPrivate guide", "faq": "How long? | One day"}
+        r = self.client.post(f"/portal/services/categories/{self.safari.pk}/", data)
+        self.assertRedirects(r, "/portal/services/")
+        page = self.client.get(f"/h/direct/{self.safari.slug}/")
+        for text in ["Into the wild", "Big five", "Private guide", "How long?"]:
+            self.assertContains(page, text)
+
     def test_hotel_with_bookings_cannot_be_deleted(self):
         Booking.objects.create(hotel=self.hotel, service_label="Safari", amount=Decimal("100"))
         self.client.post(f"/portal/hotels/{self.hotel.pk}/delete/")
