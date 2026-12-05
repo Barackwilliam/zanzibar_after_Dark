@@ -2,7 +2,8 @@
 
 Inaendeshwa MARA MOJA kwa kila database (Django inakumbuka migrations), kwa hiyo mteja
 akizifuta hazirudi kwenye deploy inayofuata. Inafanya kazi tu SAMPLE_HOTELS ikiwa imewekwa
-(render.yaml), ili tests na dev zisipate hoteli za ziada.
+(render.yaml) au ikiendeshwa kwenye Render (RENDER=true, chaguo-msingi 2), ili tests na dev
+zisipate hoteli za ziada.
 """
 
 import os
@@ -17,7 +18,8 @@ SAMPLES = [
 
 
 def create_samples(apps, schema_editor):
-    count = int(os.environ.get("SAMPLE_HOTELS", "0") or 0)
+    default = "2" if os.environ.get("RENDER") else "0"
+    count = int(os.environ.get("SAMPLE_HOTELS", default) or 0)
     if count <= 0:
         return
     from apps.hotels.models import new_qr_token
