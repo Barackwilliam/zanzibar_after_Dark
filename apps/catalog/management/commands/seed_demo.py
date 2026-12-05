@@ -21,7 +21,8 @@ CREDIT = "Photo: Unsplash (placeholder)"
 # Picha halisi za mteja (zinachukua nafasi ya placeholder za Unsplash).
 CLIENT_PHOTOS = {
     "hero", "safari-blue-paradise", "stone-town-time-travel", "zanzibar-excursions",
-    "prison-island-escape", "sandbank-heaven",
+    "prison-island-escape", "sandbank-heaven", "jozani-monkey-forest", "dolphin-adventure",
+    "sunset-cruise-magic", "place-to-eat",
 }
 CLIENT_CREDIT = "Photo: Zanzibar After Dark"
 

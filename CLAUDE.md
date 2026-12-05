@@ -138,7 +138,7 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - Kwenye Render, settings zinakataa kuanza bila Supabase Storage, kwa sababu disk ya Render inafutwa kila deploy.
 - IP ya mgeni inasomwa kutoka `True-Client-IP` kwanza, kwa sababu X-Forwarded-For ya Render inaweza kughushiwa na kuharibu takwimu/lockout.
 - Django 5.2 LTS badala ya 6.x, kwa sababu ina support ndefu (hadi 2028) kwa mfumo utakaokabidhiwa mteja.
-- Picha: za mteja kwanza (hero, Safari Blue, Stone Town, Prison Island, Sandbank, kundi la Excursions; `CLIENT_PHOTOS` kwenye seed), zilizobaki ni Unsplash/Pexels (leseni huru) hadi mteja atume zake.
+- Picha: za mteja kwanza (hero, excursions zote 8, kundi la Excursions, Place to Eat; `CLIENT_PHOTOS` kwenye seed), zilizobaki (Safari, Mountain Climbing, Bus Tickets, Culture Tourism, Transfers, Curio Shops) ni Unsplash/Pexels (leseni huru) hadi mteja atume zake.
 - Hoteli zote zinaanza na theme moja, lakini kila hoteli inaweza kupewa theme yake baadaye.
 
 ## 📐 Conventions
@@ -170,7 +170,7 @@ Inaendelea:
 1. Kufungua project ya Supabase (eu-central-1) na Blueprint ya Render kutoka branch `main`, kwa docs/DEPLOY.md (sehemu R); kisha kufuta ADMIN_PASSWORD na kuweka pinger ya /healthz.
    Baada ya deploy: thibitisha True-Client-IP inafika (wageni wawili tofauti = hash mbili).
 2. Kusajili domain zanzibarafterdark.com na kuweka PUBLIC_BASE_URL KABLA ya kuchapisha QR.
-3. Kutoka kwa mteja: orodha ya hoteli 20 (jina, eneo, asilimia ya gawio), picha halisi zilizobaki (kama files, upande mrefu >=1600px; Prison Island ya sasa ni 568px tu, sandbank 768px), bei (hiari) na maoni halisi ya wateja.
+3. Kutoka kwa mteja: orodha ya hoteli 20 (jina, eneo, asilimia ya gawio), picha halisi zilizobaki (kama files, upande mrefu >=1600px; za sasa nyingi ni 570-900px tu, hasa Prison Island), bei (hiari) na maoni halisi ya wateja.
    Pia: ripoti ya mwezi kwa PDF (ilikubaliwa lakini bado ni Excel tu).
 4. Hiari (haijaamuliwa kama ni ya ziada): link ya siri ya ripoti kwa kila hoteli.
 
