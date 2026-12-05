@@ -41,8 +41,8 @@ class GuestViewTests(TestCase):
         url = f"/h/{self.hotel.qr_token}"
         phone, desktop = self.get(url), self.get(url, ua=DESKTOP_UA)
         self.assertContains(phone, 'class="bar"')
-        self.assertNotContains(phone, 'class="hero"')
-        self.assertContains(desktop, 'class="hero"')
+        self.assertNotContains(phone, 'class="cats"')
+        self.assertContains(desktop, 'class="cats"')
         self.assertContains(desktop, "Safari Blue Paradise")
         self.assertIn("User-Agent", phone["Vary"])
         # cache ni tofauti kwa kila layout: simu ya pili bado inapata app

@@ -10,19 +10,26 @@
 {% block fonts %}@font-face{font-family:"Jakarta";font-style:normal;font-weight:200 800;font-display:swap;src:url("{% static 'fonts/plus-jakarta-sans-latin.woff2' %}") format("woff2")}{% endblock %}
 
 {% block body %}
-<header class="head">
-  <div class="hrow">
-    <img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'brand/logo-128.webp' %}{% endif %}" width="44" height="44" alt="{{ site.brand_name }}">
-    <div>{% if hotel %}<small>Welcome, guest of</small><b>{{ hotel.name }}</b>{% else %}<small>Welcome to</small><b>{{ site.brand_name }}</b>{% endif %}</div>
+<header class="hero">
+  {% if theme.hero_image %}<picture>
+    {% if theme.hero_image_small %}<source media="(max-width: 47.99rem)" srcset="{{ theme.hero_image_small.url }}">{% endif %}
+    <img src="{{ theme.hero_image.url }}" alt="" fetchpriority="high" decoding="async">
+  </picture>{% endif %}
+  <div class="hero-top">
+    <div class="who">
+      <img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'brand/logo-128.webp' %}{% endif %}" width="38" height="38" alt="{{ site.brand_name }}">
+      <div>{% if hotel %}<small>Welcome, guest of</small><b>{{ hotel.name }}</b>{% else %}<small>Welcome to</small><b>{{ site.brand_name }}</b>{% endif %}</div>
+    </div>
   </div>
-  <h1>What would you like to <span>explore</span> in Zanzibar?</h1>
+  <div class="hero-body">
+    <p class="kicker">{% include "icons/sparkle.svg" %}{{ site.brand_name }}</p>
+    <h1>What would you like to <span>explore</span> in Zanzibar?</h1>
+    <p class="intro">{{ site.intro }}</p>
+    <a class="explore" href="#experiences">Explore experiences {% include "icons/arrow.svg" %}</a>
+  </div>
 </header>
 
-<a class="feat" href="#experiences">
-  {% if theme.hero_image %}<img src="{{ theme.hero_image.url }}" alt="" fetchpriority="high" decoding="async">{% endif %}
-  <div><small>{{ site.brand_name }}</small><h2>{{ site.intro|truncatechars:90 }}</h2></div>
-</a>
-
+<div class="sheet">
 <nav class="chips" id="experiences" aria-label="Experiences">
   {% for c in categories %}
   <a class="chip" href="#{{ c.slug }}">{% if c.image %}<img src="{{ c.image_small.url }}" alt="" loading="lazy" decoding="async">{% else %}<span class="chip-ph"></span>{% endif %}{{ c.name|cut:"Zanzibar " }}</a>
@@ -64,6 +71,8 @@
   </ul>
 </section>
 {% endif %}
+
+</div>
 
 <ul class="trust">
   <li>{% include "icons/users.svg" %}Local Zanzibar team</li>
