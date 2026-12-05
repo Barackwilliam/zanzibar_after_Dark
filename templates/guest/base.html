@@ -1,0 +1,24 @@
+{% load static guest_tags %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if hotel %}{{ hotel.name }} · {% endif %}{{ site.brand_name }}</title>
+<meta name="description" content="{{ site.intro|truncatechars:155 }}">
+<meta name="theme-color" content="{% block theme_color %}{{ theme.background }}{% endblock %}">
+<meta property="og:title" content="{{ site.brand_name }}{% if hotel %} · {{ hotel.name }}{% endif %}">
+<meta property="og:description" content="{{ site.intro|truncatechars:155 }}">
+{% if theme.hero_image %}<meta property="og:image" content="{{ theme.hero_image.url }}">{% endif %}
+<link rel="icon" href="{% static 'brand/favicon.ico' %}" sizes="any">
+<link rel="apple-touch-icon" href="{% static 'brand/apple-touch-icon.png' %}">
+{% block preload %}{% endblock %}
+<style>
+{% block fonts %}{% endblock %}
+:root{--bg:{{ theme.background }};--surface:{{ theme.surface }};--accent:{{ theme.accent }};--accent-2:{{ theme.accent_2 }};--text:{{ theme.text }};--muted:{{ theme.muted }};--accent-rgb:{{ theme.accent_rgb }}}
+{{ inline_css|safe }}
+</style>
+</head>
+<body>
+{% block body %}{% endblock %}
+</body>
+</html>

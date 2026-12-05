@@ -1,0 +1,83 @@
+{% extends "guest/base.html" %}
+{% load static guest_tags %}
+{% comment %}Ukurasa wa mgeni kwa simu/tablet: mtindo wa app ya kusafiri. WhatsApp kubwa ipo mara moja tu (upau wa chini).{% endcomment %}
+
+{% block preload %}
+<link rel="preload" href="{% static 'fonts/plus-jakarta-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+{% if theme.hero_image %}<link rel="preload" as="image" href="{{ theme.hero_image.url }}" fetchpriority="high">{% endif %}
+{% endblock %}
+
+{% block fonts %}@font-face{font-family:"Jakarta";font-style:normal;font-weight:200 800;font-display:swap;src:url("{% static 'fonts/plus-jakarta-sans-latin.woff2' %}") format("woff2")}{% endblock %}
+
+{% block body %}
+<header class="head">
+  <div class="hrow">
+    <img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'brand/logo-128.webp' %}{% endif %}" width="44" height="44" alt="{{ site.brand_name }}">
+    <div>{% if hotel %}<small>Welcome, guest of</small><b>{{ hotel.name }}</b>{% else %}<small>Welcome to</small><b>{{ site.brand_name }}</b>{% endif %}</div>
+  </div>
+  <h1>What would you like to <span>explore</span> in Zanzibar?</h1>
+</header>
+
+<a class="feat" href="#experiences">
+  {% if theme.hero_image %}<img src="{{ theme.hero_image.url }}" alt="" fetchpriority="high" decoding="async">{% endif %}
+  <div><small>{{ site.brand_name }}</small><h2>{{ site.intro|truncatechars:90 }}</h2></div>
+</a>
+
+<nav class="chips" id="experiences" aria-label="Experiences">
+  {% for c in categories %}
+  <a class="chip" href="#{{ c.slug }}">{% if c.image %}<img src="{{ c.image_small.url }}" alt="" loading="lazy" decoding="async">{% else %}<span class="chip-ph"></span>{% endif %}{{ c.name|cut:"Zanzibar " }}</a>
+  {% endfor %}
+</nav>
+
+{% for c in story_categories %}
+<section class="sec" id="{{ c.slug }}" aria-labelledby="h-{{ c.slug }}">
+  <div class="sh"><h2 id="h-{{ c.slug }}">{{ c.headline|default:c.name }}</h2><span>{{ c.active_experiences|length }} trips</span></div>
+  <div class="rail" role="list">
+    {% for e in c.active_experiences %}
+    <a class="card" role="listitem" href="{% url 'guest:book-experience' token c.slug e.slug %}" rel="nofollow">
+      <div class="im">
+        {% if e.image %}<img src="{{ e.image_small.url }}" alt="{{ e.name }}" loading="{% if forloop.counter < 3 %}eager{% else %}lazy{% endif %}" decoding="async">{% endif %}
+        {% if e.duration %}<span class="tag">{% include "icons/clock.svg" %}{{ e.duration }}</span>{% endif %}
+      </div>
+      <h3>{{ e.name }}</h3>
+      {% if e.summary %}<p>{{ e.summary }}</p>{% endif %}
+      <b>{% if e.price_from %}From {{ e.price_from|money:e.currency }} · {% endif %}Book {% include "icons/arrow.svg" %}</b>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+{% if tile_categories %}
+<section class="sec" aria-labelledby="h-services">
+  <div class="sh"><h2 id="h-services">Services for your stay</h2></div>
+  <ul class="list">
+    {% for c in tile_categories %}
+    <li id="{{ c.slug }}">
+      <a href="{% url 'guest:book-category' token c.slug %}" rel="nofollow">
+        {% if c.image %}<img src="{{ c.image_small.url }}" alt="" loading="lazy" decoding="async">{% endif %}
+        <div><h3>{{ c.name }}</h3>{% if c.headline %}<p>{{ c.headline }}</p>{% elif c.price_from %}<p>From {{ c.price_from|money:c.currency }}</p>{% endif %}</div>
+        <span class="go" aria-label="Book {{ c.name }}">{% include "icons/arrow.svg" %}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<ul class="trust">
+  <li>{% include "icons/users.svg" %}Local Zanzibar team</li>
+  <li>{% include "icons/chat.svg" %}Book on WhatsApp</li>
+  <li>{% include "icons/shield.svg" %}{% if hotel %}Hotel partner{% else %}Trusted locals{% endif %}</li>
+</ul>
+
+<footer class="foot">
+  {% if site.footer_note %}<p>{{ site.footer_note }}</p>{% endif %}
+  <p class="ref">{{ site.brand_name }} · Ref {{ ref_code }}</p>
+</footer>
+
+<div class="bar">
+  <div><b>Need help planning?</b>We reply on WhatsApp</div>
+  <a href="{% url 'guest:book-general' token %}" rel="nofollow">{% include "icons/whatsapp.svg" %}Chat</a>
+</div>
+{% endblock %}

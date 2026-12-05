@@ -3,8 +3,9 @@
   "private": true,
   "description": "Build ya CSS tu (Tailwind). Production haihitaji Node: CSS iliyocompiliwa iko static/css/.",
   "scripts": {
-    "build": "tailwindcss -i assets/css/guest.css -o static/css/guest.css --minify && tailwindcss -i assets/css/portal.css -o static/css/portal.css --minify",
-    "watch:guest": "tailwindcss -i assets/css/guest.css -o static/css/guest.css --watch",
+    "build": "tailwindcss -i assets/css/guest-app.css -o static/css/guest-app.css --minify && tailwindcss -i assets/css/guest-magazine.css -o static/css/guest-magazine.css --minify && tailwindcss -i assets/css/portal.css -o static/css/portal.css --minify",
+    "watch:app": "tailwindcss -i assets/css/guest-app.css -o static/css/guest-app.css --watch",
+    "watch:magazine": "tailwindcss -i assets/css/guest-magazine.css -o static/css/guest-magazine.css --watch",
     "watch:portal": "tailwindcss -i assets/css/portal.css -o static/css/portal.css --watch"
   },
   "devDependencies": {

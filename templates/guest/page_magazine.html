@@ -1,0 +1,92 @@
+{% extends "guest/base.html" %}
+{% load static guest_tags %}
+{% comment %}Ukurasa wa mgeni kwa KOMPYUTA: mtindo wa jarida la kusafiri. WhatsApp kubwa ipo mara mbili tu (mwanzo na mwisho).{% endcomment %}
+
+{% block theme_color %}#F1EBE1{% endblock %}
+
+{% block preload %}
+<link rel="preload" href="{% static 'fonts/instrument-serif-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'fonts/outfit-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+{% if theme.hero_image %}<link rel="preload" as="image" href="{{ theme.hero_image.url }}" fetchpriority="high">{% endif %}
+{% endblock %}
+
+{% block fonts %}@font-face{font-family:"Outfit";font-style:normal;font-weight:300 700;font-display:swap;src:url("{% static 'fonts/outfit-latin.woff2' %}") format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url("{% static 'fonts/instrument-serif-latin.woff2' %}") format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("{% static 'fonts/instrument-serif-latin-italic.woff2' %}") format("woff2")}{% endblock %}
+
+{% block body %}
+<div class="page">
+  <header class="top">
+    <a class="brand" href="#top"><img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'brand/logo-128.webp' %}{% endif %}" width="28" height="28" alt="">{{ site.brand_name }}</a>
+    <span>Guest edition</span>
+  </header>
+
+  <section class="mast" id="top">
+    <h1>{% headline site.tagline %}</h1>
+    <div class="issue"><span>{% if hotel %}For guests of {{ hotel.name }}{% else %}A guide to the island{% endif %}</span><span>Ref {{ ref_code }}</span></div>
+  </section>
+
+  <div class="spread">
+    <figure class="cover">{% if theme.hero_image %}<img src="{{ theme.hero_image.url }}" alt="" fetchpriority="high" decoding="async">{% endif %}</figure>
+    <div class="side">
+      {% if hotel and hotel.welcome_message %}<p class="welcome">{{ hotel.welcome_message }}</p>{% endif %}
+      <p class="lede">{{ site.intro }}</p>
+      <nav class="toc" aria-label="Contents">
+        {% for c in categories %}<a href="#{{ c.slug }}"><span>{{ forloop.counter|pad2 }}</span>{{ c.name }}</a>{% endfor %}
+      </nav>
+      <a class="wa" href="{% url 'guest:book-general' token %}" rel="nofollow"><span>{% include "icons/whatsapp.svg" %}Ask us on WhatsApp</span>{% include "icons/arrow.svg" %}</a>
+    </div>
+  </div>
+
+  {% for c in story_categories %}
+  <section class="chap" id="{{ c.slug }}" aria-labelledby="h-{{ c.slug }}">
+    <div class="chap-h">
+      <span>Chapter {{ forloop.counter|pad2 }}{% if c.headline %}<br>{{ c.headline }}{% endif %}</span>
+      <h2 id="h-{{ c.slug }}">{{ c.name }}</h2>
+    </div>
+    <div class="st">
+      {% for e in c.active_experiences %}{% cycle "wide" "" "" as shape silent %}
+      <article class="it {{ shape }}">
+        {% if e.image %}{% if shape %}<img src="{{ e.image.url }}" alt="{{ e.name }}" loading="lazy" decoding="async">{% else %}<img src="{{ e.image_small.url }}" alt="{{ e.name }}" loading="lazy" decoding="async">{% endif %}{% endif %}
+        <p class="no">No. {{ forloop.counter|pad2 }}{% if e.duration %} · {{ e.duration }}{% endif %}{% if e.price_from %} · From {{ e.price_from|money:e.currency }}{% endif %}</p>
+        <h3>{{ e.name }}</h3>
+        {% if e.summary %}<p>{{ e.summary }}</p>{% endif %}
+        <a class="bk" href="{% url 'guest:book-experience' token c.slug e.slug %}" rel="nofollow">Book this {% include "icons/arrow.svg" %}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+
+  {% if tile_categories %}
+  <section class="chap" aria-labelledby="h-index">
+    <div class="chap-h"><span>Index</span><h2 id="h-index">For your <em>stay</em></h2></div>
+    <ul class="idx">
+      {% for c in tile_categories %}
+      <li id="{{ c.slug }}">
+        <a href="{% url 'guest:book-category' token c.slug %}" rel="nofollow">
+          {% if c.image %}<img src="{{ c.image_small.url }}" alt="" loading="lazy" decoding="async">{% endif %}
+          <div><span class="n">{{ forloop.counter|add:index_offset|pad2 }}</span><h3>{{ c.name }}</h3>
+          <p>{% if c.headline %}{{ c.headline }}{% else %}{{ c.description|truncatechars:90 }}{% endif %}</p></div>
+          <span class="bk">Book {% include "icons/arrow.svg" %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <p class="pull">“One message, and your <em>Zanzibar day</em> is planned.”</p>
+
+  <section class="end" aria-labelledby="h-end">
+    {% if cta_image %}<img src="{{ cta_image.image.url }}" alt="" loading="lazy" decoding="async">{% endif %}
+    <div>
+      <h2 id="h-end">Write to us. We reply on <em>WhatsApp</em>.</h2>
+      <p>Tell us your dates and group size, and our local team plans the rest.{% if hotel %} Partner of {{ hotel.name }}.{% endif %}</p>
+      <a class="wa" href="{% url 'guest:book-general' token %}" rel="nofollow"><span>{% include "icons/whatsapp.svg" %}Start planning</span>{% include "icons/arrow.svg" %}</a>
+    </div>
+  </section>
+
+  <footer class="foot"><span>{{ site.brand_name }}{% if site.footer_note %} · {{ site.footer_note }}{% endif %}</span><span>Ref {{ ref_code }}{% if hotel %} · {{ hotel.name }}{% endif %}</span></footer>
+</div>
+{% endblock %}

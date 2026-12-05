@@ -3,10 +3,11 @@ from django.core.cache import cache
 from django.http import Http404, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
+from django.utils.cache import patch_vary_headers
 from django.views.decorators.gzip import gzip_page
 from django.views.decorators.http import require_GET
 
-from apps.analytics.tracking import record_click, record_scan
+from apps.analytics.tracking import device_type, record_click, record_scan
 from apps.catalog.models import Category
 from apps.core.models import SiteSettings
 from apps.hotels.models import Hotel
@@ -26,13 +27,20 @@ def _hotel_or_none(token: str):
     return hotel if hotel.is_active else None
 
 
+def _layout(request) -> str:
+    """Simu/tablet = "app" (Safari App); kompyuta = "magazine" (Jarida)."""
+    return "app" if device_type(request) in ("mobile", "tablet") else "magazine"
+
+
 def _render_page(request, hotel) -> str:
+    layout = _layout(request)
     site = SiteSettings.load()
     theme = theme_for(hotel, site)
     key = ":".join(
         str(part)
         for part in (
             "guest-page",
+            layout,
             site.content_version,
             hotel.pk if hotel else DIRECT_TOKEN,
             hotel.updated_at.timestamp() if hotel else 0,
@@ -43,8 +51,9 @@ def _render_page(request, hotel) -> str:
     html = None if settings.DEBUG else cache.get(key)
     if html is None:
         categories = list(active_categories())
+        stories = [c for c in categories if c.active_experiences]
         html = render_to_string(
-            "guest/page.html",
+            f"guest/page_{layout}.html",
             {
                 "site": site,
                 "hotel": hotel,
@@ -53,10 +62,11 @@ def _render_page(request, hotel) -> str:
                 "ref_code": hotel.ref_code if hotel else DIRECT_REF,
                 "categories": categories,
                 # Makundi yenye huduma ndogo = "stories" zinazoteleza; mengine = gridi ya picha.
-                "story_categories": [c for c in categories if c.active_experiences],
+                "story_categories": stories,
+                "index_offset": len(stories),
                 "tile_categories": [c for c in categories if not c.active_experiences],
                 "cta_image": next((c for c in categories if c.image), None),
-                "inline_css": inline_css("css/guest.css"),
+                "inline_css": inline_css(f"css/guest-{layout}.css"),
             },
             request=None,  # hakuna data ya mgeni ndani ya HTML iliyohifadhiwa
         )
@@ -68,6 +78,7 @@ def _page_response(html: str, index: bool) -> HttpResponse:
     response = HttpResponse(html)
     # Kila kufunguliwa lazima kufike server ili scan ihesabiwe.
     response["Cache-Control"] = "private, no-cache"
+    patch_vary_headers(response, ["User-Agent"])  # simu na kompyuta zinapata layout tofauti
     if not index:
         response["X-Robots-Tag"] = "noindex, nofollow"
     return response

@@ -10,6 +10,7 @@ from apps.hotels.models import Hotel
 
 PHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1"
 BOT_UA = "WhatsApp/2.23.20.0"
+DESKTOP_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
 
 
 class GuestViewTests(TestCase):
@@ -34,6 +35,18 @@ class GuestViewTests(TestCase):
         self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
         scan = ScanEvent.objects.get()
         self.assertEqual((scan.hotel, scan.device, scan.is_bot), (self.hotel, "mobile", False))
+
+    @override_settings(DEBUG=False)
+    def test_phone_gets_app_layout_and_desktop_gets_magazine(self):
+        url = f"/h/{self.hotel.qr_token}"
+        phone, desktop = self.get(url), self.get(url, ua=DESKTOP_UA)
+        self.assertContains(phone, 'class="bar"')
+        self.assertNotContains(phone, 'class="spread"')
+        self.assertContains(desktop, 'class="spread"')
+        self.assertContains(desktop, "Safari Blue Paradise")
+        self.assertIn("User-Agent", phone["Vary"])
+        # cache ni tofauti kwa kila layout: simu ya pili bado inapata app
+        self.assertContains(self.get(url), 'class="bar"')
 
     def test_same_visitor_same_day_has_same_hash(self):
         self.get(f"/h/{self.hotel.qr_token}")

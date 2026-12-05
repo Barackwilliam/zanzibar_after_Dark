@@ -64,9 +64,9 @@ apps/catalog/demo_images/  # picha za mfano (Unsplash, leseni huru) mpaka mteja 
 apps/portal/     # portal ya mteja (/portal/): views.py, forms.py, stats.py (takwimu), charts.py, qr.py (QR + kadi A6), exports.py (Excel), auth.py (login yenye lockout)
 templates/portal/ # kurasa za portal; templates/django/forms/ = widgets zilizobadilishwa (picha)
 static/js/portal.js # hover ya chart, copy link, preview ya theme (vanilla JS)
-templates/guest/ # ukurasa wa mgeni (page.html); templates/icons/ = SVG za inline
-assets/css/      # chanzo cha Tailwind (guest.css, portal.css)
-static/          # CSS iliyocompiliwa (static/css/, iko kwenye git), fonts (Outfit, OFL), brand/ (logo, icons)
+templates/guest/ # base.html + page_app.html (simu/tablet) + page_magazine.html (kompyuta); templates/icons/ = SVG za inline
+assets/css/      # chanzo cha Tailwind (guest-app.css, guest-magazine.css, portal.css)
+static/          # CSS iliyocompiliwa (static/css/, iko kwenye git), fonts (Outfit, Instrument Serif, Plus Jakarta Sans; OFL), brand/ (logo, icons)
 package.json     # Tailwind CLI tu (dev). Production haihitaji Node.
 .env.example     # orodha ya env vars; nakili kuwa .env
 requirements.txt # dependencies zilizofungwa (pinned)
@@ -124,8 +124,8 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - Kurasa za wageni zinawekwa kwenye cache; `SiteSettings.content_version` inaongezwa kila maudhui yakibadilika, ili cache ibatilike bila Redis.
 - Picha zote zinabadilishwa kuwa WebP wakati wa kupakia: kubwa 1600px (mlalo, q74) na ndogo 720px iliyokatwa wima 4:5 (q70) kwa kadi; hero ndogo ni wima 3:5 na inatumika kwenye simu kupitia `<picture>` (orientation). Kwa sababu kadi na hero ya simu ni za wima, na kupanua picha ya mlalo kungezifanya ziwe na ukungu.
 - gzip ni kwa kurasa za wageni tu (gzip_page); portal haina gzip kwa sababu ya CSRF tokens (BREACH).
-- Ukurasa wa mgeni: CSS yote inline (~15KB), fonts mbili za ndani zenye preload (Outfit kwa maandishi, Instrument Serif kwa vichwa; OFL), hakuna JS; animations ni CSS tu. Kwa sababu ya lengo la kufunguka <1s; serif imeongezwa kwa ruhusa ya mmiliki ili ukurasa uonekane wa kifahari.
-- Muundo wa ukurasa wa mgeni ni wa "luxury travel magazine": hero ya skrini nzima, makundi yenye huduma ndogo = "stories" za wima, makundi mengine = gridi ya picha (bento), sehemu ya "Why travel with us", na dock moja ya WhatsApp chini. Rangi ya pili ya theme (`accent_2`) ni dhahabu ya joto. Kwa sababu mmiliki aliona ukurasa wa awali ni wa kawaida mno.
+- Ukurasa wa mgeni: CSS yote inline (~10KB), fonts za ndani zenye preload (app: Plus Jakarta Sans; jarida: Outfit + Instrument Serif; OFL), hakuna JS; animations ni CSS tu. Kwa sababu ya lengo la kufunguka <1s.
+- Ukurasa wa mgeni una layout mbili kwa kifaa (`device_type` ya User-Agent; cache key ina layout, `Vary: User-Agent`): simu/tablet = "Safari App" (kichwa cha theme, picha kuu, makundi ya duara, kadi zinazoteleza, orodha ya huduma, upau mmoja wa WhatsApp chini); kompyuta = "Jarida" (karatasi #F1EBE1, terracotta #B4532A, masthead ya serif, chapters, index, WhatsApp kubwa mara 2 tu). Mmiliki alichagua kutoka mockups 5. Book za huduma moja moja ni links ndogo, sio vitufe vikubwa vya WhatsApp, kwa sababu mmiliki ameomba vitufe vya WhatsApp viwe vichache.
 - HTML ya ukurasa wa mgeni inawekwa cache (LocMem, dakika 10) lakini scan inarekodiwa kila mara; DEBUG=true inazima cache hiyo.
 - Hoteli iliyozimwa: QR inaonyesha ukurasa wa kawaida (Ref WEB) na scan hazihesabiwi.
 - QR: error correction H, navy juu ya nyeupe, logo katikati ~20%; imethibitishwa kusomeka hata ikipunguzwa 25%. Rangi za kinyume hazitumiki kwa sababu baadhi ya kamera haziwezi kuzisoma.
@@ -152,11 +152,10 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 ## ✅ Hali ilivyo sasa
 Imekamilika:
 - Mahitaji, invoice, majibu ya maswali 12 na voice note ya mteja yamechambuliwa; stack imeamuliwa.
-- Kasi baada ya redesign (production mode, iPhone, CPU x4): 4G -> FCP 0.30s, LCP 0.45s; Slow 4G -> FCP 0.41s, LCP 0.62s; CLS 0; ukurasa wote ~458KB (HTML ~9.6KB gzip). Seva ya kweli itaongeza TTFB.
-- Redesign ya ukurasa wa mgeni (mtindo wa jarida la utalii) na picha 4 za mteja; imekaguliwa kwa screenshots za simu na desktop.
+- Design mpya ya ukurasa wa mgeni: Safari App (simu/tablet) + Jarida (kompyuta), picha za mteja; imekaguliwa kwa screenshots. Production mode: simu Slow 4G FCP 0.37s, LCP 0.86s; uzito ~924KB simu (duara za makundi zinatumia picha 720px).
 - Maandalizi ya Render free: render.yaml, settings za Render, IP kutoka True-Client-IP, /healthz bila HTTPS redirect, `ensure_admin` + `seed_demo --once` (zote na tests); imejaribiwa kwa gunicorn production mode. docs/DEPLOY.md sehemu R (VPS ni mbadala).
-- Portal kamili: dashboard (KPIs, chart ya kila siku, hoteli bora, huduma zinazoombwa), hoteli + QR (SVG/PNG/kadi PDF, ZIP ya zote), huduma, muonekano (themes + preview), bookings + gawio, ripoti ya mwezi, Excel (ripoti + shughuli ghafi), kubadilisha password. Tests 34.
-- Ukurasa wa mgeni (premium, dark, mobile-first) + kurekodi scan/click + redirect ya WhatsApp yenye `Ref`; seed ya huduma 8; tests 18. Imekaguliwa kwa screenshots (iPhone na desktop).
+- Portal kamili: dashboard (KPIs, chart ya kila siku, hoteli bora, huduma zinazoombwa), hoteli + QR (SVG/PNG/kadi PDF, ZIP ya zote), huduma, muonekano (themes + preview), bookings + gawio, ripoti ya mwezi, Excel (ripoti + shughuli ghafi), kubadilisha password. Tests 38 kwa jumla.
+- Ukurasa wa mgeni + kurekodi scan/click + redirect ya WhatsApp yenye `Ref`; seed ya huduma 8.
 - Models + migrations (core, hotels, catalog, analytics, bookings), tests za codes, gawio, picha na kinga ya RLS (imejaribiwa kwa roles za anon/authenticated).
 - Scaffold ya Django: settings kutoka env, Supabase DB (pamoja na pooler) na Storage, WhiteNoise, security headers, `/healthz` + tests. Imethibitishwa: tests, `check --deploy`, gunicorn.
 
@@ -172,6 +171,7 @@ Inaendelea:
 2. Kusajili domain zanzibarafterdark.com na kuweka PUBLIC_BASE_URL KABLA ya kuchapisha QR.
 3. Kutoka kwa mteja: orodha ya hoteli 20 (jina, eneo, asilimia ya gawio), picha halisi zilizobaki (kama files, upande mrefu >=1600px; za sasa nyingi ni 570-900px tu, hasa Prison Island), bei (hiari) na maoni halisi ya wateja.
    Pia: ripoti ya mwezi kwa PDF (ilikubaliwa lakini bado ni Excel tu).
-4. Hiari (haijaamuliwa kama ni ya ziada): link ya siri ya ripoti kwa kila hoteli.
+4. Kupunguza uzito wa simu: picha ndogo (thumbnail ~200px) kwa duara/orodha; inahitaji field mpya kwenye Category (ruhusa ya schema kwanza).
+5. Hiari (haijaamuliwa kama ni ya ziada): link ya siri ya ripoti kwa kila hoteli.
 
 Ilisasishwa mwisho: 2026-12-05
