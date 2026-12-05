@@ -24,10 +24,25 @@ def _to_webp(image: Image.Image, max_width: int, quality: int, max_ratio: float)
     return buffer.getvalue()
 
 
-def optimize_image_fields(instance, field: str, small_field: str | None = None) -> None:
+def _crop_to(image: Image.Image, aspect: tuple[int, int]) -> Image.Image:
+    """Kata katikati ili upana:urefu = aspect (mfano 4:5 kwa kadi za wima)."""
+    w, h = image.size
+    target = aspect[0] / aspect[1]
+    if w / h > target:  # pana mno: kata pembeni
+        keep = round(h * target)
+        left = (w - keep) // 2
+        return image.crop((left, 0, left + keep, h))
+    keep = round(w / target)  # ndefu mno: kata juu na chini
+    top = (h - keep) // 2
+    return image.crop((0, top, w, top + keep))
+
+
+def optimize_image_fields(instance, field: str, small_field: str | None = None,
+                          small_aspect: tuple[int, int] = (4, 5)) -> None:
     """
-    Ikiwa picha mpya imepakiwa kwenye `field`, ibadilishe kuwa WebP (upana max 1600)
-    na utengeneze toleo dogo (720) kwenye `small_field`. Inaitwa kabla ya save().
+    Ikiwa picha mpya imepakiwa kwenye `field`, ibadilishe kuwa WebP (upana max 1600, mlalo)
+    na utengeneze toleo dogo la wima (720, `small_aspect`) kwenye `small_field`, kwa kadi na
+    hero ya simu. Inaitwa kabla ya save().
     """
     file = getattr(instance, field)
     if not file or getattr(file, "_committed", True):
@@ -41,5 +56,5 @@ def optimize_image_fields(instance, field: str, small_field: str | None = None) 
     large = _to_webp(image, LARGE_WIDTH, 74, max_ratio=1.5)
     getattr(instance, field).save(f"{stem}.webp", ContentFile(large), save=False)
     if small_field:
-        small = _to_webp(image, SMALL_WIDTH, 68, max_ratio=1.0)
+        small = _to_webp(_crop_to(image, small_aspect), SMALL_WIDTH, 70, max_ratio=2.0)
         getattr(instance, small_field).save(f"{stem}-sm.webp", ContentFile(small), save=False)

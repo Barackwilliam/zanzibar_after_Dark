@@ -18,6 +18,9 @@ from apps.hotels.models import Hotel
 
 IMAGES = Path(__file__).resolve().parents[2] / "demo_images"
 CREDIT = "Photo: Unsplash (placeholder)"
+# Picha halisi za mteja (zinachukua nafasi ya placeholder za Unsplash).
+CLIENT_PHOTOS = {"hero", "safari-blue-paradise", "stone-town-time-travel", "zanzibar-excursions"}
+CLIENT_CREDIT = "Photo: Zanzibar After Dark"
 
 CATEGORIES = [
     {
@@ -105,7 +108,7 @@ class Command(BaseCommand):
         theme, created = Theme.objects.get_or_create(
             name="After Dark",
             defaults={"background": "#060C1D", "surface": "#0D1830", "accent": "#1CC8F0",
-                      "accent_2": "#3B82F6", "text": "#EAF6FB", "muted": "#93A9C2"},
+                      "accent_2": "#E9B872", "text": "#EAF6FB", "muted": "#93A9C2"},
         )
         if not theme.hero_image:
             _attach(theme, "hero_image", "hero")
@@ -128,6 +131,8 @@ class Command(BaseCommand):
             )
             if not category.image:
                 _attach(category, "image", category.slug)
+                if category.slug in CLIENT_PHOTOS:
+                    category.image_credit = CLIENT_CREDIT
                 category.save()
             for xp_order, (name, summary, duration) in enumerate(data.get("experiences", []), start=1):
                 experience, _ = Experience.objects.get_or_create(
@@ -137,6 +142,8 @@ class Command(BaseCommand):
                 )
                 if not experience.image:
                     _attach(experience, "image", experience.slug)
+                    if experience.slug in CLIENT_PHOTOS:
+                        experience.image_credit = CLIENT_CREDIT
                     experience.save()
 
         if not no_hotels:

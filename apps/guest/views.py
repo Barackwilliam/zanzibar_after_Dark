@@ -42,6 +42,7 @@ def _render_page(request, hotel) -> str:
     )
     html = None if settings.DEBUG else cache.get(key)
     if html is None:
+        categories = list(active_categories())
         html = render_to_string(
             "guest/page.html",
             {
@@ -50,7 +51,11 @@ def _render_page(request, hotel) -> str:
                 "theme": theme,
                 "token": hotel.qr_token if hotel else DIRECT_TOKEN,
                 "ref_code": hotel.ref_code if hotel else DIRECT_REF,
-                "categories": active_categories(),
+                "categories": categories,
+                # Makundi yenye huduma ndogo = "stories" zinazoteleza; mengine = gridi ya picha.
+                "story_categories": [c for c in categories if c.active_experiences],
+                "tile_categories": [c for c in categories if not c.active_experiences],
+                "cta_image": next((c for c in categories if c.image), None),
                 "inline_css": inline_css("css/guest.css"),
             },
             request=None,  # hakuna data ya mgeni ndani ya HTML iliyohifadhiwa

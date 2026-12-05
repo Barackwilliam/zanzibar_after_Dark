@@ -70,6 +70,6 @@ class ContentVersionAndImageTests(TestCase):
         self.assertTrue(category.image_small.name.endswith("-sm.webp"))
         with Image.open(category.image.path) as large, Image.open(category.image_small.path) as small:
             self.assertEqual((large.format, large.width, large.height), ("WEBP", 1600, 1067))
-            self.assertEqual((small.width, small.height), (720, 480))
+            self.assertEqual((small.width, small.height), (720, 900))  # wima 4:5 kwa kadi
         category.image.delete(save=False)
         category.image_small.delete(save=False)

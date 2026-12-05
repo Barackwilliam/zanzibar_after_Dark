@@ -43,7 +43,7 @@ class Theme(models.Model):
         return self.name
 
     def save(self, *args, **kwargs):
-        optimize_image_fields(self, "hero_image", "hero_image_small")
+        optimize_image_fields(self, "hero_image", "hero_image_small", small_aspect=(3, 5))  # wima kwa simu
         super().save(*args, **kwargs)
         bump_content_version()
 

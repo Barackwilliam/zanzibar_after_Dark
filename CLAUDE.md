@@ -122,9 +122,10 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - QR inatumia `qr_token` ya nasibu (herufi 8) na WhatsApp inatumia `ref_code` (ZAD-H001); vyote haviwezi kubadilishwa, kwa sababu QR zilizochapishwa na ripoti za gawio lazima zibaki sahihi.
 - Baada ya kila migrate, RLS inawashwa na ruhusa za `anon`/`authenticated` zinaondolewa kwenye tables zote za `public` (apps/core/supabase.py), kwa sababu Supabase inafungua public schema kupitia Data API.
 - Kurasa za wageni zinawekwa kwenye cache; `SiteSettings.content_version` inaongezwa kila maudhui yakibadilika, ili cache ibatilike bila Redis.
-- Picha zote zinabadilishwa kuwa WebP wakati wa kupakia: kubwa 1600px (q74, urefu max 1.5x) na ndogo 720px (q68, max mraba). `sizes` za kadi zinafanya simu zichague 720px, kwa sababu kwa simu za DPR 3 picha za 1600 zilifanya ukurasa uwe 1.5MB.
+- Picha zote zinabadilishwa kuwa WebP wakati wa kupakia: kubwa 1600px (mlalo, q74) na ndogo 720px iliyokatwa wima 4:5 (q70) kwa kadi; hero ndogo ni wima 3:5 na inatumika kwenye simu kupitia `<picture>` (orientation). Kwa sababu kadi na hero ya simu ni za wima, na kupanua picha ya mlalo kungezifanya ziwe na ukungu.
 - gzip ni kwa kurasa za wageni tu (gzip_page); portal haina gzip kwa sababu ya CSRF tokens (BREACH).
-- Ukurasa wa mgeni: CSS yote inline (~15KB), font moja (Outfit) ya ndani yenye preload, hakuna JS; animations ni CSS tu. Kwa sababu ya lengo la kufunguka <1s.
+- Ukurasa wa mgeni: CSS yote inline (~15KB), fonts mbili za ndani zenye preload (Outfit kwa maandishi, Instrument Serif kwa vichwa; OFL), hakuna JS; animations ni CSS tu. Kwa sababu ya lengo la kufunguka <1s; serif imeongezwa kwa ruhusa ya mmiliki ili ukurasa uonekane wa kifahari.
+- Muundo wa ukurasa wa mgeni ni wa "luxury travel magazine": hero ya skrini nzima, makundi yenye huduma ndogo = "stories" za wima, makundi mengine = gridi ya picha (bento), sehemu ya "Why travel with us", na dock moja ya WhatsApp chini. Rangi ya pili ya theme (`accent_2`) ni dhahabu ya joto. Kwa sababu mmiliki aliona ukurasa wa awali ni wa kawaida mno.
 - HTML ya ukurasa wa mgeni inawekwa cache (LocMem, dakika 10) lakini scan inarekodiwa kila mara; DEBUG=true inazima cache hiyo.
 - Hoteli iliyozimwa: QR inaonyesha ukurasa wa kawaida (Ref WEB) na scan hazihesabiwi.
 - QR: error correction H, navy juu ya nyeupe, logo katikati ~20%; imethibitishwa kusomeka hata ikipunguzwa 25%. Rangi za kinyume hazitumiki kwa sababu baadhi ya kamera haziwezi kuzisoma.
@@ -137,7 +138,7 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - Kwenye Render, settings zinakataa kuanza bila Supabase Storage, kwa sababu disk ya Render inafutwa kila deploy.
 - IP ya mgeni inasomwa kutoka `True-Client-IP` kwanza, kwa sababu X-Forwarded-For ya Render inaweza kughushiwa na kuharibu takwimu/lockout.
 - Django 5.2 LTS badala ya 6.x, kwa sababu ina support ndefu (hadi 2028) kwa mfumo utakaokabidhiwa mteja.
-- Picha: Unsplash/Pexels tu (leseni huru) hadi mteja atume zake.
+- Picha: za mteja kwanza (hero, Safari Blue, Stone Town, kundi la Excursions; `CLIENT_PHOTOS` kwenye seed), zilizobaki ni Unsplash/Pexels (leseni huru) hadi mteja atume zake.
 - Hoteli zote zinaanza na theme moja, lakini kila hoteli inaweza kupewa theme yake baadaye.
 
 ## 📐 Conventions
@@ -151,7 +152,8 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 ## ✅ Hali ilivyo sasa
 Imekamilika:
 - Mahitaji, invoice, majibu ya maswali 12 na voice note ya mteja yamechambuliwa; stack imeamuliwa.
-- Kasi (production mode, iPhone, CPU x4): 4G -> FCP/LCP 0.36s; Slow 4G -> FCP 0.39s, LCP 0.89s; CLS 0; ukurasa wote ~396KB (HTML ~9KB gzip). Seva ya kweli itaongeza latency ya mtandao (TTFB).
+- Kasi baada ya redesign (production mode, iPhone, CPU x4): 4G -> FCP 0.30s, LCP 0.45s; Slow 4G -> FCP 0.41s, LCP 0.62s; CLS 0; ukurasa wote ~458KB (HTML ~9.6KB gzip). Seva ya kweli itaongeza TTFB.
+- Redesign ya ukurasa wa mgeni (mtindo wa jarida la utalii) na picha 4 za mteja; imekaguliwa kwa screenshots za simu na desktop.
 - Maandalizi ya Render free: render.yaml, settings za Render, IP kutoka True-Client-IP, /healthz bila HTTPS redirect, `ensure_admin` + `seed_demo --once` (zote na tests); imejaribiwa kwa gunicorn production mode. docs/DEPLOY.md sehemu R (VPS ni mbadala).
 - Portal kamili: dashboard (KPIs, chart ya kila siku, hoteli bora, huduma zinazoombwa), hoteli + QR (SVG/PNG/kadi PDF, ZIP ya zote), huduma, muonekano (themes + preview), bookings + gawio, ripoti ya mwezi, Excel (ripoti + shughuli ghafi), kubadilisha password. Tests 34.
 - Ukurasa wa mgeni (premium, dark, mobile-first) + kurekodi scan/click + redirect ya WhatsApp yenye `Ref`; seed ya huduma 8; tests 18. Imekaguliwa kwa screenshots (iPhone na desktop).
@@ -168,7 +170,8 @@ Inaendelea:
 1. Kufungua project ya Supabase (eu-central-1) na Blueprint ya Render kutoka branch `main`, kwa docs/DEPLOY.md (sehemu R); kisha kufuta ADMIN_PASSWORD na kuweka pinger ya /healthz.
    Baada ya deploy: thibitisha True-Client-IP inafika (wageni wawili tofauti = hash mbili).
 2. Kusajili domain zanzibarafterdark.com na kuweka PUBLIC_BASE_URL KABLA ya kuchapisha QR.
-3. Kutoka kwa mteja: orodha ya hoteli 20 (jina, eneo, asilimia ya gawio), picha halisi, bei (hiari).
+3. Kutoka kwa mteja: orodha ya hoteli 20 (jina, eneo, asilimia ya gawio), picha halisi zilizobaki (kama files, upande mrefu >=1600px: Prison Island, sandbank, utamaduni, n.k.), bei (hiari) na maoni halisi ya wateja.
+   Pia: ripoti ya mwezi kwa PDF (ilikubaliwa lakini bado ni Excel tu).
 4. Hiari (haijaamuliwa kama ni ya ziada): link ya siri ya ripoti kwa kila hoteli.
 
-Ilisasishwa mwisho: 2026-12-04
+Ilisasishwa mwisho: 2026-12-05
