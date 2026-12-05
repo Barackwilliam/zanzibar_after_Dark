@@ -1,0 +1,172 @@
+{% extends "guest/base.html" %}
+{% load static guest_tags %}
+{% comment %}
+Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template moja kwa simu na kompyuta
+(responsive). WhatsApp: kadi ya booking (kompyuta) / upau wa chini (simu) + CTA ya mwisho.
+{% endcomment %}
+
+{% block title %}{{ item.name }} · {% if hotel %}{{ hotel.name }} · {% endif %}{{ site.brand_name }}{% endblock %}
+{% block description %}{{ story.lede|truncatechars:155 }}{% endblock %}
+{% block og %}{% if item.image %}<meta property="og:image" content="{{ item.image.url }}">{% endif %}{% endblock %}
+
+{% block preload %}
+{% if item.image %}<link rel="preload" as="image" href="{{ item.image_small.url }}" media="(max-width: 47.99rem)" fetchpriority="high">
+<link rel="preload" as="image" href="{{ item.image.url }}" media="(min-width: 48rem)" fetchpriority="high">{% endif %}
+<link rel="preload" href="{% static 'fonts/plus-jakarta-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'fonts/instrument-serif-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+{% endblock %}
+
+{% block fonts %}@font-face{font-family:"Jakarta";font-style:normal;font-weight:200 800;font-display:swap;src:url("{% static 'fonts/plus-jakarta-sans-latin.woff2' %}") format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url("{% static 'fonts/instrument-serif-latin.woff2' %}") format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("{% static 'fonts/instrument-serif-latin-italic.woff2' %}") format("woff2")}{% endblock %}
+
+{% block body %}
+<header class="top">
+  <a class="back" href="{{ back_url }}"><span class="flip">{% include "icons/arrow.svg" %}</span><span>All experiences</span></a>
+  <a class="brand" href="{{ landing_url }}"><img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'brand/logo-128.webp' %}{% endif %}" width="34" height="34" alt="">{{ site.brand_name }}</a>
+  <span class="ref">Ref {{ ref_code }}</span>
+</header>
+
+<section class="hero">
+  {% if item.image %}<picture>
+    <source media="(max-width: 47.99rem)" srcset="{{ item.image_small.url }}">
+    <img src="{{ item.image.url }}" alt="{{ item.name }}" fetchpriority="high" decoding="async">
+  </picture>{% endif %}
+  <div class="hero-in">
+    <p class="eyebrow">{% if experience %}{{ category.name }}{% else %}{% if hotel %}Curated for guests of {{ hotel.name }}{% else %}{{ site.brand_name }}{% endif %}{% endif %}</p>
+    <h1>{{ item.name }}</h1>
+    <p class="tagline">{{ story.tagline }}</p>
+    <ul class="meta">
+      {% if experience.duration %}<li>{% include "icons/clock.svg" %}{{ experience.duration }}</li>{% endif %}
+      {% if trips %}<li>{% include "icons/sparkle.svg" %}{{ trips|length }} experiences</li>{% endif %}
+      <li>{% include "icons/pin.svg" %}Zanzibar</li>
+      {% if item.price_from %}<li class="gold">From {{ item.price_from|money:item.currency }}</li>{% endif %}
+    </ul>
+  </div>
+  <a class="scroll" href="#story" aria-label="Read more"><span></span></a>
+</section>
+
+<div class="wrap">
+  <main class="main">
+    <section class="intro" id="story" aria-label="About">
+      <p class="lede">{{ story.lede }}</p>
+      {% for p in story.story %}<p class="{% if forloop.first %}drop{% endif %}">{{ p }}</p>{% endfor %}
+    </section>
+
+    {% if story.facts %}
+    <dl class="facts">
+      {% for label, value in story.facts %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+    </dl>
+    {% endif %}
+
+    {% if story.highlights %}
+    <section class="block" aria-labelledby="h-high">
+      <p class="eyebrow">Highlights</p>
+      <h2 id="h-high">Why you'll <em>love it</em></h2>
+      <ul class="high">
+        {% for h in story.highlights %}<li><span>{% include "icons/check.svg" %}</span>{{ h }}</li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if trips %}
+    <section class="block" aria-labelledby="h-trips">
+      <p class="eyebrow">Choose your day</p>
+      <h2 id="h-trips">{{ trips|length }} ways to <em>fall in love</em></h2>
+      <div class="trips">
+        {% for t in trips %}
+        <a class="trip" href="{{ t.url }}">
+          {% if t.image %}<img src="{{ t.image.url }}" alt="{{ t.name }}" loading="lazy" decoding="async">{% endif %}
+          <span class="num">{{ forloop.counter|pad2 }}</span>
+          <div>
+            <h3>{{ t.name }}</h3>
+            {% if t.summary %}<p>{{ t.summary }}</p>{% endif %}
+            <span class="more">{% if t.meta %}{{ t.meta }} · {% endif %}Discover {% include "icons/arrow.svg" %}</span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if story.plan %}
+    <section class="block" aria-labelledby="h-plan">
+      <p class="eyebrow">{% if experience %}Your day{% else %}How it works{% endif %}</p>
+      <h2 id="h-plan">{% if experience %}The day, <em>step by step</em>{% else %}Simple, from <em>start to finish</em>{% endif %}</h2>
+      <ol class="plan">
+        {% for when, what in story.plan %}<li><span class="dot">{{ forloop.counter }}</span><div><b>{{ when }}</b><p>{{ what }}</p></div></li>{% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+
+    {% if story.included or story.bring %}
+    <section class="block two" aria-label="Details">
+      {% if story.included %}<div class="panel">
+        <p class="eyebrow">Usually included</p>
+        <ul class="ticks">{% for i in story.included %}<li>{% include "icons/check.svg" %}{{ i }}</li>{% endfor %}</ul>
+        <p class="small">Final inclusions are confirmed with you on WhatsApp.</p>
+      </div>{% endif %}
+      {% if story.bring %}<div class="panel">
+        <p class="eyebrow">What to bring</p>
+        <ul class="ticks soft">{% for i in story.bring %}<li>{% include "icons/sparkle.svg" %}{{ i }}</li>{% endfor %}</ul>
+      </div>{% endif %}
+    </section>
+    {% endif %}
+
+    <section class="block" aria-labelledby="h-faq">
+      <p class="eyebrow">Good to know</p>
+      <h2 id="h-faq">Questions, <em>answered</em></h2>
+      <div class="faq">
+        {% for q, a in story.faq %}<details{% if forloop.first %} open{% endif %}><summary>{{ q }}<span class="plus"></span></summary><p>{{ a }}</p></details>{% endfor %}
+      </div>
+    </section>
+  </main>
+
+  <aside class="book" aria-label="Book">
+    <div class="book-card">
+      <p class="eyebrow">Reserve</p>
+      <h2>{{ item.name }}</h2>
+      <p class="price">{% if item.price_from %}<small>From</small>{{ item.price_from|money:item.currency }}<small>per person</small>{% else %}<small>Price</small>Tailored to you{% endif %}</p>
+      <ol class="mini">
+        <li><span>1</span>Tap the button below</li>
+        <li><span>2</span>Send the ready-made message</li>
+        <li><span>3</span>We confirm time, pick-up and price</li>
+      </ol>
+      <a class="btn-wa" href="{{ book_url }}" rel="nofollow">{% include "icons/whatsapp.svg" %}Book on WhatsApp</a>
+      <p class="assure">{% include "icons/shield.svg" %}No payment on this page{% if hotel %} · {{ hotel.name }}{% endif %} · Ref {{ ref_code }}</p>
+    </div>
+  </aside>
+</div>
+
+{% if related %}
+<section class="related" aria-labelledby="h-rel">
+  <div class="rel-h"><div><p class="eyebrow">Keep exploring</p><h2 id="h-rel">{{ related_title }}</h2></div>
+    <a class="link" href="{{ landing_url }}">See everything {% include "icons/arrow.svg" %}</a></div>
+  <div class="rail">
+    {% for r in related %}
+    <a class="rcard" href="{{ r.url }}">
+      {% if r.image %}<img src="{{ r.image.url }}" alt="{{ r.name }}" loading="lazy" decoding="async">{% endif %}
+      <div><h3>{{ r.name }}</h3>{% if r.meta %}<p>{{ r.meta }}</p>{% endif %}</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="final" aria-labelledby="h-final">
+  <p class="eyebrow">Ready when you are</p>
+  <h2 id="h-final">Let's make <em>{{ item.name }}</em> happen.</h2>
+  <p>Send one message with your dates and group size. Our local team replies on WhatsApp and handles the rest.</p>
+  <a class="btn-wa" href="{{ book_url }}" rel="nofollow">{% include "icons/whatsapp.svg" %}Book on WhatsApp</a>
+</section>
+
+<footer class="foot">
+  <span>{{ site.brand_name }}{% if site.footer_note %} · {{ site.footer_note }}{% endif %}</span>
+  <span>Ref {{ ref_code }}{% if hotel %} · {{ hotel.name }}{% endif %}</span>
+</footer>
+
+<div class="bar">
+  <div><b>{% if item.price_from %}From {{ item.price_from|money:item.currency }}{% else %}{{ item.name|truncatechars:26 }}{% endif %}</b>Reply on WhatsApp</div>
+  <a href="{{ book_url }}" rel="nofollow">{% include "icons/whatsapp.svg" %}Book</a>
+</div>
+{% endblock %}

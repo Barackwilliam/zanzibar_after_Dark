@@ -3,6 +3,7 @@ from django.core.cache import cache
 from django.http import Http404, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
+from django.urls import reverse
 from django.utils.cache import patch_vary_headers
 from django.views.decorators.gzip import gzip_page
 from django.views.decorators.http import require_GET
@@ -13,6 +14,7 @@ from apps.core.models import SiteSettings
 from apps.hotels.models import Hotel
 
 from .content import DIRECT_REF, DIRECT_TOKEN, active_categories, inline_css, theme_for, whatsapp_url
+from .stories import ISLAND_GUIDE, LANDING_FAQ, WHY_US, story_for
 
 PAGE_CACHE_SECONDS = 600
 
@@ -66,6 +68,11 @@ def _render_page(request, hotel) -> str:
                 "index_offset": len(stories),
                 "tile_categories": [c for c in categories if not c.active_experiences],
                 "cta_image": next((c for c in categories if c.image), None),
+                "spotlight": next((e for c in stories for e in c.active_experiences if e.image), None),
+                "spotlight_category": next((c for c in stories if any(e.image for e in c.active_experiences)), None),
+                "island_guide": ISLAND_GUIDE,
+                "why_us": WHY_US,
+                "faq": LANDING_FAQ,
                 "inline_css": inline_css(f"css/guest-{layout}.css"),
             },
             request=None,  # hakuna data ya mgeni ndani ya HTML iliyohifadhiwa
@@ -97,6 +104,97 @@ def hotel_page(request, token):
     if hotel:
         record_scan(request, hotel)
     return _page_response(_render_page(request, hotel), index=False)
+
+
+def _card(name, url, image, meta=""):
+    return {"name": name, "url": url, "image": image, "meta": meta}
+
+
+def _render_detail(hotel, category_slug, experience_slug) -> str:
+    site = SiteSettings.load()
+    theme = theme_for(hotel, site)
+    token = hotel.qr_token if hotel else DIRECT_TOKEN
+    key = ":".join(
+        str(part)
+        for part in (
+            "guest-detail", site.content_version, hotel.pk if hotel else DIRECT_TOKEN,
+            hotel.updated_at.timestamp() if hotel else 0, theme.pk,
+            theme.updated_at.timestamp() if theme.pk else 0, category_slug, experience_slug or "",
+        )
+    )
+    html = None if settings.DEBUG else cache.get(key)
+    if html is not None:
+        return html
+
+    categories = list(active_categories())
+    category = next((c for c in categories if c.slug == category_slug), None)
+    if category is None:
+        raise Http404("Huduma haipo")
+    experience = None
+    if experience_slug:
+        experience = next((e for e in category.active_experiences if e.slug == experience_slug), None)
+        if experience is None:
+            raise Http404("Huduma haipo")
+    item = experience or category
+
+    def detail_url(c, e=None):
+        args = [token, c.slug, e.slug] if e else [token, c.slug]
+        return reverse("guest:detail-experience" if e else "guest:detail-category", args=args)
+
+    if experience:
+        book_url = reverse("guest:book-experience", args=[token, category.slug, experience.slug])
+        siblings = category.active_experiences
+        pos = siblings.index(experience)
+        # Zinazofuata kwanza (mzunguko), ili kila ukurasa uonyeshe safari tofauti.
+        ordered = siblings[pos + 1:] + siblings[:pos]
+        related = [_card(e.name, detail_url(category, e), e.image_small, e.duration) for e in ordered[:4]]
+        related_title = f"More {category.name.replace('Zanzibar ', '').lower()}"
+    else:
+        book_url = reverse("guest:book-category", args=[token, category.slug])
+        related = [
+            _card(c.name, detail_url(c), c.image_small,
+                  f"{len(c.active_experiences)} trips" if c.active_experiences else (c.headline or ""))
+            for c in categories if c.pk != category.pk
+        ][:4]
+        related_title = "Explore more"
+
+    landing = reverse("guest:hotel", args=[token]) if hotel else reverse("guest:landing")
+    html = render_to_string(
+        "guest/detail.html",
+        {
+            "site": site,
+            "hotel": hotel,
+            "theme": theme,
+            "token": token,
+            "ref_code": hotel.ref_code if hotel else DIRECT_REF,
+            "category": category,
+            "experience": experience,
+            "item": item,
+            "story": story_for(item),
+            "book_url": book_url,
+            "back_url": f"{landing}#{category.slug}",
+            "landing_url": landing,
+            "trips": [_card(e.name, detail_url(category, e), e.image, e.duration) | {"summary": e.summary}
+                      for e in category.active_experiences] if not experience else [],
+            "related": related,
+            "related_title": related_title,
+            "inline_css": inline_css("css/guest-detail.css"),
+        },
+        request=None,
+    )
+    cache.set(key, html, PAGE_CACHE_SECONDS)
+    return html
+
+
+@gzip_page
+@require_GET
+def detail(request, token, category_slug, experience_slug=None):
+    """Ukurasa wa kifahari wa huduma moja (au kundi). Hauhesabu scan: scan ni kufungua QR tu."""
+    hotel = _hotel_or_none(token)
+    response = HttpResponse(_render_detail(hotel, category_slug, experience_slug))
+    response["Cache-Control"] = "private, no-cache"
+    response["X-Robots-Tag"] = "noindex, nofollow"  # /h/ ni ya wageni wa hoteli tu
+    return response
 
 
 @require_GET

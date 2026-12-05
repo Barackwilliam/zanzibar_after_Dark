@@ -48,6 +48,46 @@ class GuestViewTests(TestCase):
         # cache ni tofauti kwa kila layout: simu ya pili bado inapata app
         self.assertContains(self.get(url), 'class="bar"')
 
+    def test_landing_cards_open_detail_pages(self):
+        token = self.hotel.qr_token
+        for ua in (PHONE_UA, DESKTOP_UA):
+            response = self.get(f"/h/{token}", ua=ua)
+            self.assertContains(response, f'href="/h/{token}/zanzibar-excursions/safari-blue-paradise/"')
+            self.assertContains(response, f'href="/h/{token}/transfers/"')
+            self.assertContains(response, "Know the island")
+
+    @override_settings(DEBUG=False)
+    def test_experience_detail_page_is_rich_and_books_with_hotel_ref(self):
+        token = self.hotel.qr_token
+        response = self.get(f"/h/{token}/zanzibar-excursions/safari-blue-paradise/")
+        self.assertContains(response, "<h1>Safari Blue Paradise</h1>", html=False)
+        self.assertContains(response, "Menai Bay")  # maelezo ya editorial
+        self.assertContains(response, f'href="/go/{token}/zanzibar-excursions/safari-blue-paradise/"')
+        self.assertContains(response, "Ref " + self.hotel.ref_code)
+        self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
+        self.assertEqual(ScanEvent.objects.count(), 0)  # ukurasa wa maelezo si scan
+        # cache: ombi la pili linarudisha ukurasa ule ule
+        self.assertContains(self.get(f"/h/{token}/zanzibar-excursions/safari-blue-paradise/"), "Menai Bay")
+
+    def test_category_detail_lists_trips_and_service_detail_has_fallback(self):
+        token = self.hotel.qr_token
+        group = self.get(f"/h/{token}/zanzibar-excursions/")
+        self.assertContains(group, f'href="/h/{token}/zanzibar-excursions/safari-blue-paradise/"')
+        self.assertContains(self.get(f"/h/{token}/transfers/"), f'href="/go/{token}/transfers/"')
+        Category.objects.create(name="Yoga Retreats", description="Sunrise yoga on the beach.")
+        custom = self.get(f"/h/{token}/yoga-retreats/")  # huduma mpya bila maelezo ya editorial
+        self.assertContains(custom, "Sunrise yoga on the beach.")
+        self.assertContains(self.get("/h/direct/transfers/"), 'href="/go/direct/transfers/"')
+
+    def test_unknown_or_inactive_detail_is_404(self):
+        token = self.hotel.qr_token
+        self.assertEqual(self.get(f"/h/{token}/nothing/").status_code, 404)
+        self.assertEqual(self.get(f"/h/{token}/zanzibar-excursions/nothing/").status_code, 404)
+        self.assertEqual(self.get(f"/h/nope1234/transfers/").status_code, 404)
+        self.transfers.is_active = False
+        self.transfers.save()
+        self.assertEqual(self.get(f"/h/{token}/transfers/").status_code, 404)
+
     def test_same_visitor_same_day_has_same_hash(self):
         self.get(f"/h/{self.hotel.qr_token}")
         self.get(f"/h/{self.hotel.qr_token}")

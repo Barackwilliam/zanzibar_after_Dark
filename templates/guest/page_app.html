@@ -36,19 +36,35 @@
   {% endfor %}
 </nav>
 
+{% if spotlight %}
+<section class="sec" aria-labelledby="h-spot">
+  <div class="sh"><h2 id="h-spot">Signature experience</h2></div>
+  <a class="spot" href="{% url 'guest:detail-experience' token spotlight_category.slug spotlight.slug %}">
+    <img src="{{ spotlight.image_small.url }}" alt="{{ spotlight.name }}" loading="lazy" decoding="async">
+    <div>
+      <span class="badge">{% include "icons/sparkle.svg" %}Guest favourite</span>
+      <h3>{{ spotlight.name }}</h3>
+      {% if spotlight.summary %}<p>{{ spotlight.summary }}</p>{% endif %}
+      <b>{% if spotlight.duration %}{{ spotlight.duration }} · {% endif %}Discover {% include "icons/arrow.svg" %}</b>
+    </div>
+  </a>
+</section>
+{% endif %}
+
 {% for c in story_categories %}
 <section class="sec" id="{{ c.slug }}" aria-labelledby="h-{{ c.slug }}">
-  <div class="sh"><h2 id="h-{{ c.slug }}">{{ c.headline|default:c.name }}</h2><span>{{ c.active_experiences|length }} trips</span></div>
+  <div class="sh"><h2 id="h-{{ c.slug }}">{{ c.headline|default:c.name }}</h2><a href="{% url 'guest:detail-category' token c.slug %}">See all {{ c.active_experiences|length }}</a></div>
+  {% if c.description %}<p class="sub">{{ c.description }}</p>{% endif %}
   <div class="rail" role="list">
     {% for e in c.active_experiences %}
-    <a class="card" role="listitem" href="{% url 'guest:book-experience' token c.slug e.slug %}" rel="nofollow">
+    <a class="card" role="listitem" href="{% url 'guest:detail-experience' token c.slug e.slug %}">
       <div class="im">
         {% if e.image %}<img src="{{ e.image_small.url }}" alt="{{ e.name }}" loading="{% if forloop.counter < 3 %}eager{% else %}lazy{% endif %}" decoding="async">{% endif %}
         {% if e.duration %}<span class="tag">{% include "icons/clock.svg" %}{{ e.duration }}</span>{% endif %}
       </div>
       <h3>{{ e.name }}</h3>
       {% if e.summary %}<p>{{ e.summary }}</p>{% endif %}
-      <b>{% if e.price_from %}From {{ e.price_from|money:e.currency }} · {% endif %}Book {% include "icons/arrow.svg" %}</b>
+      <b>{% if e.price_from %}From {{ e.price_from|money:e.currency }} · {% endif %}Discover {% include "icons/arrow.svg" %}</b>
     </a>
     {% endfor %}
   </div>
@@ -58,19 +74,41 @@
 {% if tile_categories %}
 <section class="sec" aria-labelledby="h-services">
   <div class="sh"><h2 id="h-services">Services for your stay</h2></div>
+  <p class="sub">Safaris, climbs, tickets, transfers and the island's best tables. Tap any service to see the details.</p>
   <ul class="list">
     {% for c in tile_categories %}
     <li id="{{ c.slug }}">
-      <a href="{% url 'guest:book-category' token c.slug %}" rel="nofollow">
+      <a href="{% url 'guest:detail-category' token c.slug %}">
         {% if c.image %}<img src="{{ c.image_small.url }}" alt="" loading="lazy" decoding="async">{% endif %}
         <div><h3>{{ c.name }}</h3>{% if c.headline %}<p>{{ c.headline }}</p>{% elif c.price_from %}<p>From {{ c.price_from|money:c.currency }}</p>{% endif %}</div>
-        <span class="go" aria-label="Book {{ c.name }}">{% include "icons/arrow.svg" %}</span>
+        <span class="go" aria-label="Discover {{ c.name }}">{% include "icons/arrow.svg" %}</span>
       </a>
     </li>
     {% endfor %}
   </ul>
 </section>
 {% endif %}
+
+<section class="sec" aria-labelledby="h-island">
+  <div class="sh"><h2 id="h-island">Know the island</h2></div>
+  <div class="rail guide" role="list">
+    {% for title, text in island_guide %}<div class="gcard" role="listitem"><span>{{ forloop.counter|pad2 }}</span><h3>{{ title }}</h3><p>{{ text }}</p></div>{% endfor %}
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-why">
+  <div class="sh"><h2 id="h-why">Why guests book with us</h2></div>
+  <ul class="why">
+    {% for icon, title, text in why_us %}<li>{% include "icons/"|add:icon|add:".svg" %}<h3>{{ title }}</h3><p>{{ text }}</p></li>{% endfor %}
+  </ul>
+</section>
+
+<section class="sec" aria-labelledby="h-faq">
+  <div class="sh"><h2 id="h-faq">Questions</h2></div>
+  <div class="faq">
+    {% for q, a in faq %}<details{% if forloop.first %} open{% endif %}><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+  </div>
+</section>
 
 </div>
 

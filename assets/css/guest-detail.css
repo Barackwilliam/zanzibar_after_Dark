@@ -1,0 +1,215 @@
+/*
+ * Kurasa za maelezo ya huduma (simu + kompyuta, responsive). Dark luxe: picha kubwa, serif ya vichwa,
+ * dhahabu (accent-2) kwa maelezo madogo, cyan (accent) kwa vitendo. Inacompiliwa na Tailwind (preflight) na kuwekwa inline.
+ */
+@import "tailwindcss/preflight" layer(base);
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: "Jakarta", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: .5rem; }
+  em { font-style: italic; color: var(--accent); }
+}
+
+@layer components {
+  .icon { width: 1em; height: 1em; flex: none; }
+  h1, h2, .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.01em; }
+  .eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .7rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-2); }
+  .eyebrow::before { content: ""; width: 1.6rem; height: 1px; background: currentColor; }
+
+  /* Upau wa juu (kioo) */
+  .top { position: fixed; z-index: 40; top: calc(.7rem + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: min(76rem, calc(100% - 1.4rem));
+    display: flex; align-items: center; gap: .8rem; padding: .4rem; border-radius: 99px;
+    background: color-mix(in srgb, var(--bg) 52%, transparent); border: 1px solid rgba(255,255,255,.13);
+    backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); }
+  .back { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem .9rem .55rem .7rem; border-radius: 99px; font-size: .82rem; font-weight: 600;
+    background: rgba(255,255,255,.1); transition: background .2s; }
+  .back:hover { background: rgba(255,255,255,.18); }
+  .flip { display: inline-flex; transform: rotate(180deg); }
+  .brand { display: none; align-items: center; gap: .6rem; margin: 0 auto; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+  .brand img { border-radius: 50%; box-shadow: 0 0 22px rgba(var(--accent-rgb), .5); }
+  .ref { margin-left: auto; font-size: .68rem; font-weight: 700; letter-spacing: .08em; color: var(--accent); background: rgba(var(--accent-rgb), .12);
+    border: 1px solid rgba(var(--accent-rgb), .3); padding: .45rem .8rem; border-radius: 99px; white-space: nowrap; }
+
+  /* Hero */
+  .hero { position: relative; isolation: isolate; overflow: hidden; min-height: min(92svh, 52rem); display: flex; align-items: flex-end; background: var(--surface); }
+  .hero picture, .hero picture img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .hero picture img { animation: drift 22s ease-out both; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(4,9,22,.55) 0%, rgba(4,9,22,0) 22%, rgba(4,9,22,.1) 45%, color-mix(in srgb, var(--bg) 82%, transparent) 78%, var(--bg) 100%); }
+  .hero-in { width: min(76rem, calc(100% - 2.4rem)); margin: 0 auto; padding: 8rem 0 4.2rem; animation: rise .9s .1s cubic-bezier(.2,.7,.2,1) both; }
+  .hero h1 { margin-top: .9rem; max-width: 14ch; font-size: clamp(3rem, 13vw, 7.2rem); line-height: .95; color: #fff; text-shadow: 0 4px 40px rgba(0,0,0,.35); }
+  .tagline { margin-top: .9rem; max-width: 30ch; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: clamp(1.3rem, 4.6vw, 1.9rem); line-height: 1.25; color: var(--accent); }
+  .meta { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+  .meta li { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .9rem; border-radius: 99px; font-size: .8rem; font-weight: 600; color: #fff;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .meta .icon { color: var(--accent-2); }
+  .meta .gold { color: var(--bg); background: var(--accent-2); border-color: transparent; font-weight: 800; }
+  .scroll { position: absolute; left: 50%; bottom: 1.2rem; transform: translateX(-50%); display: none; width: 1.6rem; height: 2.6rem; border-radius: 99px; border: 2px solid rgba(255,255,255,.4); }
+  .scroll span { position: absolute; left: 50%; top: .45rem; width: 4px; height: .55rem; margin-left: -2px; border-radius: 99px; background: #fff; animation: wheel 1.8s infinite; }
+
+  /* Mpangilio: maelezo + kadi ya booking */
+  .wrap { width: min(76rem, calc(100% - 2.4rem)); margin: 0 auto; display: grid; gap: 3rem; }
+  .main { min-width: 0; }
+  .intro .lede { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(1.6rem, 5.4vw, 2.35rem); line-height: 1.22; color: #fff; }
+  .intro p:not(.lede) { margin-top: 1.2rem; font-size: 1.02rem; color: color-mix(in srgb, var(--text) 82%, transparent); }
+  .drop::first-letter { float: left; margin: .35rem .6rem 0 0; font-family: "Instrument Serif", Georgia, serif; font-size: 4.1rem; line-height: .8; color: var(--accent-2); }
+
+  .facts { display: grid; margin-top: 2.4rem; border-block: 1px solid rgba(255,255,255,.09); }
+  .facts div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
+  .facts div + div { border-top: 1px solid rgba(255,255,255,.09); }
+  .facts dd { text-align: right; }
+  .facts dt { font-size: .68rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin-top: .3rem; font-family: "Instrument Serif", Georgia, serif; font-size: 1.35rem; line-height: 1.2; color: #fff; }
+
+  .block { margin-top: 4.2rem; }
+  .block h2 { margin-top: .6rem; font-size: clamp(2.2rem, 7.5vw, 3.3rem); line-height: 1.02; color: #fff; }
+
+  .high { list-style: none; padding: 0; display: grid; gap: .7rem; margin-top: 1.8rem; }
+  .high li { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.1rem; border-radius: 1.1rem; font-weight: 600; font-size: .95rem;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 92%, #fff 8%), var(--surface)); border: 1px solid rgba(255,255,255,.07); }
+  .high li span { display: grid; place-items: center; flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; color: var(--accent); background: rgba(var(--accent-rgb), .13); }
+
+  /* Kadi za safari ndani ya kundi */
+  .trips { display: grid; gap: 1rem; margin-top: 1.8rem; }
+  .trip { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; min-height: 22rem; border-radius: 1.5rem; background: var(--surface);
+    box-shadow: 0 24px 50px -30px rgba(0,0,0,.7); transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s; }
+  .trip img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .trip::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 30%, rgba(3,7,18,.94) 100%); }
+  .trip:hover { transform: translateY(-5px); box-shadow: 0 34px 60px -28px rgba(var(--accent-rgb), .45); }
+  .trip:hover img { transform: scale(1.07); }
+  .trip .num { position: absolute; top: 1rem; right: 1.2rem; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 2.6rem; line-height: 1; color: rgba(255,255,255,.85); }
+  .trip > div { padding: 1.4rem; color: #fff; }
+  .trip h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 1.85rem; line-height: 1.05; }
+  .trip p { margin-top: .4rem; font-size: .86rem; line-height: 1.5; color: rgba(255,255,255,.78); }
+  .more { display: inline-flex; align-items: center; gap: .35rem; margin-top: .8rem; font-size: .8rem; font-weight: 700; color: var(--accent); }
+  .more .icon { transition: transform .3s; }
+  .trip:hover .more .icon { transform: translateX(4px); }
+
+  /* Ratiba */
+  .plan { list-style: none; padding: 0; margin-top: 2rem; position: relative; }
+  .plan::before { content: ""; position: absolute; left: 1.15rem; top: .6rem; bottom: .6rem; width: 1px; background: linear-gradient(var(--accent), rgba(var(--accent-rgb), .05)); }
+  .plan li { position: relative; display: flex; gap: 1.2rem; padding-bottom: 1.7rem; }
+  .plan li:last-child { padding-bottom: 0; }
+  .dot { position: relative; display: grid; place-items: center; flex: none; width: 2.3rem; height: 2.3rem; border-radius: 50%; font-family: "Instrument Serif", Georgia, serif; font-size: 1.15rem;
+    color: var(--bg); background: var(--accent); box-shadow: 0 0 0 5px var(--bg), 0 0 24px rgba(var(--accent-rgb), .55); }
+  .plan b { display: block; padding-top: .2rem; font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-2); }
+  .plan p { margin-top: .2rem; color: color-mix(in srgb, var(--text) 85%, transparent); }
+
+  .two { display: grid; gap: 1rem; }
+  .panel { padding: 1.6rem 1.5rem; border-radius: 1.4rem; background: var(--surface); border: 1px solid rgba(255,255,255,.07); }
+  .ticks { list-style: none; padding: 0; margin-top: 1.1rem; display: grid; gap: .75rem; }
+  .ticks li { display: flex; gap: .7rem; align-items: flex-start; font-size: .95rem; }
+  .ticks .icon { margin-top: .3rem; color: var(--accent); }
+  .ticks.soft .icon { color: var(--accent-2); }
+  .small { margin-top: 1.1rem; font-size: .78rem; color: var(--muted); }
+
+  .faq { margin-top: 1.6rem; border-top: 1px solid rgba(255,255,255,.09); }
+  .faq details { border-bottom: 1px solid rgba(255,255,255,.09); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; cursor: pointer; list-style: none; font-weight: 700; font-size: 1rem; color: #fff; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .plus { position: relative; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); transition: transform .3s, background .3s; }
+  .plus::before, .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: .7rem; height: 1.5px; margin: -.75px 0 0 -.35rem; background: currentColor; }
+  .plus::after { transform: rotate(90deg); transition: transform .3s; }
+  details[open] .plus { background: var(--accent); color: var(--bg); border-color: transparent; }
+  details[open] .plus::after { transform: rotate(0); }
+  .faq p { padding: 0 2.5rem 1.3rem 0; color: color-mix(in srgb, var(--text) 80%, transparent); }
+
+  /* Kadi ya booking */
+  .book-card { position: relative; overflow: hidden; padding: 1.8rem 1.6rem; border-radius: 1.6rem; isolation: isolate;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--surface) 88%, #fff 12%), var(--surface) 55%); border: 1px solid rgba(var(--accent-rgb), .25);
+    box-shadow: 0 40px 80px -40px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.03) inset; }
+  .book-card::before { content: ""; position: absolute; z-index: -1; top: -40%; right: -30%; width: 80%; height: 80%; border-radius: 50%; background: radial-gradient(rgba(var(--accent-rgb), .22), transparent 70%); }
+  .book-card h2 { margin-top: .6rem; font-size: 2rem; line-height: 1.05; color: #fff; }
+  .price { margin-top: 1.1rem; padding-bottom: 1.2rem; border-bottom: 1px solid rgba(255,255,255,.09); font-family: "Instrument Serif", Georgia, serif; font-size: 2.3rem; line-height: 1.1; color: var(--accent-2); }
+  .price small { display: block; font-family: "Jakarta", ui-sans-serif, system-ui, sans-serif; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .price small + small, .price small:last-child { margin-top: .2rem; letter-spacing: .04em; text-transform: none; font-weight: 500; }
+  .mini { list-style: none; padding: 0; margin: 1.3rem 0 1.5rem; display: grid; gap: .7rem; font-size: .88rem; }
+  .mini li { display: flex; align-items: center; gap: .7rem; }
+  .mini span { display: grid; place-items: center; flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; font-size: .72rem; font-weight: 800; color: var(--accent); background: rgba(var(--accent-rgb), .13); }
+  .btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: 1rem 1.6rem; border-radius: 99px; font-weight: 800; font-size: 1rem;
+    background: #25D366; color: #fff; box-shadow: 0 16px 36px -14px rgba(37,211,102,.8); transition: transform .2s, filter .2s; }
+  .btn-wa:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .btn-wa .icon { width: 1.2rem; height: 1.2rem; }
+  .book-card .btn-wa { width: 100%; }
+  .assure { display: flex; align-items: center; gap: .45rem; margin-top: 1rem; font-size: .74rem; color: var(--muted); }
+  .assure .icon { color: var(--accent); }
+  .book { display: none; }
+
+  /* Zaidi */
+  .related { width: min(76rem, calc(100% - 2.4rem)); margin: 5rem auto 0; }
+  .rel-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+  .rel-h h2 { margin-top: .5rem; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.05; color: #fff; }
+  .link { display: inline-flex; align-items: center; gap: .35rem; flex: none; font-size: .85rem; font-weight: 700; color: var(--accent); }
+  .rail { display: flex; gap: .9rem; overflow-x: auto; margin: 1.6rem -1.2rem 0; padding: 0 1.2rem .4rem; scroll-snap-type: x mandatory; scroll-padding-inline: 1.2rem; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .rcard { position: relative; isolation: isolate; overflow: hidden; flex: none; width: min(15rem, 66vw); aspect-ratio: 4 / 5; display: flex; align-items: flex-end; border-radius: 1.3rem;
+    background: var(--surface); scroll-snap-align: start; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  .rcard img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .rcard::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 40%, rgba(3,7,18,.92)); }
+  .rcard:hover { transform: translateY(-5px); }
+  .rcard:hover img { transform: scale(1.07); }
+  .rcard div { padding: 1.1rem; color: #fff; }
+  .rcard h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 1.45rem; line-height: 1.08; }
+  .rcard p { margin-top: .2rem; font-size: .76rem; font-weight: 600; color: var(--accent-2); }
+
+  .final { position: relative; overflow: hidden; isolation: isolate; width: min(76rem, calc(100% - 2.4rem)); margin: 5rem auto 0; padding: 3.2rem 1.6rem; border-radius: 1.8rem; text-align: center;
+    background: radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .25), transparent 65%), var(--surface); border: 1px solid rgba(255,255,255,.07); }
+  .final .eyebrow::after { content: ""; width: 1.6rem; height: 1px; background: currentColor; }
+  .final h2 { margin: .8rem auto 0; max-width: 18ch; font-size: clamp(2.3rem, 8vw, 3.8rem); line-height: 1.02; color: #fff; }
+  .final h2 + p { margin: 1rem auto 1.8rem; max-width: 34rem; color: color-mix(in srgb, var(--text) 82%, transparent); }
+
+  .foot { width: min(76rem, calc(100% - 2.4rem)); margin: 3rem auto 0; padding: 1.6rem 0 calc(6.5rem + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.08);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; font-size: .78rem; color: var(--muted); }
+
+  /* Upau wa chini (simu) */
+  .bar { position: fixed; z-index: 30; left: .7rem; right: .7rem; bottom: calc(.7rem + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: .8rem;
+    padding: .5rem .5rem .5rem 1.2rem; border-radius: 99px; background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px solid rgba(255,255,255,.14);
+    backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 20px 40px -16px rgba(0,0,0,.7); }
+  .bar div { min-width: 0; font-size: .72rem; line-height: 1.3; color: var(--muted); }
+  .bar b { display: block; font-size: .92rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar a { margin-left: auto; flex: none; display: inline-flex; gap: .5rem; align-items: center; background: #25D366; color: #fff; font-weight: 800; font-size: .92rem;
+    padding: .8rem 1.3rem; border-radius: 99px; box-shadow: 0 8px 20px -8px rgba(37,211,102,.7); }
+  .bar .icon { width: 1.2rem; height: 1.2rem; }
+
+  /* Tablet */
+  @media (min-width: 40rem) {
+    .high { grid-template-columns: repeat(2, 1fr); }
+    .two { grid-template-columns: repeat(2, 1fr); }
+    .trips { grid-template-columns: repeat(2, 1fr); }
+    .facts { grid-auto-flow: column; grid-auto-columns: 1fr; }
+    .facts div { display: block; padding: 1.2rem 1rem 1.2rem 0; }
+    .facts div + div { padding-left: 1.2rem; border-top: 0; border-left: 1px solid rgba(255,255,255,.09); }
+    .facts dd { text-align: left; }
+    .brand { display: inline-flex; }
+    .ref { margin-left: 0; }
+  }
+
+  /* Kompyuta: kadi ya booking inanata pembeni */
+  @media (min-width: 64rem) {
+    .top { top: 1rem; padding: .45rem; }
+    .hero-in { padding-bottom: 6rem; }
+    .scroll { display: block; }
+    .wrap { grid-template-columns: minmax(0, 1fr) 23rem; gap: 5rem; margin-top: 1rem; }
+    .book { display: block; }
+    .book-card { position: sticky; top: 6.5rem; }
+    .trips { grid-template-columns: repeat(2, 1fr); }
+    .trip:nth-child(3n+1) { grid-column: span 2; min-height: 26rem; }
+    .rail { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; margin-inline: 0; padding-inline: 0; }
+    .rcard { width: auto; }
+    .final { padding: 5rem 3rem; }
+    .foot { padding-bottom: 2.6rem; }
+    .bar { display: none; }
+  }
+}
+
+@keyframes drift { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(.7rem); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
