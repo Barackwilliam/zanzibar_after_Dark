@@ -16,7 +16,7 @@ from apps.catalog.models import Category, Experience
 from apps.core.models import SiteSettings, Theme
 from apps.hotels.models import Hotel
 
-from . import charts, exports, qr, stats
+from . import charts, exports, pdf, qr, stats
 from .forms import BookingForm, CategoryForm, ExperienceForm, HotelForm, SiteSettingsForm, ThemeForm
 
 
@@ -368,6 +368,21 @@ class ReportExportView(StaffRequired, View):
         period = stats.month_period(request.GET.get("month"))
         rows = stats.hotel_rows(period)
         return exports.monthly_report(period, rows, stats.totals_by_currency(rows))
+
+
+class ReportPDFView(StaffRequired, View):
+    """PDF ya ripoti ya mwezi; ?hotel=<pk> = taarifa ya hoteli moja."""
+
+    def get(self, request):
+        period = stats.month_period(request.GET.get("month"))
+        rows = stats.hotel_rows(period)
+        hotel_id = request.GET.get("hotel")
+        if hotel_id:
+            row = next((r for r in rows if str(r["hotel"].pk) == hotel_id), None)
+            if row is None:
+                raise Http404("Hoteli haipo")
+            return pdf.hotel_statement(period, row)
+        return pdf.monthly_report(period, rows, stats.totals_by_currency(rows))
 
 
 class ActivityExportView(StaffRequired, View):

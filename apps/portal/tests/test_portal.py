@@ -145,6 +145,18 @@ class StatsAndExportTests(PortalTestCase):
         self.assertEqual(len(series), 30)
         self.assertEqual(series[-1]["scans"], 3)
 
+    def test_monthly_pdf_report_and_hotel_statement(self):
+        month = f"{timezone.localdate():%Y-%m}"
+        r = self.client.get(f"/portal/reports/report.pdf?month={month}")
+        self.assertEqual(r["Content-Type"], "application/pdf")
+        self.assertTrue(r.content.startswith(b"%PDF-1.4") and r.content.rstrip().endswith(b"%%EOF"))
+        self.assertIn(b"Coral Bay", r.content)  # maandishi ni ya kweli (vector), si picha
+        self.assertIn(b"$15", r.content)  # gawio lote: 10 + 10 ... + jumla
+        r = self.client.get(f"/portal/reports/report.pdf?month={month}&hotel={self.hotel.pk}")
+        self.assertIn(f"{self.hotel.ref_code}-statement-{month}.pdf", r["Content-Disposition"])
+        self.assertNotIn(b"(Other)", r.content)
+        self.assertEqual(self.client.get("/portal/reports/report.pdf?hotel=99999").status_code, 404)
+
     def test_monthly_excel_report(self):
         r = self.client.get(f"/portal/reports/export.xlsx?month={timezone.localdate():%Y-%m}")
         wb = load_workbook(BytesIO(r.content))

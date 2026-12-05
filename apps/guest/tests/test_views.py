@@ -37,12 +37,12 @@ class GuestViewTests(TestCase):
         self.assertEqual((scan.hotel, scan.device, scan.is_bot), (self.hotel, "mobile", False))
 
     @override_settings(DEBUG=False)
-    def test_phone_gets_app_layout_and_desktop_gets_magazine(self):
+    def test_phone_gets_app_layout_and_desktop_gets_desktop(self):
         url = f"/h/{self.hotel.qr_token}"
         phone, desktop = self.get(url), self.get(url, ua=DESKTOP_UA)
         self.assertContains(phone, 'class="bar"')
-        self.assertNotContains(phone, 'class="spread"')
-        self.assertContains(desktop, 'class="spread"')
+        self.assertNotContains(phone, 'class="hero"')
+        self.assertContains(desktop, 'class="hero"')
         self.assertContains(desktop, "Safari Blue Paradise")
         self.assertIn("User-Agent", phone["Vary"])
         # cache ni tofauti kwa kila layout: simu ya pili bado inapata app

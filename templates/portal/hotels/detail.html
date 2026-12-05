@@ -7,8 +7,9 @@
     <h1 class="page-title flex flex-wrap items-center gap-3">{{ hotel.name }} <span class="ref text-sm">{{ hotel.ref_code }}</span>{% if not hotel.is_active %}<span class="badge badge-off">Paused</span>{% endif %}</h1>
     <p class="page-sub">{% if hotel.area %}{{ hotel.area }} · {% endif %}Commission {{ hotel.commission_rate|floatformat:"-2" }}%{% if hotel.contact_name %} · Contact: {{ hotel.contact_name }} {{ hotel.contact_phone }}{% endif %}</p>
   </div>
-  <div class="flex flex-wrap gap-2">
+  <div class="actions">
     <a class="btn btn-ghost" href="{% url 'portal:booking-new' %}?hotel={{ hotel.pk }}">{% include "portal/includes/icon.html" with name="plus" %}Record booking</a>
+    <a class="btn btn-ghost" href="{% url 'portal:report-pdf' %}?hotel={{ hotel.pk }}">{% include "portal/includes/icon.html" with name="pdf" %}Statement</a>
     <a class="btn btn-ghost" href="{% url 'portal:hotel-edit' hotel.pk %}">{% include "portal/includes/icon.html" with name="edit" %}Edit</a>
   </div>
 </div>
@@ -22,6 +23,7 @@
       <a class="btn btn-primary col-span-2" href="{% url 'portal:hotel-qr' hotel.pk 'pdf' %}">{% include "portal/includes/icon.html" with name="download" %}Print card (PDF)</a>
       <a class="btn btn-ghost" href="{% url 'portal:hotel-qr' hotel.pk 'png' %}">QR · PNG</a>
       <a class="btn btn-ghost" href="{% url 'portal:hotel-qr' hotel.pk 'svg' %}">QR · SVG</a>
+      <a class="btn btn-ghost col-span-2" href="{{ public_url }}" target="_blank" rel="noopener">{% include "portal/includes/icon.html" with name="external" %}Open guest page</a>
     </div>
     <div class="mt-4 rounded-xl border border-line bg-night/50 p-3">
       <p class="text-xs text-mute">Guest link</p>
@@ -33,10 +35,10 @@
   <section class="lg:col-span-2">
     <div class="mb-3 flex justify-end">{% include "portal/includes/range.html" %}</div>
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      <div class="card"><p class="stat-label">Scans</p><p class="stat-value">{{ summary.scans }}</p></div>
-      <div class="card"><p class="stat-label">Visitors</p><p class="stat-value">{{ summary.visitors }}</p></div>
-      <div class="card"><p class="stat-label">Book clicks</p><p class="stat-value">{{ summary.clicks }}</p><p class="stat-note">{{ summary.conversion }}% conversion</p></div>
-      <div class="card"><p class="stat-label">Bookings</p><p class="stat-value">{{ summary.bookings }}</p>
+      <div class="card kpi"><div class="kpi-icon bg-cyan/12 text-cyan">{% include "portal/includes/icon.html" with name="scan" %}</div><p class="stat-label">Scans</p><p class="stat-value">{{ summary.scans }}</p></div>
+      <div class="card kpi" style="--glow:rgb(139 124 246 / .22)"><div class="kpi-icon bg-violet/15 text-violet">{% include "portal/includes/icon.html" with name="users" %}</div><p class="stat-label">Visitors</p><p class="stat-value">{{ summary.visitors }}</p></div>
+      <div class="card kpi" style="--glow:rgb(233 184 114 / .2)"><div class="kpi-icon bg-gold/12 text-gold">{% include "portal/includes/icon.html" with name="click" %}</div><p class="stat-label">Book clicks</p><p class="stat-value">{{ summary.clicks }}</p><p class="stat-note">{{ summary.conversion }}% conversion</p></div>
+      <div class="card kpi" style="--glow:rgb(52 211 153 / .2)"><div class="kpi-icon bg-good/12 text-good">{% include "portal/includes/icon.html" with name="money" %}</div><p class="stat-label">Bookings</p><p class="stat-value">{{ summary.bookings }}</p>
         <p class="stat-note">{% for cur, m in summary.money.items %}{{ m.commission|money:cur }} due{% if not forloop.last %} · {% endif %}{% empty %}–{% endfor %}</p></div>
     </div>
     <div class="card mt-4"><h2 class="card-title mb-4">Daily activity</h2>{% include "portal/includes/trend_chart.html" %}</div>

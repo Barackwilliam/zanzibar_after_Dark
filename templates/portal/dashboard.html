@@ -1,30 +1,40 @@
 {% extends "portal/base.html" %}{% load portal_tags %}
 {% block title %}Dashboard{% endblock %}
 {% block content %}
-<div class="page-head">
-  <div>
-    <h1 class="page-title">Dashboard</h1>
-    <p class="page-sub">{{ period.label }} · {{ period.start|date:"d M" }} – {{ period.end|date:"d M Y" }} · {{ hotel_counts.active }} active hotel{{ hotel_counts.active|pluralize }}</p>
+{% now "G" as hour %}
+<section class="hero-card">
+  <div class="relative z-10 flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <p class="eyebrow">{% include "portal/includes/icon.html" with name="sparkle" %}{{ period.label }} · {{ period.start|date:"d M" }} – {{ period.end|date:"d M Y" }}</p>
+      <h1 class="text-2xl font-bold tracking-tight sm:text-[2rem]">{% if hour|add:0 < 12 %}Good morning{% elif hour|add:0 < 17 %}Good afternoon{% else %}Good evening{% endif %} 👋</h1>
+      <p class="mt-1.5 max-w-xl text-sm text-ink/70">{{ hotel_counts.active }} active hotel{{ hotel_counts.active|pluralize }} sending guests your way. Here is how your QR network is performing.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      {% include "portal/includes/range.html" %}
+      <a class="btn btn-ghost" href="{% url 'portal:activity-export' %}?range={{ period.key }}">{% include "portal/includes/icon.html" with name="download" %}Excel</a>
+    </div>
   </div>
-  <div class="flex flex-wrap items-center gap-2">
-    {% include "portal/includes/range.html" %}
-    <a class="btn btn-ghost" href="{% url 'portal:activity-export' %}?range={{ period.key }}">{% include "portal/includes/icon.html" with name="download" %}Excel</a>
-  </div>
-</div>
+  <nav class="quick" aria-label="Quick actions">
+    <a href="{% url 'portal:hotel-new' %}">{% include "portal/includes/icon.html" with name="plus" %}Add hotel</a>
+    <a href="{% url 'portal:booking-new' %}">{% include "portal/includes/icon.html" with name="bookings" %}Record booking</a>
+    <a href="{% url 'portal:qr-pack' %}">{% include "portal/includes/icon.html" with name="qr" %}All QR codes</a>
+    <a href="{% url 'portal:reports' %}">{% include "portal/includes/icon.html" with name="pdf" %}Monthly report</a>
+  </nav>
+</section>
 
 {% if not site.whatsapp_number %}<div class="flash error">The WhatsApp number is not set, so the Book buttons cannot work yet. <a href="{% url 'portal:settings' %}" class="font-semibold underline">Add it now</a>.</div>{% endif %}
 
 <section class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-  <div class="card"><p class="stat-label">QR scans</p><p class="stat-value">{{ summary.scans }}</p><p class="stat-note">All page opens from hotel QR codes</p></div>
-  <div class="card"><p class="stat-label">Unique visitors</p><p class="stat-value">{{ summary.visitors }}</p><p class="stat-note">Different guests per day</p></div>
-  <div class="card"><p class="stat-label">Book clicks</p><p class="stat-value">{{ summary.clicks }}</p><p class="stat-note">{{ summary.conversion }}% of visitors tapped Book</p></div>
-  <div class="card"><p class="stat-label">Confirmed bookings</p><p class="stat-value">{{ summary.bookings }}</p>
-    <p class="stat-note">{% for cur, m in summary.money.items %}{{ m.amount|money:cur }} sales{% if not forloop.last %} · {% endif %}{% empty %}Recorded in Bookings{% endfor %}</p></div>
+  <div class="card kpi" style="--glow:rgb(28 200 240 / .22)"><div class="kpi-icon bg-cyan/12 text-cyan">{% include "portal/includes/icon.html" with name="scan" %}</div><p class="stat-label">QR scans</p><p class="stat-value">{{ summary.scans }}</p><p class="stat-note">Page opens from hotel QR codes</p></div>
+  <div class="card kpi" style="--glow:rgb(139 124 246 / .22)"><div class="kpi-icon bg-violet/15 text-violet">{% include "portal/includes/icon.html" with name="users" %}</div><p class="stat-label">Unique visitors</p><p class="stat-value">{{ summary.visitors }}</p><p class="stat-note">Different guests per day</p></div>
+  <div class="card kpi" style="--glow:rgb(233 184 114 / .2)"><div class="kpi-icon bg-gold/12 text-gold">{% include "portal/includes/icon.html" with name="click" %}</div><p class="stat-label">Book clicks</p><p class="stat-value">{{ summary.clicks }}</p><p class="stat-note"><b class="text-gold">{{ summary.conversion }}%</b> of visitors tapped Book</p></div>
+  <div class="card kpi" style="--glow:rgb(52 211 153 / .2)"><div class="kpi-icon bg-good/12 text-good">{% include "portal/includes/icon.html" with name="money" %}</div><p class="stat-label">Confirmed bookings</p><p class="stat-value">{{ summary.bookings }}</p>
+    <p class="stat-note">{% for cur, m in summary.money.items %}<b class="text-good">{{ m.amount|money:cur }}</b> sales{% if not forloop.last %} · {% endif %}{% empty %}Recorded in Bookings{% endfor %}</p></div>
 </section>
 
 <section class="card mt-4">
   <div class="mb-4 flex items-baseline justify-between gap-3">
-    <h2 class="card-title">Daily activity</h2>
+    <div><h2 class="card-title">Daily activity</h2><p class="mt-0.5 text-xs text-mute">Unique visitors and Book clicks per day</p></div>
     <details class="text-sm text-mute"><summary class="cursor-pointer">View as table</summary>
       <div class="absolute right-6 z-20 mt-2 max-h-80 w-72 overflow-auto rounded-xl border border-line bg-panel-2 p-3 shadow-2xl">
         <table class="table"><thead><tr><th>Day</th><th class="num">Visitors</th><th class="num">Clicks</th></tr></thead>
@@ -50,7 +60,7 @@
       </li>
       {% endfor %}
     </ol>
-    {% else %}<p class="text-sm text-mute">No scans yet in this period. Once guests scan a hotel QR code it appears here.</p>{% endif %}
+    {% else %}<div class="empty">{% include "portal/includes/icon.html" with name="scan" %}No scans yet in this period. Once guests scan a hotel QR code it appears here.</div>{% endif %}
   </div>
   <div class="card lg:col-span-2">
     <h2 class="card-title mb-4">Most requested services</h2>
@@ -61,7 +71,7 @@
         <div class="hbar"><span style="width:{{ s.pct }}%;background:#10AFD6"></span></div></li>
       {% endfor %}
     </ol>
-    {% else %}<p class="text-sm text-mute">No Book clicks yet in this period.</p>{% endif %}
+    {% else %}<div class="empty">{% include "portal/includes/icon.html" with name="click" %}No Book clicks yet in this period.</div>{% endif %}
     {% if devices %}<p class="mt-5 border-t border-line pt-4 text-xs text-mute">Devices: {% for k, v in devices.items %}{{ k|capfirst }} {{ v|pct:summary.scans }}%{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
   </div>
 </section>

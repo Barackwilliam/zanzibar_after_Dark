@@ -1,29 +1,60 @@
 {% load static %}<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#060C1D">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#050A18">
 <title>Sign in · Zanzibar After Dark</title>
 <link rel="icon" href="{% static 'brand/favicon.ico' %}" sizes="any">
+<link rel="apple-touch-icon" href="{% static 'brand/apple-touch-icon.png' %}">
+<link rel="preload" href="{% static 'fonts/plus-jakarta-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{% static 'css/portal.css' %}">
+<script src="{% static 'js/portal.js' %}" defer></script>
 </head>
-<body class="grid min-h-dvh place-items-center px-5">
-  <main class="w-full max-w-sm">
-    <div class="mb-8 text-center">
-      <img src="{% static 'brand/logo-256.webp' %}" width="112" height="112" alt="Zanzibar After Dark" class="mx-auto rounded-full shadow-[0_0_60px_rgb(28_200_240/.45)]">
-      <h1 class="mt-6 text-2xl font-semibold tracking-tight">Welcome back</h1>
-      <p class="mt-1 text-sm text-mute">Sign in to manage hotels, QR codes and bookings.</p>
+<body>
+<div class="auth">
+  <aside class="auth-art" aria-hidden="true">
+    <img src="{% static 'brand/login.webp' %}" alt="">
+    <div class="auth-copy">
+      <p class="eyebrow">Partner portal</p>
+      <h2 class="max-w-lg text-4xl leading-tight font-bold tracking-tight xl:text-5xl">Every hotel, every QR scan, every booking. <span class="text-cyan">One place.</span></h2>
+      <ul class="auth-feats">
+        <li><b>Live analytics</b>Scans, visitors and Book clicks per hotel</li>
+        <li><b>QR studio</b>Print-ready cards for every partner</li>
+        <li><b>Commission</b>Monthly PDF and Excel reports</li>
+      </ul>
     </div>
-    <form method="post" class="card space-y-5">
-      {% csrf_token %}
-      {% for error in form.non_field_errors %}<div class="flash error">{{ error }}</div>{% endfor %}
-      <div class="field"><label for="id_username">Username</label>
-        <input id="id_username" name="username" autocomplete="username" required autofocus value="{{ form.username.value|default:'' }}"></div>
-      <div class="field"><label for="id_password">Password</label>
-        <input id="id_password" name="password" type="password" autocomplete="current-password" required></div>
-      <input type="hidden" name="next" value="{{ next }}">
-      <button class="btn btn-primary w-full py-3">Sign in</button>
-    </form>
+  </aside>
+
+  <main class="auth-panel">
+    <div class="auth-box">
+      <div class="auth-logo"><img src="{% static 'brand/logo-256.webp' %}" width="96" height="96" alt="Zanzibar After Dark"></div>
+      <div class="text-center lg:text-left">
+        <p class="eyebrow">Zanzibar After Dark</p>
+        <h1 class="text-[1.9rem] leading-tight font-bold tracking-tight">Welcome back</h1>
+        <p class="mt-2 text-sm text-mute">Sign in to manage hotels, QR codes, bookings and reports.</p>
+      </div>
+
+      <form method="post" class="mt-8 space-y-5" data-loading>
+        {% csrf_token %}
+        {% for error in form.non_field_errors %}<div class="flash error" role="alert">{{ error }}</div>{% endfor %}
+        <div class="field">
+          <label for="id_username">Email</label>
+          <div class="icon-input">{% include "portal/includes/icon.html" with name="user" %}
+            <input id="id_username" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus placeholder="you@example.com" value="{{ form.username.value|default:'' }}"></div>
+        </div>
+        <div class="field">
+          <label for="id_password">Password</label>
+          <div class="icon-input">{% include "portal/includes/icon.html" with name="lock" %}
+            <input id="id_password" name="password" type="password" autocomplete="current-password" required placeholder="Your password"></div>
+          <p class="caps" role="status">Caps Lock is on</p>
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn btn-primary w-full py-3.5 text-[.95rem]"><span data-label>Sign in</span>{% include "portal/includes/icon.html" with name="arrow" %}</button>
+      </form>
+
+      <p class="mt-8 flex items-center justify-center gap-2 text-xs text-mute lg:justify-start"><span class="size-4 text-good">{% include "portal/includes/icon.html" with name="shield" %}</span>Secure sign-in · 5 wrong attempts lock the account for 15 minutes</p>
+    </div>
   </main>
+</div>
 </body>
 </html>

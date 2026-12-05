@@ -1,8 +1,12 @@
-{% with s=section %}
-<a class="{% if variant == 'side' %}nav-link{% endif %} {% if s == 'dashboard' %}active{% endif %}" href="{% url 'portal:dashboard' %}">{% include "portal/includes/icon.html" with name="dashboard" %}<span>Dashboard</span></a>
-<a class="{% if variant == 'side' %}nav-link{% endif %} {% if s in 'hotels hotel hotel-new hotel-edit hotel-delete' %}active{% endif %}" href="{% url 'portal:hotels' %}">{% include "portal/includes/icon.html" with name="hotels" %}<span>Hotels &amp; QR</span></a>
+{% with s=section %}{% if variant == 'side' %}<p class="side-label">Overview</p>{% endif %}
+<a class="{% if variant == 'side' %}nav-link{% endif %} {% if s == 'dashboard' %}active{% endif %}" href="{% url 'portal:dashboard' %}">{% include "portal/includes/icon.html" with name="dashboard" %}<span>{% if variant == 'side' %}Dashboard{% else %}Home{% endif %}</span></a>
+{% if variant == 'side' %}<a class="nav-link {% if s == 'reports' %}active{% endif %}" href="{% url 'portal:reports' %}">{% include "portal/includes/icon.html" with name="reports" %}<span>Monthly reports</span></a>
+<p class="side-label">Manage</p>{% endif %}
+<a class="{% if variant == 'side' %}nav-link{% endif %} {% if s in 'hotels hotel hotel-new hotel-edit hotel-delete' %}active{% endif %}" href="{% url 'portal:hotels' %}">{% include "portal/includes/icon.html" with name="hotels" %}<span>{% if variant == 'side' %}Hotels &amp; QR codes{% else %}Hotels{% endif %}</span></a>
 <a class="{% if variant == 'side' %}nav-link{% endif %} {% if s in 'bookings booking-new booking-edit booking-delete' %}active{% endif %}" href="{% url 'portal:bookings' %}">{% include "portal/includes/icon.html" with name="bookings" %}<span>Bookings</span></a>
-<a class="{% if variant == 'side' %}nav-link{% endif %} {% if s == 'reports' %}active{% endif %}" href="{% url 'portal:reports' %}">{% include "portal/includes/icon.html" with name="reports" %}<span>Reports</span></a>
 <a class="{% if variant == 'side' %}nav-link{% endif %} {% if s in 'services category-new category-edit category-delete experience-new experience-edit experience-delete' %}active{% endif %}" href="{% url 'portal:services' %}">{% include "portal/includes/icon.html" with name="services" %}<span>Services</span></a>
-{% if variant == 'side' %}<a class="nav-link {% if s in 'appearance settings theme-new theme-edit theme-delete' %}active{% endif %}" href="{% url 'portal:appearance' %}">{% include "portal/includes/icon.html" with name="appearance" %}<span>Appearance</span></a>{% endif %}
+{% if variant == 'side' %}<p class="side-label">Settings</p>
+<a class="nav-link {% if s in 'appearance settings theme-new theme-edit theme-delete' %}active{% endif %}" href="{% url 'portal:appearance' %}">{% include "portal/includes/icon.html" with name="appearance" %}<span>Appearance</span></a>
+<a class="nav-link {% if s == 'password' %}active{% endif %}" href="{% url 'portal:password' %}">{% include "portal/includes/icon.html" with name="key" %}<span>Password</span></a>
+{% else %}<a class="{% if s == 'reports' %}active{% endif %}" href="{% url 'portal:reports' %}">{% include "portal/includes/icon.html" with name="reports" %}<span>Reports</span></a>{% endif %}
 {% endwith %}

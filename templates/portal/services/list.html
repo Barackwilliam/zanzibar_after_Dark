@@ -2,7 +2,7 @@
 {% block title %}Services{% endblock %}
 {% block content %}
 <div class="page-head">
-  <div><h1 class="page-title">Services</h1><p class="page-sub">What guests see on every hotel page. Changes go live within seconds.</p></div>
+  <div><p class="eyebrow">Manage</p><h1 class="page-title">Services</h1><p class="page-sub">What guests see on every hotel page. Changes go live within seconds.</p></div>
   <a class="btn btn-primary" href="{% url 'portal:category-new' %}">{% include "portal/includes/icon.html" with name="plus" %}Add category</a>
 </div>
 <div class="grid gap-4">
@@ -14,7 +14,7 @@
         <h2 class="flex flex-wrap items-center gap-2 text-lg font-semibold">{{ c.name }}{% if not c.is_active %}<span class="badge badge-off">Hidden</span>{% endif %}{% if c.price_from %}<span class="text-sm font-normal text-cyan">from {{ c.price_from|money:c.currency }}</span>{% endif %}</h2>
         <p class="mt-1 line-clamp-2 text-sm text-mute">{{ c.headline|default:c.description }}</p>
       </div>
-      <div class="flex gap-2">
+      <div class="flex w-full gap-2 sm:w-auto">
         <a class="btn btn-ghost btn-sm" href="{% url 'portal:experience-new' %}?category={{ c.pk }}">{% include "portal/includes/icon.html" with name="plus" %}Experience</a>
         <a class="btn btn-ghost btn-sm" href="{% url 'portal:category-edit' c.pk %}">{% include "portal/includes/icon.html" with name="edit" %}Edit</a>
       </div>

@@ -22,6 +22,8 @@ services:
         generateValue: true
       - key: WEB_CONCURRENCY      # gunicorn workers (free = 512MB RAM)
         value: "2"
+      - key: SAMPLE_HOTELS        # hoteli 2 za mfano, zinaundwa na migration mara moja tu
+        value: "2"
       - key: CLIENT_IP_HEADER
         value: True-Client-IP
       - key: NUM_PROXIES

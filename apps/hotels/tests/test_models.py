@@ -73,3 +73,22 @@ class ContentVersionAndImageTests(TestCase):
             self.assertEqual((small.width, small.height), (720, 900))  # wima 4:5 kwa kadi
         category.image.delete(save=False)
         category.image_small.delete(save=False)
+
+
+class SampleHotelsMigrationTests(TestCase):
+    def test_creates_two_sample_hotels_only_when_enabled(self):
+        import importlib
+        import os
+        from unittest import mock
+
+        from django.apps import apps as django_apps
+
+        migration = importlib.import_module("apps.hotels.migrations.0002_sample_hotels")
+        migration.create_samples(django_apps, None)
+        self.assertFalse(Hotel.objects.exists())  # bila SAMPLE_HOTELS hakuna kinachoundwa
+        with mock.patch.dict(os.environ, {"SAMPLE_HOTELS": "2"}):
+            migration.create_samples(django_apps, None)
+            migration.create_samples(django_apps, None)  # haizirudii
+        self.assertEqual(list(Hotel.objects.order_by("ref_code").values_list("ref_code", "name")),
+                         [("ZAD-H001", "Demo Beach Resort"), ("ZAD-H002", "Demo Stone Town Inn")])
+        self.assertTrue(all(len(h.qr_token) == 8 for h in Hotel.objects.all()))

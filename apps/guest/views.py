@@ -28,8 +28,8 @@ def _hotel_or_none(token: str):
 
 
 def _layout(request) -> str:
-    """Simu/tablet = "app" (Safari App); kompyuta = "magazine" (Jarida)."""
-    return "app" if device_type(request) in ("mobile", "tablet") else "magazine"
+    """Simu/tablet = "app" (Safari App); kompyuta = "desktop" (picha kubwa ya skrini nzima)."""
+    return "app" if device_type(request) in ("mobile", "tablet") else "desktop"
 
 
 def _render_page(request, hotel) -> str:

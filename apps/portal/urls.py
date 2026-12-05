@@ -46,4 +46,5 @@ urlpatterns = [
 
     path("reports/", views.ReportView.as_view(), name="reports"),
     path("reports/export.xlsx", views.ReportExportView.as_view(), name="report-export"),
+    path("reports/report.pdf", views.ReportPDFView.as_view(), name="report-pdf"),
 ]
