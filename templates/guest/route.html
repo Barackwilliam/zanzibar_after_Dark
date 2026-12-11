@@ -7,10 +7,10 @@ inajichora kwa CSS na gari linaendesha kwa SVG <animateMotion>. Google Maps inaf
 
 {% block title %}Route · {{ experience.name }} · {{ site.brand_name }}{% endblock %}
 {% block description %}{{ experience.name }}: the route day by day.{% endblock %}
-{% block theme_color %}#0E1A30{% endblock %}
+{% block theme_color %}#EFE6CC{% endblock %}
 {% block preload %}<link rel="preload" href="{% static 'fonts/plus-jakarta-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>{% endblock %}
 {% block fonts %}@font-face{font-family:"Jakarta";font-style:normal;font-weight:200 800;font-display:swap;src:url("{% static 'fonts/plus-jakarta-sans-latin.woff2' %}") format("woff2")}
-{% for d in route.days %}#d{{ d.n }}:checked~.rp-map .s{{ d.n }}{stroke:#22C4F0;stroke-width:4.5;stroke-dasharray:1;animation:rt-draw 1.6s ease-out both}#d{{ d.n }}:checked~.rp-map .h{{ d.n }}{opacity:.4}#d{{ d.n }}:checked~.rp-map .j{{ d.n }},#d{{ d.n }}:checked~.rp-sheet .p{{ d.n }}{display:block}#d{{ d.n }}:checked~.rp-sheet label[for=d{{ d.n }}]{background:#0B1426;border-color:#0B1426;color:#fff}#d{{ d.n }}:focus-visible~.rp-sheet label[for=d{{ d.n }}]{outline:2px solid #22C4F0;outline-offset:2px}
+{% for d in route.days %}#d{{ d.n }}:checked~.rp-map .s{{ d.n }}{stroke:#0B1426;stroke-width:var(--sel-w,4.2);opacity:1;stroke-dasharray:1;animation:rt-draw 1.6s ease-out both}#d{{ d.n }}:checked~.rp-map .h{{ d.n }}{opacity:.95}#d{{ d.n }}:checked~.rp-map .j{{ d.n }},#d{{ d.n }}:checked~.rp-sheet .p{{ d.n }}{display:block}#d{{ d.n }}:checked~.rp-sheet label[for=d{{ d.n }}]{background:#0B1426;border-color:#0B1426;color:#fff}#d{{ d.n }}:focus-visible~.rp-sheet label[for=d{{ d.n }}]{outline:2px solid #22C4F0;outline-offset:2px}
 {% endfor %}{% endblock %}
 
 {% block body %}
@@ -19,8 +19,8 @@ inajichora kwa CSS na gari linaendesha kwa SVG <animateMotion>. Google Maps inaf
   {% for d in route.days %}<input class="sr" type="radio" name="day" id="d{{ d.n }}"{% if forloop.first %} checked{% endif %}>{% endfor %}
 
   <div class="rp-map">
-    <svg viewBox="0 -60 390 530" role="img" aria-label="Map of the route: {% for s in route.stops %}{{ s.label }}{% if not forloop.last %}, {% endif %}{% endfor %}">
-      <use href="#tz-base" width="390" height="460"/>
+    <svg viewBox="{{ route.view_box }}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of the route: {% for s in route.stops %}{{ s.label }}{% if not forloop.last %}, {% endif %}{% endfor %}">
+      {% include "guest/includes/tz_relief.html" %}
       <use href="#tz-labels" width="390" height="460"/>
       {% for d in route.days %}<path class="seg-h h{{ d.n }}" d="{{ d.path }}"/>{% endfor %}
       {% for d in route.days %}<path class="seg s{{ d.n }}" d="{{ d.path }}" pathLength="1"/>{% endfor %}
@@ -58,7 +58,7 @@ inajichora kwa CSS na gari linaendesha kwa SVG <animateMotion>. Google Maps inaf
       <a class="rp-gm" href="{{ route.maps_url }}" target="_blank" rel="noopener">{% include "icons/pin.svg" %}Google Maps</a>
       <a class="rp-book" href="{% url 'guest:detail-experience' token category.slug experience.slug %}#book">{% include "icons/whatsapp.svg" %}Prices &amp; booking</a>
     </div>
-    <p class="rp-note">Illustrative map. Distances and times are approximate; your guide adapts the day to the wildlife and the roads.</p>
+    <p class="rp-note">Routes are drawn as an overview. Distances and times are approximate; your guide adapts the day to the wildlife and the roads. Terrain: Mapzen Terrain Tiles (AWS Open Data, SRTM/NASA).</p>
   </section>
 </main>
 {% endblock %}

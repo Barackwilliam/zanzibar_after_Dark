@@ -143,7 +143,7 @@ class GuestViewTests(TestCase):
             r = self.get(f"/h/{token}", ua=ua)
             self.assertContains(r, f'href="{route_url}"')
             self.assertContains(r, "View live route")
-            self.assertContains(r, 'id="tz-base"', count=1)  # ramani ya msingi mara moja tu
+            self.assertContains(r, 'maps/tz-relief.webp')  # ramani halisi ya miinuko
             self.assertContains(r, "Night: Serengeti")
         self.assertContains(self.get(f"/h/{token}/safari/serengeti-ngorongoro/"), f'href="{route_url}"')
         r = self.get(route_url)

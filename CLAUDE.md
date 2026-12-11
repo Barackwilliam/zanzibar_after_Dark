@@ -69,7 +69,8 @@ templates/portal/ # kurasa za portal; templates/django/forms/ = widgets zilizoba
 static/js/portal.js # hover ya chart, copy link, preview ya theme, kuona password, Caps Lock (vanilla JS)
 templates/guest/ # base.html + page_app.html (simu/tablet) + page_desktop.html (kompyuta) + detail.html (ukurasa wa huduma, responsive) + route.html (ramani ya live route) + includes/ (book_form, tz_map = ramani ya msingi ya SVG, route_card, day_list); templates/icons/ = SVG za inline
 assets/css/      # chanzo cha Tailwind (guest-app/desktop/detail/route.css, portal.css; _route-map.css inaingizwa kwenye 3 za kwanza)
-static/          # CSS iliyocompiliwa (static/css/, iko kwenye git), fonts (Outfit, Instrument Serif, Plus Jakarta Sans; OFL), brand/ (logo, icons)
+static/          # CSS iliyocompiliwa (static/css/, iko kwenye git), fonts (OFL), brand/ (logo, icons), maps/tz-relief.webp (ramani halisi ya miinuko)
+tools/           # terrain_fetch.py + terrain_render.py: kutengeneza upya ramani ya miinuko (numpy+Pillow, nje ya production)
 package.json     # Tailwind CLI tu (dev). Production haihitaji Node.
 .env.example     # orodha ya env vars; nakili kuwa .env
 requirements.txt # dependencies zilizofungwa (pinned)
@@ -151,11 +152,10 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - Mgeni akiscan anaona PACKAGES kwanza (safari 5 zenye picha, siku, muhtasari, "From $X per person", Book ya WhatsApp), kisha huduma 8 za zamani chini, kwa sababu mteja amebadilisha mpango (brochure ya Northern Circuit). Package = Experience yenye bei; kundi ambalo huduma zake zote ni packages halirudiwi chini.
 - Bei ziko kwenye database (PriceLevel + Price: ngazi x watu, high/low season) na zinaonekana kwa mgeni (majedwali kwenye ukurasa wa package); mteja anazihariri kama gridi kwenye portal (Services > Edit prices) na ngazi kwenye "Accommodation levels". Kwa sababu mteja aliomba bei zionekane.
 - Kadi za packages ni "Day by day": picha yenye jina, kisanduku cha ramani ndogo + "View live route", ratiba ya siku (kichwa, maelezo, Night) kutoka `itinerary`, From + Book. Mmiliki alichagua design hii kati ya 6.
-- Live route (`/h/<token>/<kundi>/<huduma>/route/`): ramani ya SVG iliyochorwa (sio Google/GPS), njia inajichora kwa CSS, gari linaendesha kwa SVG animateMotion, kuchagua siku = radio + :checked; hakuna JS wala huduma ya nje, kwa sababu ya lengo la <1s. Google Maps inafunguka kwa kubonyeza tu (siku moja au safari nzima). Njia inaandikwa na mteja kwenye `Experience.route` (mstari kwa siku, "Arusha > Tarangire > Karatu"); km ni makadirio (mstari ulionyooka x1.3).
+- Live route (`/h/<token>/<kundi>/<huduma>/route/`): msingi ni picha moja ya WebP (~66KB) ya miinuko halisi (Mapzen Terrain Tiles, AWS Open Data; credit iko chini ya ramani) yenye hillshade, maziwa na Kilimanjaro, juu yake njia za SVG (sio Google/GPS); mmiliki aliona ramani iliyochorwa haikuonekana halisi; njia inajichora kwa CSS, gari linaendesha kwa SVG animateMotion, kuchagua siku = radio + :checked; hakuna JS wala huduma ya nje, kwa sababu ya lengo la <1s. Google Maps inafunguka kwa kubonyeza tu (siku moja au safari nzima). Njia inaandikwa na mteja kwenye `Experience.route` (mstari kwa siku, "Arusha > Tarangire > Karatu"); km ni makadirio (mstari ulionyooka x1.3).
 - Ngazi zinaitwa Budget / Middle / Luxury (brochure mpya); bei zimethibitishwa na mteja na zinaonekana kwa mgeni (Flow V3 ilisema "no prices", mmiliki ameamua bei zionekane).
 - Booking ya package: fomu ya GET (ngazi, watu, tarehe) kwenda /go/; server inathibitisha na kuongeza mistari Level/People/Start date kwenye ujumbe wa WhatsApp. Hakuna JS.
 - Migrations 0005/0006 zinaweka packages, njia, majina mapya ya ngazi, ratiba na masharti kwenye DB iliyopo, lakini zinabadilisha maandishi tu kama bado ni ya seed ya zamani (haziharibu ya mteja).
-- Picha za packages ni za muda (vipande vya picha za ndani), kwa sababu utafutaji wa Unsplash ulizuiwa; zibadilishwe na za mteja.
 - Picha: za mteja kwanza (hero, excursions zote 8, kundi la Excursions, Place to Eat; `CLIENT_PHOTOS` kwenye seed), zilizobaki (Safari, Mountain Climbing, Bus Tickets, Culture Tourism, Transfers, Curio Shops) ni Unsplash/Pexels (leseni huru) hadi mteja atume zake.
 - Hoteli zote zinaanza na theme moja, lakini kila hoteli inaweza kupewa theme yake baadaye.
 
@@ -163,12 +163,13 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - Naming: snake_case (Python), PascalCase kwa models, kebab-case kwa URLs/slugs.
 - Mtindo wa code: server-rendered kwanza; JS kidogo iwezekanavyo kwenye ukurasa wa mgeni.
 - Lugha ya UI: Kiingereza kwa ukurasa wa mgeni; portal ya admin Kiingereza.
-- Rangi (kutoka logo): navy iliyokolea (~#0B1426) + cyan inayong'aa (~#22C4F0), dark theme.
+- Rangi (kutoka logo): navy iliyokolea (~#0B1426) + cyan (~#22C4F0). Ukurasa wa mgeni: hero ya picha (giza), maudhui chini yake mepesi (`.light`: pembe ya ndovu #F7F2E7 + navy, accent zinakolezwa kwa `--accent-dk`), kwa sababu mmiliki alisema giza limepitiliza. Portal inabaki dark.
 - Git workflow: kazi kwenye branch ya `claude/...`, kisha PR kwenda main.
 - Epuka: picha zisizo na leseni, data binafsi kwenye repo, JS frameworks nzito kwenye ukurasa wa mgeni.
 
 ## ✅ Hali ilivyo sasa
 Imekamilika:
+- Ramani halisi ya miinuko kwenye live route na ramani ndogo; landing (kompyuta) na kurasa za maelezo zina maudhui mepesi chini ya hero (imekaguliwa kwa screenshots).
 - Day by day + live route kwa safari 5 (simu, kompyuta, ukurasa wa maelezo, ukurasa wa ramani; imekaguliwa kwa screenshots). Masharti mapya ya brochure (misimu, malipo, cancellation) yameingia.
 - Packages za safari (5, ngazi 3, bei 75 kutoka brochure) juu ya landing; ukurasa wa package wenye majedwali ya bei, masharti (deposit 30%, cancellation) na fomu ya WhatsApp; gridi ya bei kwenye portal. Imekaguliwa kwa screenshots (simu + kompyuta).
 - Design ya ukurasa wa mgeni: Safari App (simu/tablet) + hero ya skrini nzima (kompyuta), picha za mteja; imekaguliwa kwa screenshots (iPhone, laptop 1366). Production mode: simu Slow 4G FCP 0.37s, LCP 0.86s; uzito ~924KB simu (duara za makundi zinatumia picha 720px).

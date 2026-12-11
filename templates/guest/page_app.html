@@ -10,7 +10,6 @@
 {% block fonts %}@font-face{font-family:"Jakarta";font-style:normal;font-weight:200 800;font-display:swap;src:url("{% static 'fonts/plus-jakarta-sans-latin.woff2' %}") format("woff2")}{% endblock %}
 
 {% block body %}
-{% if packages %}{% include "guest/includes/tz_map.html" %}{% endif %}
 <header class="hero">
   {% if theme.hero_image %}<picture>
     {% if theme.hero_image_small %}<source media="(max-width: 47.99rem)" srcset="{{ theme.hero_image_small.url }}">{% endif %}

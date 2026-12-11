@@ -161,6 +161,13 @@ def route_for(experience, plan=None) -> dict | None:
     side = max(right - left, bottom - top, 160)
     cx, cy = (left + right) / 2, (top + bottom) / 2
     mini_box = f"{round(cx - side / 2)} {round(cy - side / 2)} {round(side)} {round(side)}"
+    # Ramani kubwa (preserveAspectRatio slice): mraba unaobaki na njia nzima kwenye simu (wima, ~0.8)
+    # na kompyuta (mlalo, ~1.15); juu kuna nafasi ya kichwa kinachoelea. Haitoki nje ya picha ya ramani.
+    rw, rh = max(xs) - min(xs) + 90, max(ys) - min(ys) + 150
+    big = min(max(rw / 0.8, rh * 1.15, 300), 600)
+    bx = min(max((min(xs) + max(xs)) / 2 - big / 2, -150), 540 - big)
+    by = min(max((min(ys) + max(ys)) / 2 - 30 - big / 2, -90), 520 - big)
+    view_box = f"{round(bx)} {round(by)} {round(big)} {round(big)}"
     return {
         "days": days,
         "stops": stops,
@@ -168,6 +175,7 @@ def route_for(experience, plan=None) -> dict | None:
         "km": int(round(total / 50.0) * 50) if total >= 50 else total,
         "maps_url": maps_url([k for k in all_keys]),
         "mini_box": mini_box,
+        "view_box": view_box,
         "nights": max(len(days) - 1, 0),
         "parks": [PARKS[k] for k in dict.fromkeys(all_keys) if k in PARKS],
     }

@@ -14,7 +14,7 @@
 {% block preload %}{% endblock %}
 <style>
 {% block fonts %}{% endblock %}
-:root{--bg:{{ theme.background }};--surface:{{ theme.surface }};--accent:{{ theme.accent }};--accent-2:{{ theme.accent_2 }};--text:{{ theme.text }};--muted:{{ theme.muted }};--accent-rgb:{{ theme.accent_rgb }}}
+:root{--bg:{{ theme.background }};--surface:{{ theme.surface }};--accent:{{ theme.accent }};--accent-2:{{ theme.accent_2 }};--text:{{ theme.text }};--muted:{{ theme.muted }};--accent-rgb:{{ theme.accent_rgb }};--accent-hi:{{ theme.accent }};--accent-dk:color-mix(in srgb,{{ theme.accent }} 52%,#0B1426);--accent-2-dk:color-mix(in srgb,{{ theme.accent_2 }} 58%,#2A1C08)}
 {{ inline_css|safe }}
 </style>
 </head>

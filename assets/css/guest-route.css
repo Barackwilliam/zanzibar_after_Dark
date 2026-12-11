@@ -6,7 +6,7 @@
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
-  body { background: #0E1A30; color: #0B1426; font-family: "Jakarta", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  body { background: #EFE6CC; color: #0B1426; font-family: "Jakarta", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 2px solid #22C4F0; outline-offset: 3px; border-radius: .5rem; }
 }
@@ -15,14 +15,15 @@
   .icon { width: 1em; height: 1em; flex: none; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .rp { position: relative; min-height: 100svh; }
-  .rp-map { position: sticky; top: 0; height: 58svh; min-height: 22rem; background: #0E1A30; }
+  .rp-map { position: sticky; top: 0; height: 58svh; min-height: 22rem; background: #E6E2B8; }
   .rp-map svg { display: block; width: 100%; height: 100%; }
   .seg, .seg-h { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .seg { stroke: #3C5A7A; stroke-width: 3; transition: stroke .3s; }
-  .seg-h { stroke: #22C4F0; stroke-width: 12; opacity: 0; transition: opacity .3s; }
-  .dot { fill: #0B1426; stroke: #22C4F0; stroke-width: 2.5; }
-  .pulse { fill: #22C4F0; opacity: .45; transform-box: fill-box; transform-origin: center; animation: pulse 2.2s ease-out infinite; }
-  .lbl { font-family: "Jakarta", ui-sans-serif, system-ui, sans-serif; font-size: 11.5px; font-weight: 800; fill: #fff; paint-order: stroke; stroke: #0E1A30; stroke-width: 3px; }
+  .seg { stroke: #0B1426; stroke-width: 3; opacity: .4; transition: opacity .3s; }
+  .seg-h { stroke: #fff; stroke-width: 9; opacity: 0; transition: opacity .3s; }
+  .dot { fill: #fff; stroke: #0B1426; stroke-width: 3; }
+  .pulse { fill: #0A6F8F; opacity: .45; transform-box: fill-box; transform-origin: center; animation: pulse 2.2s ease-out infinite; }
+  .lbl { font-family: "Jakarta", ui-sans-serif, system-ui, sans-serif; font-size: 11.5px; font-weight: 800; fill: #0B1426; paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; }
+  .maplbl text { font-family: "Jakarta", ui-sans-serif, system-ui, sans-serif; font-size: 9px; font-weight: 700; letter-spacing: .16em; fill: #4E5A3A; opacity: .8; paint-order: stroke; stroke: rgba(255,255,255,.7); stroke-width: 2.5px; }
   .jeep { display: none; }
 
   .rp-top { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: .6rem; padding: calc(.8rem + env(safe-area-inset-top)) 1rem .8rem; }
@@ -36,7 +37,7 @@
   .rp-title h1 { overflow: hidden; font-size: .88rem; font-weight: 700; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }
 
   .rp-sheet { position: relative; z-index: 1; display: flex; flex-direction: column; gap: .9rem; margin-top: -1.6rem; padding: .9rem 1.1rem calc(1.4rem + env(safe-area-inset-bottom));
-    border-radius: 1.6rem 1.6rem 0 0; background: #fff; box-shadow: 0 -12px 30px rgba(0,0,0,.25); }
+    border-radius: 1.6rem 1.6rem 0 0; background: #fff; box-shadow: 0 -12px 30px rgba(60,50,20,.18); }
   .rp-sheet::before { content: ""; align-self: center; width: 2.5rem; height: .25rem; border-radius: 1rem; background: #D5DBE4; }
   .rp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; text-align: center; }
   .rp-stats div { padding: .55rem .3rem; border-radius: .8rem; background: #F4F6F9; }
@@ -65,6 +66,14 @@
     .rp-top .rp-title { flex: 0 1 26rem; }
     .rp-sheet { margin: 0; height: 100vh; overflow-y: auto; border-radius: 0; padding: 1.6rem 1.6rem 1.4rem; justify-content: center; box-shadow: none; }
     .rp-sheet::before { display: none; }
+    /* ramani inakuzwa mara ~3 kwenye skrini kubwa: maandishi na alama ziwe ndogo kwa uwiano */
+    .lbl { font-size: 6.5px; stroke-width: 2.2px; }
+    .maplbl text { font-size: 6px; stroke-width: 1.6px; }
+    .dot { r: 3.6px; stroke-width: 1.8; }
+    .pulse { r: 4.5px; }
+    .rp-map { --sel-w: 2.6; }
+    .seg { stroke-width: 1.8; }
+    .seg-h { stroke-width: 6; }
   }
 
   @keyframes rt-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

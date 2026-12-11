@@ -13,7 +13,6 @@
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("{% static 'fonts/instrument-serif-latin-italic.woff2' %}") format("woff2")}{% endblock %}
 
 {% block body %}
-{% if packages %}{% include "guest/includes/tz_map.html" %}{% endif %}
 <header class="nav">
   <a class="brand" href="#top"><img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'brand/logo-128.webp' %}{% endif %}" width="40" height="40" alt="">{{ site.brand_name }}</a>
   <nav aria-label="Sections">
@@ -51,6 +50,7 @@
   {% endfor %}
 </nav>
 
+<div class="light">
 {% if packages %}
 <section class="sec" id="{{ package_category.slug|default:'packages' }}" aria-labelledby="h-pkg">
   <div class="sec-h">
@@ -195,4 +195,5 @@
   {% if site.footer_note %}<span>{{ site.footer_note }}</span>{% endif %}
   <span>Ref {{ ref_code }}{% if hotel %} · {{ hotel.name }}{% endif %}</span>
 </footer>
+</div>
 {% endblock %}

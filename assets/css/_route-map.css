@@ -3,20 +3,20 @@
  * Ramani ndogo ni SVG (templates/guest/includes/route_mini.html); animation ni CSS tu.
  */
 @layer components {
-  .rmap { display: flex; gap: .75rem; align-items: stretch; padding: .5rem; border-radius: 1.1rem; background: #0B1426; color: #fff; }
-  .rmini { width: 8.5rem; height: 8.5rem; flex: none; border-radius: .8rem; }
+  .rmap { display: flex; gap: .75rem; align-items: stretch; padding: .5rem; border-radius: 1.1rem; background: #F6F1E1; color: #0B1426; border: 1px solid #E7DEC4; }
+  .rmini { width: 8.5rem; height: 8.5rem; flex: none; border-radius: .8rem; background: #E6E2B8; }
   .rmap-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: .6rem; padding: .3rem .2rem .15rem 0; }
-  .rmap-tx small { display: block; font-size: .62rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #22C4F0; }
+  .rmap-tx small { display: block; font-size: .62rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #0A6F8F; }
   .rmap-tx b { display: block; margin-top: .2rem; font-size: .95rem; font-weight: 800; line-height: 1.25; }
-  .rmap-tx span { display: block; margin-top: .15rem; font-size: .74rem; line-height: 1.4; color: #B8C2D3; }
+  .rmap-tx span { display: block; margin-top: .15rem; font-size: .74rem; line-height: 1.4; color: #5B6474; }
   .rmap-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.75rem; padding: 0 .6rem; border-radius: .8rem;
-    font-size: .8rem; font-weight: 800; color: #0B1426; background: #22C4F0; transition: transform .2s, box-shadow .2s; }
-  .rmap-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -10px rgba(34,196,240,.8); }
+    font-size: .8rem; font-weight: 800; color: #fff; background: #0B1426; transition: transform .2s, box-shadow .2s; }
+  .rmap-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -10px rgba(11,20,38,.6); }
   .rmap-btn .icon { width: 1rem; height: 1rem; }
-  .rt, .rt-glow { fill: none; stroke: #22C4F0; stroke-linecap: round; stroke-linejoin: round; }
+  .rt, .rt-glow { fill: none; stroke: #0B1426; stroke-linecap: round; stroke-linejoin: round; }
   .rt { stroke-width: 5; stroke-dasharray: 1; animation: rt-draw 2.4s .3s ease-out both; }
-  .rt-glow { stroke-width: 13; opacity: .28; }
-  .st { fill: #0B1426; stroke: #22C4F0; stroke-width: 3.5; }
+  .rt-glow { stroke: #fff; stroke-width: 10; opacity: .9; }
+  .st { fill: #fff; stroke: #0B1426; stroke-width: 3.5; }
 
   /* Ratiba ya siku (timeline) */
   .tl { list-style: none; margin: .9rem 0 0; padding: 0; }

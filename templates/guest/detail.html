@@ -21,7 +21,6 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("{% static 'fonts/instrument-serif-latin-italic.woff2' %}") format("woff2")}{% endblock %}
 
 {% block body %}
-{% if experience.route_map %}{% include "guest/includes/tz_map.html" %}{% endif %}
 <header class="top">
   <a class="back" href="{{ back_url }}"><span class="flip">{% include "icons/arrow.svg" %}</span><span>All experiences</span></a>
   <a class="brand" href="{{ landing_url }}"><img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'brand/logo-128.webp' %}{% endif %}" width="34" height="34" alt="">{{ site.brand_name }}</a>
@@ -48,6 +47,7 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
   <a class="scroll" href="#story" aria-label="Read more"><span></span></a>
 </section>
 
+<div class="light">
 <div class="wrap">
   <main class="main">
     <section class="intro" id="story" aria-label="About">
@@ -206,6 +206,7 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
   <span>{{ site.brand_name }}{% if site.footer_note %} · {{ site.footer_note }}{% endif %}</span>
   <span>Ref {{ ref_code }}{% if hotel %} · {{ hotel.name }}{% endif %}</span>
 </footer>
+</div>
 
 <div class="bar">
   <div><b>{% if table %}From {{ table.from|money:table.currency }}{% elif item.price_from %}From {{ item.price_from|money:item.currency }}{% else %}{{ item.name|truncatechars:26 }}{% endif %}</b>{% if table %}per person{% else %}Reply on WhatsApp{% endif %}</div>

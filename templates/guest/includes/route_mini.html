@@ -1,7 +1,7 @@
-{% comment %}Ramani ndogo ya kadi: njia nzima inajichora (CSS). Inahitaji tz_map.html kwenye ukurasa.{% endcomment %}
+{% comment %}Ramani ndogo ya kadi (ramani halisi ya miinuko + njia nzima inayojichora kwa CSS).{% endcomment %}
 <svg class="rmini" viewBox="{{ r.mini_box }}" aria-hidden="true" focusable="false">
-  <use href="#tz-base" width="390" height="460"/>
+  {% include "guest/includes/tz_relief.html" %}
   <path class="rt-glow" d="{{ r.path }}"/>
   <path class="rt" d="{{ r.path }}" pathLength="1"/>
-  {% for s in r.stops %}<circle class="st" cx="{{ s.x }}" cy="{{ s.y }}" r="9"/>{% endfor %}
+  {% for s in r.stops %}<circle class="st" cx="{{ s.x }}" cy="{{ s.y }}" r="8"/>{% endfor %}
 </svg>

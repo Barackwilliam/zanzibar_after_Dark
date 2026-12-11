@@ -1,23 +1,11 @@
-{% comment %}Ramani ya msingi ya Northern Tanzania (iliyochorwa, sio GPS). Inawekwa mara moja kwa ukurasa; ramani zote zinaitumia kwa <use>. Mpangilio: x = (lon - 34.4) / 2.6 * 390, y = (-2.0 - lat) / 2.2 * 460 (apps/guest/routes.py).{% endcomment %}
+{% comment %}Majina ya maeneo juu ya ramani halisi (static/maps/tz-relief.webp, imetengenezwa na tools/terrain_render.py kutoka data ya miinuko). Mpangilio: x = (lon - 34.4) / 2.6 * 390, y = (-2.0 - lat) / 2.2 * 460 (apps/guest/routes.py).{% endcomment %}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="tz-base" viewBox="0 0 390 460">
-    <rect width="390" height="460" fill="#0E1A30"/>
-    <path d="M0 18C40 8 92 30 132 20L150 118C122 190 62 216 0 200Z" fill="#17392C"/>
-    <path d="M96 150C130 128 196 150 222 200 232 250 210 300 168 304 120 300 92 240 96 150Z" fill="#14302A"/>
-    <path d="M205 345C232 338 272 360 270 402 264 436 232 446 214 424Z" fill="#17392C"/>
-    <circle cx="177" cy="247" r="12" fill="none" stroke="#3E6B58" stroke-width="2"/>
-    <ellipse cx="213" cy="330" rx="6" ry="20" fill="#1E5A73" transform="rotate(12 213 330)"/>
-    <ellipse cx="108" cy="330" rx="8" ry="30" fill="#1E5A73" transform="rotate(35 108 330)"/>
-    <ellipse cx="247" cy="86" rx="7" ry="22" fill="#1E5A73" transform="rotate(8 247 86)"/>
-    <path d="M210 0 390 140" stroke="#5B6B86" stroke-width="1.2" stroke-dasharray="4 5" fill="none"/>
-    <path d="M344 270l8-15 8 15z" fill="#5B6B86"/>
-  </symbol>
-  <symbol id="tz-labels" viewBox="0 0 390 460">
-    <g font-family="Jakarta, ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#8FA0BC" letter-spacing=".9">
-      <text x="334" y="40">KENYA</text><text x="14" y="58">SERENGETI</text><text x="256" y="420">TARANGIRE</text>
-      <text x="112" y="140">NGORONGORO</text><text x="72" y="376">L. EYASI</text><text x="222" y="364">L. MANYARA</text>
-      <text x="258" y="70">L. NATRON</text><text x="352" y="252" font-size="8.5">MERU</text>
+  <symbol id="tz-labels" viewBox="0 0 390 460" overflow="visible">
+    <g class="maplbl">
+      <text x="18" y="40">SERENGETI</text><text x="196" y="182" text-anchor="middle">NGORONGORO</text>
+      <text x="58" y="378">L. EYASI</text><text x="226" y="318">L. MANYARA</text><text x="258" y="50">L. NATRON</text>
+      <text x="252" y="436">TARANGIRE</text><text x="352" y="242" text-anchor="middle">Mt MERU</text>
+      <text x="432" y="284" text-anchor="end">KILIMANJARO</text>
     </g>
-    <g fill="#8FA0BC" font-family="Jakarta, ui-sans-serif, system-ui, sans-serif" font-size="9" font-weight="700"><text x="300" y="214">Kilimanjaro →</text></g>
   </symbol>
 </svg>
