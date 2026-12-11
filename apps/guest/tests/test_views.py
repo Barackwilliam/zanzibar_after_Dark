@@ -162,11 +162,16 @@ class GuestViewTests(TestCase):
     def test_booking_form_fills_whatsapp_message(self):
         safari, pkg, royal = self.make_package()
         url = f"/go/{self.hotel.qr_token}/safari/serengeti-ngorongoro/"
-        r = self.get(url, data={"level": royal.pk, "people": "4", "date": "2027-07-12"})
-        text = parse_qs(urlparse(r["Location"]).query)["text"][0]
-        self.assertIn("I'd like to book: Serengeti & Ngorongoro (Safari).", text)
-        self.assertIn("Level: Luxury\nPeople: 4\nStart date: 12 Jul 2027", text)
-        self.assertIn(f"Ref: {self.hotel.ref_code}", text)
+        r = self.get(url, data={"level": royal.pk, "people": "2", "date": "2027-07-12", "name": " Anna *Smith* ", "room": "214"})
+        target = urlparse(r["Location"])
+        self.assertEqual((target.netloc, target.path), ("api.whatsapp.com", "/send"))
+        text = parse_qs(target.query)["text"][0]
+        self.assertIn("I'd like to book:\n*Serengeti & Ngorongoro*\n_Safari_", text)  # & haukati ujumbe
+        self.assertIn("👤 Name: Anna Smith\n🏷️ Level: Luxury", text)  # alama za formatting zinaondolewa
+        self.assertIn("👥 People: 2 people\n📅 Start date: Mon 12 Jul 2027", text)
+        self.assertIn("💵 Price per person: $2,210 high season · $1,770 low season", text)  # bei halisi (Luxury, watu 2)
+        self.assertIn(f"🏨 Staying at: {self.hotel.name} · Room 214\n🔖 Ref: {self.hotel.ref_code}", text)
+        self.assertTrue(text.endswith("Please confirm availability and the total price. Thank you!"))
         # thamani mbaya zinapuuzwa, hazivunji ujumbe
         r = self.get(url, data={"level": "999", "people": "abc", "date": "<script>"})
         text = parse_qs(urlparse(r["Location"]).query)["text"][0]
@@ -211,10 +216,12 @@ class GuestViewTests(TestCase):
         response = self.get(url)
         self.assertEqual(response.status_code, 302)
         target = urlparse(response["Location"])
-        self.assertEqual((target.netloc, target.path), ("wa.me", "/255700000000"))
+        self.assertEqual((target.netloc, target.path), ("api.whatsapp.com", "/send"))
+        self.assertEqual(parse_qs(target.query)["phone"], ["255700000000"])
         text = parse_qs(target.query)["text"][0]
-        self.assertIn("Safari Blue Paradise (Zanzibar Excursions)", text)
-        self.assertIn("I'm staying at: Coral Bay.", text)
+        self.assertIn("*Safari Blue Paradise*\n_Zanzibar Excursions_", text)
+        self.assertIn("🏨 Staying at: Coral Bay", text)
+        self.assertNotIn("My booking details", text)  # hakuna fomu = hakuna sehemu tupu
         self.assertIn(f"Ref: {self.hotel.ref_code}", text)
         click = BookClick.objects.get()
         self.assertEqual((click.hotel, click.category, click.experience), (self.hotel, self.excursions, self.safari_blue))
@@ -223,7 +230,7 @@ class GuestViewTests(TestCase):
         self.get(f"/go/{self.hotel.qr_token}/{self.transfers.slug}/")
         self.get(f"/go/{self.hotel.qr_token}/")
         response = self.get("/go/direct/transfers/")
-        self.assertIn("Ref%3A%20WEB", response["Location"])
+        self.assertIn("Ref: WEB", parse_qs(urlparse(response["Location"]).query)["text"][0])
         labels = list(BookClick.objects.order_by("id").values_list("label", "hotel_id"))
         self.assertEqual(labels, [("Transfers", self.hotel.pk), ("General enquiry", self.hotel.pk), ("Transfers", None)])
 
@@ -231,7 +238,10 @@ class GuestViewTests(TestCase):
         self.assertEqual(self.get(f"/go/{self.hotel.qr_token}/nothing/").status_code, 404)
 
     def test_landing_page_and_robots(self):
-        self.assertContains(self.get("/"), "Zanzibar After Dark")
+        root = self.get("/")  # mzizi = dashboard ya management (inaomba login)
+        self.assertRedirects(root, "/portal/", fetch_redirect_response=False)
+        self.assertRedirects(self.client.get("/portal/"), "/portal/login/?next=/portal/", fetch_redirect_response=False)
+        self.assertContains(self.get("/h/direct"), "Zanzibar After Dark")  # ukurasa wa packages bila hoteli
         self.assertFalse(ScanEvent.objects.exists())
         self.assertContains(self.client.get("/robots.txt"), "Disallow: /h/")
 

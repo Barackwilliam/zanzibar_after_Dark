@@ -24,6 +24,16 @@ kwa sababu mteja anaonyesha huduma (sio website ya kawaida). Packages kwanza, ki
   <span class="ref">Ref {{ ref_code }}</span>
 </header>
 
+<section class="hello" aria-label="Welcome">
+  <p class="hello-k">{% include "icons/sparkle.svg" %}{{ site.brand_name }}</p>
+  <h1>Your safari &amp; island <em>concierge</em></h1>
+  <ol class="steps">
+    <li><span>1</span>Choose a card</li>
+    <li><span>2</span>Book on WhatsApp</li>
+    <li><span>3</span>We confirm</li>
+  </ol>
+</section>
+
 <nav class="chips" aria-label="Services">
   {% if packages %}<a href="#{{ package_category.slug|default:'packages' }}">{% if package_category.image %}<img src="{{ package_category.image_small.url }}" alt="" decoding="async">{% endif %}Safari packages</a>{% endif %}
   {% for c in other_categories %}<a href="#{{ c.slug }}">{% if c.image %}<img src="{{ c.image_small.url }}" alt="" loading="lazy" decoding="async">{% endif %}{{ c.name|cut:"Zanzibar " }}</a>{% endfor %}
@@ -32,8 +42,8 @@ kwa sababu mteja anaonyesha huduma (sio website ya kawaida). Packages kwanza, ki
 <main class="wrap">
 {% if packages %}
 <section class="sec" id="{{ package_category.slug|default:'packages' }}" aria-labelledby="h-pkg">
-  <div class="sh"><h2 id="h-pkg">{{ package_category.headline|default:"Safari packages" }}</h2><span>{{ packages|length }} safaris · prices per person</span></div>
-  <div class="grid">
+  <div class="sh"><h2 id="h-pkg">{{ package_category.headline|default:"Safari packages" }}</h2><span>{{ packages|length }} safaris · per person<b class="swipe"> · swipe →</b></span></div>
+  <div class="grid rail">
     {% for p in packages %}
     <article class="pkg">
       <a class="pkg-im dd-im" href="{% url 'guest:detail-experience' token p.category_slug p.slug %}">
@@ -57,8 +67,8 @@ kwa sababu mteja anaonyesha huduma (sio website ya kawaida). Packages kwanza, ki
 
 {% for c in story_categories %}
 <section class="sec" id="{{ c.slug }}" aria-labelledby="h-{{ c.slug }}">
-  <div class="sh"><h2 id="h-{{ c.slug }}">{{ c.name }}</h2><span>{{ c.active_experiences|length }} experiences</span></div>
-  <div class="grid">
+  <div class="sh"><h2 id="h-{{ c.slug }}">{{ c.name }}</h2><span>{{ c.active_experiences|length }} experiences<b class="swipe"> · swipe →</b></span></div>
+  <div class="grid rail">
     {% for e in c.active_experiences %}{% include "guest/includes/service_card.html" with cat=c exp=e title=e.name text=e.summary image=e.image_small duration=e.duration price=e.price_from currency=e.currency %}{% endfor %}
   </div>
 </section>
@@ -67,12 +77,14 @@ kwa sababu mteja anaonyesha huduma (sio website ya kawaida). Packages kwanza, ki
 {% if solo_categories %}
 <section class="sec" id="services" aria-labelledby="h-services">
   <div class="sh"><h2 id="h-services">More services</h2><span>{{ solo_categories|length }} services</span></div>
-  <div class="grid">
+  <div class="grid tiles">
     {% for c in solo_categories %}{% include "guest/includes/service_card.html" with cat=c exp=None anchor=c.slug title=c.name text=c.headline|default:c.description image=c.image_small duration="" price=c.price_from currency=c.currency %}{% endfor %}
   </div>
 </section>
 {% endif %}
 </main>
+
+<a class="fab" href="{% url 'guest:book-general' token %}" rel="nofollow" aria-label="Chat with us on WhatsApp">{% include "icons/whatsapp.svg" %}<span>Chat</span></a>
 
 <footer class="foot">
   <a class="help" href="{% url 'guest:book-general' token %}" rel="nofollow">{% include "icons/whatsapp.svg" %}Questions? Chat with us</a>

@@ -94,10 +94,10 @@ def _page_response(html: str, index: bool) -> HttpResponse:
     return response
 
 
-@gzip_page
 @require_GET
 def landing(request):
-    return _page_response(_render_page(request, None), index=True)
+    """Mzizi wa domain = dashboard ya management (login inaombwa na portal). Wageni wanaingia kwa QR: /h/<token>."""
+    return HttpResponseRedirect(reverse("portal:dashboard"))
 
 
 @gzip_page
@@ -181,7 +181,7 @@ def _render_detail(hotel, category_slug, experience_slug) -> str:
             parts.append(f"from {money(t['from'], t['currency'])}")
         return " · ".join(parts)
 
-    landing = reverse("guest:hotel", args=[token]) if hotel else reverse("guest:landing")
+    landing = reverse("guest:hotel", args=[token])  # ukurasa wa packages wa QR hii (au /h/direct)
     html = render_to_string(
         "guest/detail.html",
         {
@@ -273,7 +273,7 @@ def book(request, token, category_slug=None, experience_slug=None):
 
     record_click(request, hotel, category, experience, label or "General enquiry")
     details = booking_details(request.GET, experience)
-    response = HttpResponseRedirect(whatsapp_url(site, label, hotel, details))
+    response = HttpResponseRedirect(whatsapp_url(site, hotel, category, experience, details))
     response["Cache-Control"] = "no-store"
     response["X-Robots-Tag"] = "noindex, nofollow"
     return response

@@ -43,25 +43,52 @@ def price_table(experience) -> dict | None:
     }
 
 
-def booking_details(params, experience) -> list[str]:
-    """Mistari ya ziada ya ujumbe wa WhatsApp kutoka fomu ya booking (ngazi, watu, tarehe). Inachuja kila kitu."""
-    lines = []
-    level_id = params.get("level", "")
-    if level_id.isdigit() and experience is not None:
-        level = next((p.level for p in experience.prices.select_related("level") if p.level_id == int(level_id)), None)
-        if level:
-            lines.append(f"Level: {level.name}")
-    people = params.get("people", "")
-    if people.isdigit() and 1 <= int(people) <= 50:
-        lines.append(f"People: {int(people)}")
-    date = params.get("date", "").strip()
-    if date:
-        from datetime import date as _date
+_FORMAT_CHARS = str.maketrans("", "", "*_~`<>")
 
+
+def _clean(value: str, limit: int = 60) -> str:
+    """Maandishi ya mgeni: mstari mmoja, bila alama za formatting za WhatsApp wala HTML, urefu wa juu."""
+    return " ".join(str(value).translate(_FORMAT_CHARS).split())[:limit].strip()
+
+
+def booking_details(params, experience) -> list[tuple[str, str]]:
+    """Mistari ya ziada ya ujumbe wa WhatsApp kutoka fomu ya booking. Kila thamani inachujwa; mbaya zinarukwa."""
+    from datetime import date as _date
+
+    lines = []
+    name = _clean(params.get("name", ""))
+    if name:
+        lines.append(("Name", name))
+    prices = list(experience.prices.select_related("level")) if experience is not None else []
+    level = None
+    level_id = params.get("level", "")
+    if level_id.isdigit():
+        level = next((p.level for p in prices if p.level_id == int(level_id)), None)
+        if level:
+            lines.append(("Level", level.name))
+    people = params.get("people", "")
+    people = int(people) if people.isdigit() and 1 <= int(people) <= 50 else None
+    if people:
+        lines.append(("People", f"{people} {'person' if people == 1 else 'people'}"))
+    raw_date = params.get("date", "").strip()
+    if raw_date:
         try:
-            lines.append(f"Start date: {_date.fromisoformat(date[:10]):%d %b %Y}")
+            lines.append(("Start date", f"{_date.fromisoformat(raw_date[:10]):%a %d %b %Y}"))
         except ValueError:
             pass
+    if level and people:
+        # Bei halisi za jedwali (kwa mtu mmoja) za ngazi na idadi hii; msimu unathibitishwa na timu.
+        price = next((p for p in prices if p.level_id == level.id and p.people == people), None)
+        if price:
+            from .templatetags.guest_tags import money
+
+            text = f"{money(price.high, experience.currency)} high season"
+            if price.low:
+                text += f" · {money(price.low, experience.currency)} low season"
+            lines.append(("Price per person", text))
+    room = _clean(params.get("room", ""), 20)
+    if room:
+        lines.append(("Room", room))
     return lines
 
 
@@ -70,14 +97,39 @@ def theme_for(hotel, site: SiteSettings) -> Theme:
     return theme or Theme(name="Default")
 
 
-def whatsapp_url(site: SiteSettings, label: str | None, hotel, details: list[str] | None = None) -> str:
-    lines = [f"Hello {site.brand_name}!"]
-    lines.append(f"I'd like to book: {label}." if label else "I'd like some help planning my trip.")
-    lines.extend(details or [])
+ICONS = {"Name": "👤", "Level": "🏷️", "People": "👥", "Start date": "📅", "Price per person": "💵"}
+
+
+def whatsapp_message(site: SiteSettings, hotel, category=None, experience=None, details=None) -> str:
+    """Ujumbe wa booking: salamu, huduma (bold), maelezo ya fomu, hoteli + Ref (gawio), na ombi la kuthibitisha."""
+    lines = [f"Hello {site.brand_name} 👋", ""]
+    if experience is not None:
+        lines += ["I'd like to book:", f"*{experience.name}*", f"_{category.name}_"]
+    elif category is not None:
+        lines += ["I'm interested in:", f"*{category.name}*"]
+    else:
+        lines += ["I'd like some help planning my trip in Tanzania & Zanzibar."]
+    details = list(details or [])
+    room = next((value for label, value in details if label == "Room"), "")
+    details = [(label, value) for label, value in details if label != "Room"]
+    if details:
+        lines += ["", "📋 *My booking details*"]
+        lines += [f"{ICONS.get(label, '•')} {label}: {value}" for label, value in details]
+    lines.append("")
     if hotel:
-        lines.append(f"I'm staying at: {hotel.name}.")
-    lines.append(f"Ref: {hotel.ref_code if hotel else DIRECT_REF}")
-    return f"https://wa.me/{site.whatsapp_number}?text={quote(chr(10).join(lines))}"
+        lines.append(f"🏨 Staying at: {hotel.name}{f' · Room {room}' if room else ''}")
+    elif room:
+        lines.append(f"🚪 Room: {room}")
+    lines.append(f"🔖 Ref: {hotel.ref_code if hotel else DIRECT_REF}")
+    lines += ["", "Please confirm availability and the total price. Thank you!"]
+    return "\n".join(lines)
+
+
+def whatsapp_url(site: SiteSettings, hotel, category=None, experience=None, details=None) -> str:
+    """api.whatsapp.com moja kwa moja (wa.me inapitisha redirect inayoweza kuharibu emoji na herufi maalum)."""
+    phone = "".join(ch for ch in site.whatsapp_number if ch.isdigit())
+    text = quote(whatsapp_message(site, hotel, category, experience, details), safe="")
+    return f"https://api.whatsapp.com/send?phone={phone}&text={text}"
 
 
 @lru_cache(maxsize=4)
