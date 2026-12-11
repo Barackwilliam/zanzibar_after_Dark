@@ -13,7 +13,8 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils.text import slugify
 
-from apps.catalog.models import Category, Experience
+from apps.catalog.models import Category, Experience, Price, PriceLevel
+from apps.catalog.packages import SAFARI_CATEGORY, install_packages
 from apps.core.models import SiteSettings, Theme
 from apps.guest.stories import editorial_fields
 from apps.hotels.models import Hotel
@@ -46,8 +47,8 @@ CATEGORIES = [
     },
     {
         "name": "Safari",
-        "description": "See lions, elephants, and giraffes in Serengeti, Mikumi, and Nyerere. "
-        "Full day safari with private car, driver, and guide included.",
+        "headline": SAFARI_CATEGORY["headline"],
+        "description": SAFARI_CATEGORY["description"],
     },
     {
         "name": "Mountain Climbing",
@@ -152,6 +153,10 @@ class Command(BaseCommand):
                     if experience.slug in CLIENT_PHOTOS:
                         experience.image_credit = CLIENT_CREDIT
                     experience.save()
+
+        safari = Category.objects.filter(slug="safari").first()
+        if safari:
+            install_packages(safari, Experience, PriceLevel, Price)
 
         if not no_hotels:
             for name, area in DEMO_HOTELS:

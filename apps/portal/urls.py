@@ -32,6 +32,10 @@ urlpatterns = [
     path("services/experiences/new/", views.ExperienceCreateView.as_view(), name="experience-new"),
     path("services/experiences/<int:pk>/", views.ExperienceUpdateView.as_view(), name="experience-edit"),
     path("services/experiences/<int:pk>/delete/", views.ExperienceDeleteView.as_view(), name="experience-delete"),
+    path("services/experiences/<int:pk>/prices/", views.ExperiencePricesView.as_view(), name="experience-prices"),
+    path("services/levels/new/", views.PriceLevelCreateView.as_view(), name="level-new"),
+    path("services/levels/<int:pk>/", views.PriceLevelUpdateView.as_view(), name="level-edit"),
+    path("services/levels/<int:pk>/delete/", views.PriceLevelDeleteView.as_view(), name="level-delete"),
 
     path("appearance/", views.AppearanceView.as_view(), name="appearance"),
     path("appearance/settings/", views.SiteSettingsView.as_view(), name="settings"),

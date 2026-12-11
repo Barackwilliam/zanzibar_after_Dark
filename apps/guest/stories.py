@@ -263,33 +263,40 @@ STORIES = {
     },
     # ---------------------------------------------------------------- Huduma nyingine
     "safari": {
-        "tagline": "From the island to the wild heart of Tanzania.",
+        "tagline": "Serengeti, Ngorongoro and Tarangire, 100% private.",
         "story": [
-            "Zanzibar is the perfect base for a mainland safari. Short flights connect the island with Tanzania's "
-            "great parks, so you can be watching lions, elephants and giraffes the same morning you leave the beach.",
-            "Mikumi and Nyerere are ideal for a day or an overnight trip, while the Serengeti is a once-in-a-lifetime "
-            "journey for those with a few days to spare. Every safari is planned around you, with a private vehicle, "
-            "driver and guide.",
+            "Tanzania's Northern Circuit is the safari people dream about: the endless plains of the Serengeti, "
+            "the wildlife-filled Ngorongoro Crater and the giant elephant herds of Tarangire.",
+            "Every safari is 100% private, run by our own local team, with the same parks, the same guide and the "
+            "same 4x4 at every level. Only the lodge changes, so you choose the comfort that suits you: Kaa Explorer, "
+            "After Dark Classic or Crab Royal VIP.",
         ],
         "highlights": [
-            "Serengeti, Mikumi and Nyerere National Parks",
-            "Lions, elephants, giraffes, zebras and more",
-            "Private vehicle, driver and guide",
-            "Day trips and multi-day itineraries",
-            "Flights and park fees arranged for you",
+            "100% private safari, no group joining",
+            "Real price, no hidden costs",
+            "Local team, direct operator",
+            "Safari and Zanzibar in one company, with a free sunset cruise",
+            "Fast answers on WhatsApp, 24/7",
+            "Flexible and honest: tell us what you wish",
         ],
         "plan": [
-            ("Plan", "Tell us your dates, budget and how many days you have."),
-            ("Fly", "Early flight from Zanzibar to the park of your choice."),
-            ("Game drive", "Explore the park with your private guide."),
-            ("Return", "Fly back to Zanzibar, or stay the night in a lodge."),
+            ("Choose", "Pick a safari and the level of comfort you like."),
+            ("Message", "Send the safari, number of people, dates and level on WhatsApp."),
+            ("Confirm", "Pay a 30% deposit to confirm your safari."),
+            ("Go", "The balance is due 30 days before. We take care of everything else."),
         ],
-        "included": ["Private safari vehicle", "Professional driver-guide", "Park entry arranged", "Itinerary planned on WhatsApp"],
-        "bring": ["Neutral-coloured clothing", "Binoculars and camera", "A warm layer for early mornings", "Passport for domestic flights"],
-        "facts": [("Duration", "1 day to 1 week"), ("Parks", "Serengeti, Mikumi, Nyerere"), ("Best for", "Wildlife lovers")],
+        "included": ["4x4 safari jeep", "Driver guide", "Accommodation", "All meals", "Drinking water", "Park fees"],
+        "bring": ["Neutral-coloured clothing", "Binoculars and camera", "A warm layer for early mornings", "Passport for travel to Arusha"],
+        "facts": [
+            ("High season", "1 Jun – 31 Oct and 20 Dec – 10 Jan"),
+            ("Low season", "1 Mar – 31 May (about 20% lower)"),
+            ("Early bird", "Book 6+ months ahead and pay the deposit: extra 5% off (high season)"),
+        ],
         "faq": [
-            ("Can I do a safari in one day from Zanzibar?", "Yes. Mikumi and Nyerere can be visited on a day trip by plane. The Serengeti needs at least two or three days."),
-            ("When is the best time?", "The dry season, roughly June to October, is excellent for game viewing, but wildlife can be seen all year."),
+            ("How do I confirm my safari?", "Pay a 30% deposit to confirm. The balance (70%) is due 30 days before the safari. PayPal, Visa and Apple Pay are accepted."),
+            ("What if I cancel?", "60 days or more before: 90% refund. 30 to 59 days: 50%. 15 to 29 days: 25%. Less than 14 days: no refund."),
+            ("What if you cancel?", "You get a 100% refund or a free move to another date."),
+            ("Are the safaris private?", "Yes. Every safari is 100% private, you never join another group."),
         ],
     },
     "mountain-climbing": {
@@ -531,14 +538,14 @@ def editorial_fields(slug: str) -> dict:
     }
 
 
-def _lines(text: str) -> list[str]:
+def lines(text: str) -> list[str]:
     return [line.strip().lstrip("-•*").strip() for line in (text or "").splitlines() if line.strip().lstrip("-•*").strip()]
 
 
 def _pairs(text: str, need_both: bool = True) -> list[tuple[str, str]]:
     """'Kushoto | Kulia' kwa kila mstari. Mstari bila '|' unaachwa (au unakuwa maelezo tu)."""
     rows = []
-    for line in _lines(text):
+    for line in lines(text):
         left, sep, right = line.partition("|")
         if sep and left.strip() and right.strip():
             rows.append((left.strip(), right.strip()))
@@ -553,10 +560,10 @@ def story_for(item) -> dict:
     story = {
         "tagline": item.tagline.strip() or GENERIC["tagline"],
         "story": paragraphs,
-        "highlights": _lines(item.highlights),
+        "highlights": lines(item.highlights),
         "plan": _pairs(item.itinerary, need_both=False),
-        "included": _lines(item.included),
-        "bring": _lines(item.bring),
+        "included": lines(item.included),
+        "bring": lines(item.bring),
         "facts": _pairs(item.facts),
         "faq": _pairs(item.faq),
     }

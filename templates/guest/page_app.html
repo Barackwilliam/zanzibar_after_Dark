@@ -36,6 +36,45 @@
   {% endfor %}
 </nav>
 
+{% if packages %}
+<section class="sec" id="{{ package_category.slug|default:'packages' }}" aria-labelledby="h-pkg">
+  <div class="sh"><h2 id="h-pkg">{{ package_category.headline|default:"Safari packages" }}</h2>{% if package_category %}<a href="{% url 'guest:detail-category' token package_category.slug %}">About</a>{% endif %}</div>
+  <p class="sub">Prices per person for 2 to 6 people. Same parks, same guide and same 4x4 at every level, only the lodge changes.</p>
+  <ol class="howto" aria-label="How to book">
+    <li><span>1</span>Choose a safari</li>
+    <li><span>2</span>Tap Book: WhatsApp opens</li>
+    <li><span>3</span>30% deposit confirms</li>
+  </ol>
+  <div class="pkgs">
+    {% for p in packages %}
+    <article class="pkg">
+      <a class="pkg-im" href="{% url 'guest:detail-experience' token p.category_slug p.slug %}" tabindex="-1" aria-hidden="true">
+        {% if p.image %}<img src="{{ p.image.url }}" alt="" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">{% endif %}
+        {% if p.duration %}<span class="days">{% include "icons/clock.svg" %}{{ p.duration }}</span>{% endif %}
+        {% if p.badge %}<span class="ribbon">{{ p.badge }}</span>{% endif %}
+      </a>
+      <div class="pkg-tx">
+        <p class="pkg-n">Safari {{ forloop.counter }}</p>
+        <h3><a href="{% url 'guest:detail-experience' token p.category_slug p.slug %}">{{ p.name }}</a></h3>
+        {% if p.summary %}<p class="pkg-s">{{ p.summary }}</p>{% endif %}
+        {% if p.highlight_list %}<ul class="pkg-hl">{% for h in p.highlight_list %}<li>{% include "icons/check.svg" %}{{ h }}</li>{% endfor %}</ul>{% endif %}
+        <div class="pkg-foot">
+          <p class="from"><small>From</small><b>{{ p.table.from|money:p.table.currency }}</b><small>per person</small></p>
+          <a class="pkg-more" href="{% url 'guest:detail-experience' token p.category_slug p.slug %}">Prices</a>
+          <a class="pkg-wa" href="{% url 'guest:book-experience' token p.category_slug p.slug %}" rel="nofollow">{% include "icons/whatsapp.svg" %}Book</a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% if levels %}
+  <ul class="levels" aria-label="Levels">
+    {% for lv in levels %}<li><b>{{ lv.name }}</b>{{ lv.lodge }}{% if lv.description %} · {{ lv.description }}{% endif %}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endif %}
+
 {% if spotlight %}
 <section class="sec" aria-labelledby="h-spot">
   <div class="sh"><h2 id="h-spot">Signature experience</h2></div>

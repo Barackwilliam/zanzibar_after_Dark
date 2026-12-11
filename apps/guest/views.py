@@ -13,8 +13,11 @@ from apps.catalog.models import Category
 from apps.core.models import SiteSettings
 from apps.hotels.models import Hotel
 
-from .content import DIRECT_REF, DIRECT_TOKEN, active_categories, inline_css, theme_for, whatsapp_url
-from .stories import ISLAND_GUIDE, LANDING_FAQ, WHY_US, story_for
+from .templatetags.guest_tags import money
+
+from .content import (DIRECT_REF, DIRECT_TOKEN, active_categories, booking_details, inline_css, price_table,
+                      theme_for, whatsapp_url)
+from .stories import COMMON_FAQ, ISLAND_GUIDE, LANDING_FAQ, WHY_US, lines, story_for
 
 PAGE_CACHE_SECONDS = 600
 
@@ -53,7 +56,18 @@ def _render_page(request, hotel) -> str:
     html = None if settings.DEBUG else cache.get(key)
     if html is None:
         categories = list(active_categories())
-        stories = [c for c in categories if c.active_experiences]
+        # Packages = huduma zenye bei (mfano safari 5). Zinakaa juu; kundi lao halirudiwi chini.
+        packages = []
+        for c in categories:
+            for e in c.active_experiences:
+                e.table = price_table(e)
+                if e.table:
+                    e.category_slug = c.slug
+                    e.highlight_list = lines(e.highlights)[:3]
+                    packages.append(e)
+        package_categories = [c for c in categories if c.active_experiences
+                              and all(getattr(e, "table", None) for e in c.active_experiences)]
+        stories = [c for c in categories if c.active_experiences and c not in package_categories]
         html = render_to_string(
             f"guest/page_{layout}.html",
             {
@@ -63,6 +77,9 @@ def _render_page(request, hotel) -> str:
                 "token": hotel.qr_token if hotel else DIRECT_TOKEN,
                 "ref_code": hotel.ref_code if hotel else DIRECT_REF,
                 "categories": categories,
+                "packages": packages,
+                "package_category": package_categories[0] if package_categories else None,
+                "levels": packages[0].table["levels"] if packages else [],
                 # Makundi yenye huduma ndogo = "stories" zinazoteleza; mengine = gridi ya picha.
                 "story_categories": stories,
                 "index_offset": len(stories),
@@ -148,6 +165,7 @@ def _render_detail(hotel, category_slug, experience_slug) -> str:
         # Zinazofuata kwanza (mzunguko), ili kila ukurasa uonyeshe safari tofauti.
         ordered = siblings[pos + 1:] + siblings[:pos]
         related = [_card(e.name, detail_url(category, e), e.image_small, e.duration) for e in ordered[:4]]
+        table = price_table(experience)
         related_title = f"More {category.name.replace('Zanzibar ', '').lower()}"
     else:
         book_url = reverse("guest:book-category", args=[token, category.slug])
@@ -157,6 +175,23 @@ def _render_detail(hotel, category_slug, experience_slug) -> str:
             for c in categories if c.pk != category.pk
         ][:4]
         related_title = "Explore more"
+        table = None
+
+    story = story_for(item)
+    terms = None
+    if table:
+        # Package: misimu na masharti ya malipo yanatoka kwenye kundi lake (mteja anayahariri hapo).
+        group = story_for(category)
+        terms = group["facts"]
+        own = [q for q in story["faq"] if q not in COMMON_FAQ]
+        story["faq"] = own + [q for q in group["faq"] if q not in own]
+
+    def trip_meta(e):
+        t = price_table(e)
+        parts = [e.duration] if e.duration else []
+        if t:
+            parts.append(f"from {money(t['from'], t['currency'])}")
+        return " · ".join(parts)
 
     landing = reverse("guest:hotel", args=[token]) if hotel else reverse("guest:landing")
     html = render_to_string(
@@ -170,11 +205,13 @@ def _render_detail(hotel, category_slug, experience_slug) -> str:
             "category": category,
             "experience": experience,
             "item": item,
-            "story": story_for(item),
+            "story": story,
+            "table": table,
+            "terms": terms,
             "book_url": book_url,
             "back_url": f"{landing}#{category.slug}",
             "landing_url": landing,
-            "trips": [_card(e.name, detail_url(category, e), e.image, e.duration) | {"summary": e.summary}
+            "trips": [_card(e.name, detail_url(category, e), e.image, trip_meta(e)) | {"summary": e.summary, "badge": e.badge}
                       for e in category.active_experiences] if not experience else [],
             "related": related,
             "related_title": related_title,
@@ -215,7 +252,8 @@ def book(request, token, category_slug=None, experience_slug=None):
             label = f"{experience.name} ({category.name})"
 
     record_click(request, hotel, category, experience, label or "General enquiry")
-    response = HttpResponseRedirect(whatsapp_url(site, label, hotel))
+    details = booking_details(request.GET, experience)
+    response = HttpResponseRedirect(whatsapp_url(site, label, hotel, details))
     response["Cache-Control"] = "no-store"
     response["X-Robots-Tag"] = "noindex, nofollow"
     return response

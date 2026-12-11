@@ -1,7 +1,7 @@
 from django import forms
 
 from apps.bookings.models import Booking
-from apps.catalog.models import Category, Experience
+from apps.catalog.models import Category, Experience, Price, PriceLevel
 from apps.core.models import SiteSettings, Theme
 from apps.hotels.models import Hotel
 
@@ -46,11 +46,78 @@ class CategoryForm(DetailPageFormMixin, forms.ModelForm):
 class ExperienceForm(DetailPageFormMixin, forms.ModelForm):
     class Meta:
         model = Experience
-        fields = ["category", "name", "summary", "duration", "price_from", "currency", "image", "image_credit",
+        fields = ["category", "name", "summary", "badge", "duration", "price_from", "currency", "image", "image_credit",
                   "sort_order", "is_active", *DETAIL_FIELDS]
         widgets = DETAIL_WIDGETS
         help_texts = {"sort_order": "Lower numbers appear first.",
                       "price_from": "Optional. Leave empty to hide the price."}
+
+
+class PriceLevelForm(forms.ModelForm):
+    class Meta:
+        model = PriceLevel
+        fields = ["name", "lodge", "description", "sort_order"]
+        help_texts = {"name": "Example: After Dark Classic", "sort_order": "Lower numbers appear first (left in price tables)."}
+
+
+def _plain(value):
+    """1205.00 -> 1205 (inaonekana safi kwenye kisanduku)."""
+    return value.quantize(1) if value is not None and value == value.to_integral() else value
+
+
+class PriceGridForm(forms.Form):
+    """Jedwali la bei la package: safu = idadi ya watu, nguzo = ngazi; kila kisanduku = high + low."""
+
+    add_people = forms.IntegerField(label="Add a group size", required=False, min_value=1, max_value=50,
+                                    help_text="Example: 7. A new empty row appears for it.")
+
+    def __init__(self, *args, experience, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.experience = experience
+        self.levels = list(PriceLevel.objects.all())
+        self.existing = {(p.people, p.level_id): p for p in experience.prices.all()}
+        people = sorted({n for n, _ in self.existing}) or [2, 3, 4, 5, 6]
+        extra = self.data.get("add_people") if self.is_bound else None
+        if extra and str(extra).isdigit() and int(extra) not in people:
+            people = sorted([*people, int(extra)])
+        self.people = people
+        for n in people:
+            for lv in self.levels:
+                price = self.existing.get((n, lv.id))
+                for season in ("high", "low"):
+                    self.fields[f"{season}_{n}_{lv.id}"] = forms.DecimalField(
+                        required=False, min_value=0, max_digits=10, decimal_places=2,
+                        initial=_plain(getattr(price, season, None)),
+                        widget=forms.NumberInput(attrs={"step": "1", "inputmode": "decimal", "placeholder": "–",
+                                                        "aria-label": f"{season.title()} season, {n} people, {lv.name}"}))
+
+    def rows(self):
+        return [(n, [(lv, self[f"high_{n}_{lv.id}"], self[f"low_{n}_{lv.id}"]) for lv in self.levels]) for n in self.people]
+
+    def clean(self):
+        data = super().clean()
+        for n in self.people:
+            for lv in self.levels:
+                if data.get(f"low_{n}_{lv.id}") is not None and data.get(f"high_{n}_{lv.id}") is None:
+                    self.add_error(f"high_{n}_{lv.id}", "Add the high season price too.")
+        return data
+
+    def save(self):
+        """Kisanduku chenye bei ya high = bei inahifadhiwa; kisanduku kitupu = bei inafutwa."""
+        for n in self.people:
+            for lv in self.levels:
+                high = self.cleaned_data.get(f"high_{n}_{lv.id}")
+                low = self.cleaned_data.get(f"low_{n}_{lv.id}")
+                price = self.existing.get((n, lv.id))
+                if high is None:
+                    if price:
+                        price.delete()
+                elif price:
+                    if (price.high, price.low) != (high, low):
+                        price.high, price.low = high, low
+                        price.save()
+                else:
+                    Price.objects.create(experience=self.experience, level=lv, people=n, high=high, low=low)
 
 
 class ThemeForm(forms.ModelForm):

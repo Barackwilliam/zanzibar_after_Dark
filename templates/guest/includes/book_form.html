@@ -1,0 +1,12 @@
+{% comment %}Fomu ya booking ya package (GET, bila JS): ngazi, watu na tarehe zinaingia kwenye ujumbe wa WhatsApp.{% endcomment %}
+<form class="bform" method="get" action="{{ book_url }}" rel="nofollow">
+  <label><span>Level</span>
+    <select name="level">{% for lv in table.levels %}<option value="{{ lv.id }}"{% if forloop.counter == 2 %} selected{% endif %}>{{ lv.name }} · {{ lv.lodge }}</option>{% endfor %}</select></label>
+  <div class="bform-row">
+    <label><span>People</span>
+      <select name="people">{% for n in table.people %}<option value="{{ n }}">{{ n }} people</option>{% endfor %}</select></label>
+    <label><span>Start date</span><input type="date" name="date"></label>
+  </div>
+  <button class="btn-wa" type="submit">{% include "icons/whatsapp.svg" %}Book on WhatsApp</button>
+  <p class="assure">{% include "icons/shield.svg" %}No payment here · 30% deposit confirms · Ref {{ ref_code }}</p>
+</form>

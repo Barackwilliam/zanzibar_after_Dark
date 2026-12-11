@@ -89,6 +89,42 @@
   .more .icon { transition: transform .3s; }
   .trip:hover .more .icon { transform: translateX(4px); }
 
+  .tbadge { position: absolute; top: 1.1rem; left: 1.2rem; padding: .3rem .75rem; border-radius: 99px; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--bg); background: var(--accent-2); }
+
+  /* Bei */
+  .ptable-wrap { margin-top: 1.6rem; overflow-x: auto; border-radius: 1.2rem; border: 1px solid rgba(255,255,255,.08); background: var(--surface); }
+  .ptable { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .ptable caption { caption-side: top; padding: 1rem 1.1rem .2rem; text-align: left; font-size: .7rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-2); }
+  .ptable.low caption { color: var(--accent); }
+  .ptable { font-size: .84rem; }
+  .ptable th, .ptable td { padding: .7rem .35rem; text-align: right; white-space: nowrap; }
+  .ptable th:first-child { text-align: left; padding-left: .9rem; }
+  .ptable td:last-child, .ptable th:last-child { padding-right: .9rem; }
+  .ptable thead th { white-space: normal; font-size: .68rem; font-weight: 700; line-height: 1.25; color: #fff; vertical-align: bottom; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .ptable thead small { display: block; font-weight: 500; color: var(--muted); }
+  .ptable tbody th { font-weight: 700; color: var(--muted); }
+  .ptable tbody td { font-variant-numeric: tabular-nums; font-weight: 600; color: #fff; }
+  .ptable tbody tr + tr { border-top: 1px solid rgba(255,255,255,.05); }
+  .seasons { display: grid; gap: .6rem; margin-top: 1.4rem; }
+  .seasons div { padding: .9rem 1rem; border-radius: 1rem; background: rgba(var(--accent-rgb), .07); border: 1px solid rgba(var(--accent-rgb), .18); }
+  .seasons dt { font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  .seasons dd { margin-top: .2rem; font-size: .9rem; color: #fff; }
+  .lvl { list-style: none; padding: 0; display: grid; gap: .5rem; margin-top: 1.4rem; font-size: .86rem; color: var(--muted); }
+  .lvl b { display: block; font-size: .95rem; color: #fff; }
+
+  /* Fomu ya booking */
+  .bform { display: grid; gap: .8rem; margin-top: 1.3rem; }
+  .bform label { display: grid; gap: .35rem; }
+  .bform label span { font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .bform select, .bform input { width: 100%; min-width: 0; padding: .85rem 1rem; border-radius: .9rem; font: inherit; font-size: 16px; color: #fff;
+    background: color-mix(in srgb, var(--bg) 70%, transparent); border: 1px solid rgba(255,255,255,.14); color-scheme: dark; }
+  .bform select:focus, .bform input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .18); }
+  .bform-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .bform .btn-wa { width: 100%; margin-top: .3rem; border: 0; cursor: pointer; font-family: inherit; }
+  .book-inline { padding: 1.6rem 1.3rem; border-radius: 1.5rem; background: linear-gradient(160deg, color-mix(in srgb, var(--surface) 88%, #fff 12%), var(--surface) 55%); border: 1px solid rgba(var(--accent-rgb), .25); }
+  .book-inline h2 { font-size: clamp(1.9rem, 6.5vw, 2.6rem); }
+  .price a { color: var(--accent); }
+
   /* Ratiba */
   .plan { list-style: none; padding: 0; margin-top: 2rem; position: relative; }
   .plan::before { content: ""; position: absolute; left: 1.15rem; top: .6rem; bottom: .6rem; width: 1px; background: linear-gradient(var(--accent), rgba(var(--accent-rgb), .05)); }
@@ -203,6 +239,14 @@
     .final { padding: 5rem 3rem; }
     .foot { padding-bottom: 2.6rem; }
     .bar { display: none; }
+    .book-inline { display: none; }
+    .seasons { grid-template-columns: repeat(3, 1fr); }
+    .ptable { font-size: .92rem; }
+    .ptable th, .ptable td { padding: .8rem .8rem; }
+    .ptable th:first-child { padding-left: 1.2rem; }
+    .ptable td:last-child, .ptable th:last-child { padding-right: 1.2rem; }
+    .ptable thead th { font-size: .74rem; }
+    .lvl { grid-template-columns: repeat(3, 1fr); }
   }
 }
 

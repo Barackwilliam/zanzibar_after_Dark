@@ -16,9 +16,9 @@
 <header class="nav">
   <a class="brand" href="#top"><img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'brand/logo-128.webp' %}{% endif %}" width="40" height="40" alt="">{{ site.brand_name }}</a>
   <nav aria-label="Sections">
+    {% if packages %}<a href="#{{ package_category.slug|default:'packages' }}">Safaris</a>{% endif %}
     {% if story_categories %}<a href="#{{ story_categories.0.slug }}">Excursions</a>{% endif %}
     {% if tile_categories %}<a href="#services">Services</a>{% endif %}
-    <a href="#island">The island</a>
     <a href="#how">How it works</a>
     <a href="#faq">FAQ</a>
   </nav>
@@ -49,6 +49,42 @@
   <a href="#{{ c.slug }}">{% if c.image %}<img src="{{ c.image_small.url }}" alt="" loading="lazy" decoding="async">{% else %}<span class="ph"></span>{% endif %}<span>{{ c.name|cut:"Zanzibar " }}</span></a>
   {% endfor %}
 </nav>
+
+{% if packages %}
+<section class="sec" id="{{ package_category.slug|default:'packages' }}" aria-labelledby="h-pkg">
+  <div class="sec-h">
+    <div><p class="eyebrow">Safari packages</p><h2 id="h-pkg">{{ package_category.headline|default:"Safari packages" }}</h2></div>
+    <div class="sec-side"><p>Prices per person for 2 to 6 people. Same parks, same guide, same 4x4 at every level: only the lodge changes.</p>
+      {% if package_category %}<a class="link" href="{% url 'guest:detail-category' token package_category.slug %}">Seasons, payment &amp; terms {% include "icons/arrow.svg" %}</a>{% endif %}</div>
+  </div>
+  <div class="pkgs">
+    {% for p in packages %}
+    <article class="pkg">
+      <a class="pkg-im" href="{% url 'guest:detail-experience' token p.category_slug p.slug %}" tabindex="-1" aria-hidden="true">
+        {% if p.image %}<img src="{{ p.image_small.url }}" alt="" loading="lazy" decoding="async">{% endif %}
+        {% if p.duration %}<span class="tag">{% include "icons/clock.svg" %}{{ p.duration }}</span>{% endif %}
+        {% if p.badge %}<span class="ribbon">{{ p.badge }}</span>{% endif %}
+      </a>
+      <div class="pkg-tx">
+        <p class="pkg-n">Safari {{ forloop.counter|pad2 }}</p>
+        <h3><a href="{% url 'guest:detail-experience' token p.category_slug p.slug %}">{{ p.name }}</a></h3>
+        {% if p.highlight_list %}<ul class="pkg-hl">{% for h in p.highlight_list %}<li>{% include "icons/check.svg" %}{{ h }}</li>{% endfor %}</ul>{% endif %}
+        <div class="pkg-foot">
+          <p class="from"><small>From</small><b>{{ p.table.from|money:p.table.currency }}</b><small>per person</small></p>
+          <a class="pkg-more" href="{% url 'guest:detail-experience' token p.category_slug p.slug %}">Prices &amp; itinerary</a>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+    <aside class="pkg-levels">
+      <p class="eyebrow">3 levels</p>
+      <h3>Choose your <em>style</em></h3>
+      <ul>{% for lv in levels %}<li><b>{{ lv.name }}</b><span>{{ lv.lodge }}{% if lv.description %} · {{ lv.description }}{% endif %}</span></li>{% endfor %}</ul>
+      <a class="btn btn-wa" href="{% if package_category %}{% url 'guest:book-category' token package_category.slug %}{% else %}{% url 'guest:book-general' token %}{% endif %}" rel="nofollow">{% include "icons/whatsapp.svg" %}Ask on WhatsApp</a>
+    </aside>
+  </div>
+</section>
+{% endif %}
 
 {% if spotlight %}
 <section class="sec spot" aria-labelledby="h-spot">

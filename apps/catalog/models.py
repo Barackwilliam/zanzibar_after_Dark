@@ -64,6 +64,7 @@ class Experience(DetailPage):
     name = models.CharField(max_length=100)
     slug = models.SlugField(max_length=110)
     summary = models.CharField(max_length=200, blank=True)
+    badge = models.CharField(max_length=30, blank=True, help_text="Optional label on the card, e.g. Best seller.")
     duration = models.CharField(max_length=40, blank=True, help_text="Example: Full day, 3 hours")
     price_from = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     currency = models.CharField(max_length=3, default="USD", choices=[("USD", "USD"), ("TZS", "TZS")])
@@ -89,9 +90,51 @@ class Experience(DetailPage):
         bump_content_version()
 
 
+class PriceLevel(models.Model):
+    """Ngazi ya malazi ya package (mfano Kaa Explorer = Comfort Lodge). Bei za kila package zinapangwa kwa ngazi."""
+
+    name = models.CharField(max_length=60, unique=True)
+    lodge = models.CharField("Lodge type", max_length=80, blank=True, help_text="Example: Comfort lodge")
+    description = models.CharField(max_length=160, blank=True, help_text="Example: Real safari, best value")
+    sort_order = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["sort_order", "name"]
+
+    def __str__(self):
+        return self.name
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        bump_content_version()
+
+
+class Price(models.Model):
+    """Bei kwa mtu mmoja ya package: kwa ngazi, idadi ya watu na msimu (high / low)."""
+
+    experience = models.ForeignKey(Experience, on_delete=models.CASCADE, related_name="prices")
+    level = models.ForeignKey(PriceLevel, on_delete=models.CASCADE, related_name="prices")
+    people = models.PositiveSmallIntegerField(help_text="Group size this price is for.")
+    high = models.DecimalField("High season", max_digits=10, decimal_places=2)
+    low = models.DecimalField("Low season", max_digits=10, decimal_places=2, null=True, blank=True)
+
+    class Meta:
+        ordering = ["people", "level__sort_order"]
+        constraints = [models.UniqueConstraint(fields=["experience", "level", "people"], name="price_unique_per_group")]
+
+    def __str__(self):
+        return f"{self.experience} · {self.level} · {self.people} pax"
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        bump_content_version()
+
+
 def _bump(sender, **kwargs):
     bump_content_version()
 
 
 models.signals.post_delete.connect(_bump, sender=Category, dispatch_uid="category-delete-bump")
 models.signals.post_delete.connect(_bump, sender=Experience, dispatch_uid="experience-delete-bump")
+models.signals.post_delete.connect(_bump, sender=PriceLevel, dispatch_uid="level-delete-bump")
+models.signals.post_delete.connect(_bump, sender=Price, dispatch_uid="price-delete-bump")

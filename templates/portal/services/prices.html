@@ -1,0 +1,47 @@
+{% extends "portal/base.html" %}
+{% block title %}Prices · {{ experience.name }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <a href="{{ back_url }}" class="mb-2 inline-flex items-center gap-1.5 text-sm text-mute no-underline hover:text-ink"><span class="size-4">{% include "portal/includes/icon.html" with name="back" %}</span>Services</a>
+    <p class="eyebrow">{{ experience.category.name }}</p>
+    <h1 class="page-title">{{ experience.name }}</h1>
+    <p class="page-sub">Price per person in {{ experience.currency }}. Each box has the high season price on top and the low season price below. Leave a box empty to remove that price.</p>
+  </div>
+  <a class="btn btn-ghost" href="{% url 'portal:experience-edit' experience.pk %}">{% include "portal/includes/icon.html" with name="edit" %}Edit details</a>
+</div>
+
+{% if not form.levels %}
+<div class="card text-center"><p class="text-mute">Add an accommodation level first (for example Kaa Explorer).</p>
+  <a class="btn btn-primary mt-4" href="{% url 'portal:level-new' %}">{% include "portal/includes/icon.html" with name="plus" %}Add level</a></div>
+{% else %}
+<form method="post" class="card">
+  {% csrf_token %}
+  {% for error in form.non_field_errors %}<div class="flash error">{{ error }}</div>{% endfor %}
+  <div class="price-grid-wrap">
+    <table class="price-grid">
+      <thead><tr><th scope="col">People</th>{% for lv in form.levels %}<th scope="col">{{ lv.name }}<small>{{ lv.lodge }}</small></th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for n, cells in form.rows %}
+        <tr>
+          <th scope="row">{{ n }} pax</th>
+          {% for lv, high, low in cells %}
+          <td>
+            <label><span>High</span>{{ high }}</label>
+            <label class="low"><span>Low</span>{{ low }}</label>
+            {% for e in high.errors %}<p class="err">{{ e }}</p>{% endfor %}{% for e in low.errors %}<p class="err">{{ e }}</p>{% endfor %}
+          </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="form-grid mt-6">{% include "portal/includes/field.html" with field=form.add_people %}</div>
+  <div class="form-actions">
+    <button class="btn btn-primary">Save prices</button>
+    <a class="btn btn-ghost" href="{{ back_url }}">Cancel</a>
+  </div>
+</form>
+{% endif %}
+{% endblock %}

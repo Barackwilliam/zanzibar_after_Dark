@@ -38,9 +38,10 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
     <p class="tagline">{{ story.tagline }}</p>
     <ul class="meta">
       {% if experience.duration %}<li>{% include "icons/clock.svg" %}{{ experience.duration }}</li>{% endif %}
+      {% if experience.badge %}<li class="gold">{{ experience.badge }}</li>{% endif %}
       {% if trips %}<li>{% include "icons/sparkle.svg" %}{{ trips|length }} experiences</li>{% endif %}
       <li>{% include "icons/pin.svg" %}Zanzibar</li>
-      {% if item.price_from %}<li class="gold">From {{ item.price_from|money:item.currency }}</li>{% endif %}
+      {% if table %}<li class="gold">From {{ table.from|money:table.currency }} pp</li>{% elif item.price_from %}<li class="gold">From {{ item.price_from|money:item.currency }}</li>{% endif %}
     </ul>
   </div>
   <a class="scroll" href="#story" aria-label="Read more"><span></span></a>
@@ -78,6 +79,7 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
         <a class="trip" href="{{ t.url }}">
           {% if t.image %}<img src="{{ t.image.url }}" alt="{{ t.name }}" loading="lazy" decoding="async">{% endif %}
           <span class="num">{{ forloop.counter|pad2 }}</span>
+          {% if t.badge %}<span class="tbadge">{{ t.badge }}</span>{% endif %}
           <div>
             <h3>{{ t.name }}</h3>
             {% if t.summary %}<p>{{ t.summary }}</p>{% endif %}
@@ -86,6 +88,39 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
         </a>
         {% endfor %}
       </div>
+    </section>
+    {% endif %}
+
+    {% if table %}
+    <section class="block" id="prices" aria-labelledby="h-prices">
+      <p class="eyebrow">Prices per person · {{ table.currency }}</p>
+      <h2 id="h-prices">Clear prices, <em>no hidden costs</em></h2>
+      <div class="ptable-wrap">
+        <table class="ptable">
+          <caption>High season</caption>
+          <thead><tr><th scope="col">People</th>{% for lv in table.levels %}<th scope="col">{{ lv.name }}<small>{{ lv.lodge }}</small></th>{% endfor %}</tr></thead>
+          <tbody>{% for n, cells in table.rows %}<tr><th scope="row">{{ n }} pax</th>{% for c in cells %}<td>{% if c %}{{ c.high|money:table.currency }}{% else %}–{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+        </table>
+      </div>
+      {% if table.has_low %}
+      <div class="ptable-wrap">
+        <table class="ptable low">
+          <caption>Low season</caption>
+          <thead><tr><th scope="col">People</th>{% for lv in table.levels %}<th scope="col">{{ lv.name }}<small>{{ lv.lodge }}</small></th>{% endfor %}</tr></thead>
+          <tbody>{% for n, cells in table.rows %}<tr><th scope="row">{{ n }} pax</th>{% for c in cells %}<td>{% if c and c.low %}{{ c.low|money:table.currency }}{% else %}–{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+        </table>
+      </div>
+      {% endif %}
+      {% if terms %}<dl class="seasons">{% for label, value in terms %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>{% endif %}
+      <ul class="lvl">{% for lv in table.levels %}<li><b>{{ lv.name }}</b>{{ lv.lodge }}{% if lv.description %} · {{ lv.description }}{% endif %}</li>{% endfor %}</ul>
+      <p class="small">Same parks, same guide and same 4x4 at every level: only the lodge changes.</p>
+    </section>
+
+    <section class="block book-inline" id="book" aria-labelledby="h-book">
+      <p class="eyebrow">Book this safari</p>
+      <h2 id="h-book">Send your request <em>in seconds</em></h2>
+      <p class="small">Choose your level, group size and date. WhatsApp opens with everything filled in, ready to send.</p>
+      {% include "guest/includes/book_form.html" %}
     </section>
     {% endif %}
 
@@ -102,9 +137,9 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
     {% if story.included or story.bring %}
     <section class="block two" aria-label="Details">
       {% if story.included %}<div class="panel">
-        <p class="eyebrow">Usually included</p>
+        <p class="eyebrow">{% if table %}Included{% else %}Usually included{% endif %}</p>
         <ul class="ticks">{% for i in story.included %}<li>{% include "icons/check.svg" %}{{ i }}</li>{% endfor %}</ul>
-        <p class="small">Final inclusions are confirmed with you on WhatsApp.</p>
+        {% if not table %}<p class="small">Final inclusions are confirmed with you on WhatsApp.</p>{% endif %}
       </div>{% endif %}
       {% if story.bring %}<div class="panel">
         <p class="eyebrow">What to bring</p>
@@ -126,6 +161,10 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
     <div class="book-card">
       <p class="eyebrow">Reserve</p>
       <h2>{{ item.name }}</h2>
+      {% if table %}
+      <p class="price"><small>From</small>{{ table.from|money:table.currency }}<small>per person · <a href="#prices">see all prices</a></small></p>
+      {% include "guest/includes/book_form.html" %}
+      {% else %}
       <p class="price">{% if item.price_from %}<small>From</small>{{ item.price_from|money:item.currency }}<small>per person</small>{% else %}<small>Price</small>Tailored to you{% endif %}</p>
       <ol class="mini">
         <li><span>1</span>Tap the button below</li>
@@ -134,6 +173,7 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
       </ol>
       <a class="btn-wa" href="{{ book_url }}" rel="nofollow">{% include "icons/whatsapp.svg" %}Book on WhatsApp</a>
       <p class="assure">{% include "icons/shield.svg" %}No payment on this page{% if hotel %} · {{ hotel.name }}{% endif %} · Ref {{ ref_code }}</p>
+      {% endif %}
     </div>
   </aside>
 </div>
@@ -166,7 +206,7 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
 </footer>
 
 <div class="bar">
-  <div><b>{% if item.price_from %}From {{ item.price_from|money:item.currency }}{% else %}{{ item.name|truncatechars:26 }}{% endif %}</b>Reply on WhatsApp</div>
-  <a href="{{ book_url }}" rel="nofollow">{% include "icons/whatsapp.svg" %}Book</a>
+  <div><b>{% if table %}From {{ table.from|money:table.currency }}{% elif item.price_from %}From {{ item.price_from|money:item.currency }}{% else %}{{ item.name|truncatechars:26 }}{% endif %}</b>{% if table %}per person{% else %}Reply on WhatsApp{% endif %}</div>
+  <a href="{% if table %}#book{% else %}{{ book_url }}{% endif %}"{% if not table %} rel="nofollow"{% endif %}>{% include "icons/whatsapp.svg" %}Book</a>
 </div>
 {% endblock %}

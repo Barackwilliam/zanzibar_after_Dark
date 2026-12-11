@@ -9,15 +9,16 @@ from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse, reverse_lazy
 from django.utils.text import slugify
-from django.views.generic import CreateView, DeleteView, ListView, TemplateView, UpdateView, View
+from django.views.generic import CreateView, DeleteView, FormView, ListView, TemplateView, UpdateView, View
 
 from apps.bookings.models import Booking
-from apps.catalog.models import Category, Experience
+from apps.catalog.models import Category, Experience, PriceLevel
 from apps.core.models import SiteSettings, Theme
 from apps.hotels.models import Hotel
 
 from . import charts, exports, pdf, qr, stats
-from .forms import BookingForm, CategoryForm, ExperienceForm, HotelForm, SiteSettingsForm, ThemeForm
+from .forms import (BookingForm, CategoryForm, ExperienceForm, HotelForm, PriceGridForm, PriceLevelForm, SiteSettingsForm,
+                    ThemeForm)
 
 
 class StaffRequired(LoginRequiredMixin, UserPassesTestMixin):
@@ -208,8 +209,8 @@ class ServicesView(StaffRequired, TemplateView):
     template_name = "portal/services/list.html"
 
     def get_context_data(self, **kwargs):
-        categories = Category.objects.prefetch_related("experiences").annotate(n=Count("experiences"))
-        return {**super().get_context_data(**kwargs), "categories": categories}
+        categories = Category.objects.prefetch_related("experiences__prices").annotate(n=Count("experiences"))
+        return {**super().get_context_data(**kwargs), "categories": categories, "levels": PriceLevel.objects.all()}
 
 
 class CategoryCreateView(FormPage, CreateView):
@@ -243,6 +244,12 @@ class ExperienceUpdateView(FormPage, UpdateView):
     model, form_class = Experience, ExperienceForm
     back_url = success_url = reverse_lazy("portal:services")
 
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx["extra_url"] = reverse("portal:experience-prices", args=[self.object.pk])
+        ctx["extra_label"] = "Prices table"
+        return ctx
+
     def get_delete_url(self):
         return reverse("portal:experience-delete", args=[self.object.pk])
 
@@ -250,6 +257,51 @@ class ExperienceUpdateView(FormPage, UpdateView):
 class ExperienceDeleteView(ConfirmDelete):
     model = Experience
     success_url = reverse_lazy("portal:services")
+
+
+class ExperiencePricesView(StaffRequired, FormView):
+    """Bei za package (watu x ngazi x msimu) kwenye jedwali moja."""
+
+    template_name = "portal/services/prices.html"
+    form_class = PriceGridForm
+
+    def dispatch(self, request, *args, **kwargs):
+        self.experience = get_object_or_404(Experience.objects.select_related("category"), pk=kwargs["pk"])
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_form_kwargs(self):
+        return {**super().get_form_kwargs(), "experience": self.experience}
+
+    def get_context_data(self, **kwargs):
+        return {**super().get_context_data(**kwargs), "experience": self.experience,
+                "back_url": reverse("portal:services")}
+
+    def form_valid(self, form):
+        form.save()
+        if form.cleaned_data.get("add_people"):
+            messages.success(self.request, "Row added. Fill in its prices and save.")
+            return redirect(reverse("portal:experience-prices", args=[self.experience.pk]))
+        messages.success(self.request, "Prices saved.")
+        return redirect(reverse("portal:services"))
+
+
+class PriceLevelCreateView(FormPage, CreateView):
+    model, form_class, title = PriceLevel, PriceLevelForm, "Add accommodation level"
+    back_url = success_url = reverse_lazy("portal:services")
+
+
+class PriceLevelUpdateView(FormPage, UpdateView):
+    model, form_class = PriceLevel, PriceLevelForm
+    back_url = success_url = reverse_lazy("portal:services")
+
+    def get_delete_url(self):
+        return reverse("portal:level-delete", args=[self.object.pk])
+
+
+class PriceLevelDeleteView(ConfirmDelete):
+    model = PriceLevel
+    success_url = reverse_lazy("portal:services")
+    warning = "All prices for this level are deleted too, on every package."
 
 
 # --- Muonekano na mipangilio ---------------------------------------------------

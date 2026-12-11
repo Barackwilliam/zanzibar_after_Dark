@@ -11,7 +11,7 @@ from openpyxl import load_workbook
 
 from apps.analytics.models import BookClick, ScanEvent
 from apps.bookings.models import Booking
-from apps.catalog.models import Category
+from apps.catalog.models import Category, Experience, Price, PriceLevel
 from apps.hotels.models import Hotel
 from apps.portal import stats
 
@@ -111,6 +111,28 @@ class PageTests(PortalTestCase):
         page = self.client.get(f"/h/direct/{self.safari.slug}/")
         for text in ["Into the wild", "Big five", "Private guide", "How long?"]:
             self.assertContains(page, text)
+
+    def test_package_prices_are_edited_in_a_grid(self):
+        pkg = Experience.objects.create(category=self.safari, name="Serengeti")
+        lv = PriceLevel.objects.get(name="Kaa Explorer")  # imewekwa na migration 0005
+        url = f"/portal/services/experiences/{pkg.pk}/prices/"
+        page = self.client.get(url)
+        self.assertContains(page, "Kaa Explorer")
+        self.assertContains(page, f'name="high_6_{lv.pk}"')  # safu za mwanzo: watu 2-6
+        r = self.client.post(url, {f"high_2_{lv.pk}": "1290", f"low_2_{lv.pk}": "1030", f"high_3_{lv.pk}": "1060"})
+        self.assertRedirects(r, "/portal/services/")
+        self.assertEqual(Price.objects.get(people=2).low, Decimal("1030"))
+        self.assertIsNone(Price.objects.get(people=3).low)
+        # kisanduku kitupu kinafuta bei; safu mpya inaongezwa
+        r = self.client.post(url, {f"high_2_{lv.pk}": "1300", "add_people": "8"})
+        self.assertRedirects(r, url)
+        self.assertEqual(list(Price.objects.values_list("people", "high")), [(2, Decimal("1300.00"))])
+        self.assertContains(self.client.get(url), f'name="high_2_{lv.pk}"')
+        # low bila high = kosa
+        r = self.client.post(url, {f"low_2_{lv.pk}": "900"})
+        self.assertContains(r, "Add the high season price too.")
+        self.assertContains(self.client.get("/portal/services/"), "Accommodation levels")
+        self.assertEqual(self.client.get("/portal/services/levels/new/").status_code, 200)
 
     def test_hotel_with_bookings_cannot_be_deleted(self):
         Booking.objects.create(hotel=self.hotel, service_label="Safari", amount=Decimal("100"))

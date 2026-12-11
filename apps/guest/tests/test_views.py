@@ -4,7 +4,9 @@ from django.core.cache import cache
 from django.test import TestCase, override_settings
 
 from apps.analytics.models import BookClick, ScanEvent
-from apps.catalog.models import Category, Experience
+from decimal import Decimal
+
+from apps.catalog.models import Category, Experience, Price, PriceLevel
 from apps.core.models import SiteSettings
 from apps.guest.stories import editorial_fields
 from apps.hotels.models import Hotel
@@ -93,6 +95,55 @@ class GuestViewTests(TestCase):
         self.assertNotContains(r, "Menai Bay")
         self.assertNotContains(r, "broken line")
         self.assertNotContains(r, "Usually included")  # sehemu tupu inafichwa
+
+    def make_package(self):
+        safari = Category.objects.create(name="Safari", headline="Northern Circuit Safaris",
+                                         facts="High season | 1 Jun – 31 Oct", faq="What if I cancel? | 90% refund 60+ days before.")
+        pkg = Experience.objects.create(category=safari, name="Serengeti & Ngorongoro", duration="3 days",
+                                        badge="Best seller", highlights="Great Migration\nUNESCO crater")
+        explorer = PriceLevel.objects.get(name="Kaa Explorer")  # ngazi 3 zinawekwa na migration 0005
+        royal = PriceLevel.objects.get(name="Crab Royal VIP")
+        Price.objects.create(experience=pkg, level=explorer, people=2, high=Decimal("1290"), low=Decimal("1030"))
+        Price.objects.create(experience=pkg, level=royal, people=2, high=Decimal("2210"), low=Decimal("1770"))
+        Price.objects.create(experience=pkg, level=explorer, people=6, high=Decimal("830"), low=Decimal("665"))
+        return safari, pkg, royal
+
+    def test_packages_are_listed_first_with_prices_and_book_links(self):
+        safari, pkg, _ = self.make_package()
+        token = self.hotel.qr_token
+        for ua in (PHONE_UA, DESKTOP_UA):
+            r = self.get(f"/h/{token}", ua=ua)
+            self.assertContains(r, "Northern Circuit Safaris")
+            self.assertContains(r, "$665")  # bei ya chini kabisa
+            self.assertContains(r, "Best seller")
+            self.assertContains(r, f'href="/h/{token}/safari/serengeti-ngorongoro/"')
+            self.assertContains(r, "Kaa Explorer")
+            html = r.content.decode()
+            self.assertLess(html.index("Northern Circuit Safaris"), html.index("Safari Blue Paradise"))  # packages juu
+        self.assertContains(self.get(f"/h/{token}"), f'href="/go/{token}/safari/serengeti-ngorongoro/"')
+
+    def test_package_page_has_price_tables_terms_and_booking_form(self):
+        safari, pkg, royal = self.make_package()
+        r = self.get(f"/h/{self.hotel.qr_token}/safari/serengeti-ngorongoro/")
+        for text in ["High season", "Low season", "$1,290", "$1,770", "Crab Royal VIP", "1 Jun – 31 Oct",
+                     "What if I cancel?", f'action="/go/{self.hotel.qr_token}/safari/serengeti-ngorongoro/"',
+                     f'<option value="{royal.pk}"', '<option value="6">']:
+            self.assertContains(r, text, html=False)
+
+    def test_booking_form_fills_whatsapp_message(self):
+        safari, pkg, royal = self.make_package()
+        url = f"/go/{self.hotel.qr_token}/safari/serengeti-ngorongoro/"
+        r = self.get(url, data={"level": royal.pk, "people": "4", "date": "2027-07-12"})
+        text = parse_qs(urlparse(r["Location"]).query)["text"][0]
+        self.assertIn("I'd like to book: Serengeti & Ngorongoro (Safari).", text)
+        self.assertIn("Level: Crab Royal VIP\nPeople: 4\nStart date: 12 Jul 2027", text)
+        self.assertIn(f"Ref: {self.hotel.ref_code}", text)
+        # thamani mbaya zinapuuzwa, hazivunji ujumbe
+        r = self.get(url, data={"level": "999", "people": "abc", "date": "<script>"})
+        text = parse_qs(urlparse(r["Location"]).query)["text"][0]
+        self.assertNotIn("Level:", text)
+        self.assertNotIn("People:", text)
+        self.assertNotIn("script", text)
 
     def test_unknown_or_inactive_detail_is_404(self):
         token = self.hotel.qr_token
