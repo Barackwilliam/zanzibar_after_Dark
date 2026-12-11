@@ -114,10 +114,10 @@ class PageTests(PortalTestCase):
 
     def test_package_prices_are_edited_in_a_grid(self):
         pkg = Experience.objects.create(category=self.safari, name="Serengeti")
-        lv = PriceLevel.objects.get(name="Kaa Explorer")  # imewekwa na migration 0005
+        lv = PriceLevel.objects.get(name="Budget")  # imewekwa na migration 0005
         url = f"/portal/services/experiences/{pkg.pk}/prices/"
         page = self.client.get(url)
-        self.assertContains(page, "Kaa Explorer")
+        self.assertContains(page, "Budget")
         self.assertContains(page, f'name="high_6_{lv.pk}"')  # safu za mwanzo: watu 2-6
         r = self.client.post(url, {f"high_2_{lv.pk}": "1290", f"low_2_{lv.pk}": "1030", f"high_3_{lv.pk}": "1060"})
         self.assertRedirects(r, "/portal/services/")

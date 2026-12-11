@@ -3,6 +3,7 @@
  * dhahabu (accent-2) kwa maelezo madogo, cyan (accent) kwa vitendo. Inacompiliwa na Tailwind (preflight) na kuwekwa inline.
  */
 @import "tailwindcss/preflight" layer(base);
+@import "./_route-map.css";
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
@@ -15,6 +16,7 @@
 }
 
 @layer components {
+  .plan-map { margin-top: 1.4rem; max-width: 34rem; }
   .icon { width: 1em; height: 1em; flex: none; }
   h1, h2, .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.01em; }
   .eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-size: .7rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-2); }

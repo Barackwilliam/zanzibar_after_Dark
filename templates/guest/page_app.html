@@ -10,6 +10,7 @@
 {% block fonts %}@font-face{font-family:"Jakarta";font-style:normal;font-weight:200 800;font-display:swap;src:url("{% static 'fonts/plus-jakarta-sans-latin.woff2' %}") format("woff2")}{% endblock %}
 
 {% block body %}
+{% if packages %}{% include "guest/includes/tz_map.html" %}{% endif %}
 <header class="hero">
   {% if theme.hero_image %}<picture>
     {% if theme.hero_image_small %}<source media="(max-width: 47.99rem)" srcset="{{ theme.hero_image_small.url }}">{% endif %}
@@ -48,16 +49,14 @@
   <div class="pkgs">
     {% for p in packages %}
     <article class="pkg">
-      <a class="pkg-im" href="{% url 'guest:detail-experience' token p.category_slug p.slug %}" tabindex="-1" aria-hidden="true">
+      <a class="pkg-im dd-im" href="{% url 'guest:detail-experience' token p.category_slug p.slug %}">
         {% if p.image %}<img src="{{ p.image.url }}" alt="" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async">{% endif %}
-        {% if p.duration %}<span class="days">{% include "icons/clock.svg" %}{{ p.duration }}</span>{% endif %}
         {% if p.badge %}<span class="ribbon">{{ p.badge }}</span>{% endif %}
+        <span class="dd-cap"><small>Safari {{ forloop.counter }}{% if p.duration %} · {{ p.duration }}{% endif %} · Private 4x4</small><h3>{{ p.name }}</h3></span>
       </a>
       <div class="pkg-tx">
-        <p class="pkg-n">Safari {{ forloop.counter }}</p>
-        <h3><a href="{% url 'guest:detail-experience' token p.category_slug p.slug %}">{{ p.name }}</a></h3>
-        {% if p.summary %}<p class="pkg-s">{{ p.summary }}</p>{% endif %}
-        {% if p.highlight_list %}<ul class="pkg-hl">{% for h in p.highlight_list %}<li>{% include "icons/check.svg" %}{{ h }}</li>{% endfor %}</ul>{% endif %}
+        {% if p.route_map %}{% include "guest/includes/route_card.html" %}{% endif %}
+        {% if p.days %}{% include "guest/includes/day_list.html" %}{% elif p.summary %}<p class="pkg-s">{{ p.summary }}</p>{% endif %}
         <div class="pkg-foot">
           <p class="from"><small>From</small><b>{{ p.table.from|money:p.table.currency }}</b><small>per person</small></p>
           <a class="pkg-more" href="{% url 'guest:detail-experience' token p.category_slug p.slug %}">Prices</a>

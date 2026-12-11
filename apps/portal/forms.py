@@ -44,11 +44,16 @@ class CategoryForm(DetailPageFormMixin, forms.ModelForm):
 
 
 class ExperienceForm(DetailPageFormMixin, forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["route"].section = "Live route map"
+        self.fields["route"].section_help = "Shown as an animated map on the guest page. Leave empty to hide the map."
+
     class Meta:
         model = Experience
         fields = ["category", "name", "summary", "badge", "duration", "price_from", "currency", "image", "image_credit",
-                  "sort_order", "is_active", *DETAIL_FIELDS]
-        widgets = DETAIL_WIDGETS
+                  "sort_order", "is_active", *DETAIL_FIELDS, "route"]
+        widgets = {**DETAIL_WIDGETS, "route": forms.Textarea(attrs={"rows": 5})}
         help_texts = {"sort_order": "Lower numbers appear first.",
                       "price_from": "Optional. Leave empty to hide the price."}
 
@@ -57,7 +62,7 @@ class PriceLevelForm(forms.ModelForm):
     class Meta:
         model = PriceLevel
         fields = ["name", "lodge", "description", "sort_order"]
-        help_texts = {"name": "Example: After Dark Classic", "sort_order": "Lower numbers appear first (left in price tables)."}
+        help_texts = {"name": "Example: Middle", "sort_order": "Lower numbers appear first (left in price tables)."}
 
 
 def _plain(value):

@@ -101,8 +101,8 @@ class GuestViewTests(TestCase):
                                          facts="High season | 1 Jun – 31 Oct", faq="What if I cancel? | 90% refund 60+ days before.")
         pkg = Experience.objects.create(category=safari, name="Serengeti & Ngorongoro", duration="3 days",
                                         badge="Best seller", highlights="Great Migration\nUNESCO crater")
-        explorer = PriceLevel.objects.get(name="Kaa Explorer")  # ngazi 3 zinawekwa na migration 0005
-        royal = PriceLevel.objects.get(name="Crab Royal VIP")
+        explorer = PriceLevel.objects.get(name="Budget")  # ngazi 3 zinawekwa na migration 0005
+        royal = PriceLevel.objects.get(name="Luxury")
         Price.objects.create(experience=pkg, level=explorer, people=2, high=Decimal("1290"), low=Decimal("1030"))
         Price.objects.create(experience=pkg, level=royal, people=2, high=Decimal("2210"), low=Decimal("1770"))
         Price.objects.create(experience=pkg, level=explorer, people=6, high=Decimal("830"), low=Decimal("665"))
@@ -117,7 +117,7 @@ class GuestViewTests(TestCase):
             self.assertContains(r, "$665")  # bei ya chini kabisa
             self.assertContains(r, "Best seller")
             self.assertContains(r, f'href="/h/{token}/safari/serengeti-ngorongoro/"')
-            self.assertContains(r, "Kaa Explorer")
+            self.assertContains(r, "Budget")
             html = r.content.decode()
             self.assertLess(html.index("Northern Circuit Safaris"), html.index("Safari Blue Paradise"))  # packages juu
         self.assertContains(self.get(f"/h/{token}"), f'href="/go/{token}/safari/serengeti-ngorongoro/"')
@@ -125,10 +125,39 @@ class GuestViewTests(TestCase):
     def test_package_page_has_price_tables_terms_and_booking_form(self):
         safari, pkg, royal = self.make_package()
         r = self.get(f"/h/{self.hotel.qr_token}/safari/serengeti-ngorongoro/")
-        for text in ["High season", "Low season", "$1,290", "$1,770", "Crab Royal VIP", "1 Jun – 31 Oct",
+        for text in ["High season", "Low season", "$1,290", "$1,770", "Luxury", "1 Jun – 31 Oct",
                      "What if I cancel?", f'action="/go/{self.hotel.qr_token}/safari/serengeti-ngorongoro/"',
                      f'<option value="{royal.pk}"', '<option value="6">']:
             self.assertContains(r, text, html=False)
+
+    def test_live_route_map_card_and_page(self):
+        safari, pkg, _ = self.make_package()
+        pkg.itinerary = ("Day 1 | Arusha to Serengeti. Game drive on the way. Overnight in Serengeti.\n"
+                         "Day 2 | Serengeti full day. Lions and cheetahs. Overnight in Serengeti.\n"
+                         "Day 3 | Ngorongoro to Arusha. Crater game drive.")
+        pkg.route = "Arusha > Karatu > Serengeti\nSerengeti\nSerengeti > Ngorongoro Crater > Nowhere > Arusha"
+        pkg.save()
+        token = self.hotel.qr_token
+        route_url = f"/h/{token}/safari/serengeti-ngorongoro/route/"
+        for ua in (PHONE_UA, DESKTOP_UA):
+            r = self.get(f"/h/{token}", ua=ua)
+            self.assertContains(r, f'href="{route_url}"')
+            self.assertContains(r, "View live route")
+            self.assertContains(r, 'id="tz-base"', count=1)  # ramani ya msingi mara moja tu
+            self.assertContains(r, "Night: Serengeti")
+        self.assertContains(self.get(f"/h/{token}/safari/serengeti-ngorongoro/"), f'href="{route_url}"')
+        r = self.get(route_url)
+        self.assertEqual(r["X-Robots-Tag"], "noindex, nofollow")
+        for text in ['id="d1" checked', 'for="d3"', "Day 3 in Google Maps", "Serengeti full day", "animateMotion",
+                     "Arusha → Karatu → Serengeti", "Night: Serengeti", "https://www.google.com/maps/dir/?api=1",
+                     f'href="/h/{token}/safari/serengeti-ngorongoro/#book"']:
+            self.assertContains(r, text)
+        self.assertNotContains(r, "Nowhere")  # eneo lisilojulikana linarukwa
+        # package bila route: hakuna kitufe, ukurasa wa ramani ni 404
+        pkg.route = ""
+        pkg.save()
+        self.assertNotContains(self.get(f"/h/{token}"), "View live route")
+        self.assertEqual(self.get(route_url).status_code, 404)
 
     def test_booking_form_fills_whatsapp_message(self):
         safari, pkg, royal = self.make_package()
@@ -136,7 +165,7 @@ class GuestViewTests(TestCase):
         r = self.get(url, data={"level": royal.pk, "people": "4", "date": "2027-07-12"})
         text = parse_qs(urlparse(r["Location"]).query)["text"][0]
         self.assertIn("I'd like to book: Serengeti & Ngorongoro (Safari).", text)
-        self.assertIn("Level: Crab Royal VIP\nPeople: 4\nStart date: 12 Jul 2027", text)
+        self.assertIn("Level: Luxury\nPeople: 4\nStart date: 12 Jul 2027", text)
         self.assertIn(f"Ref: {self.hotel.ref_code}", text)
         # thamani mbaya zinapuuzwa, hazivunji ujumbe
         r = self.get(url, data={"level": "999", "people": "abc", "date": "<script>"})

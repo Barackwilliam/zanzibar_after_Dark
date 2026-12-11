@@ -66,6 +66,11 @@ class Experience(DetailPage):
     summary = models.CharField(max_length=200, blank=True)
     badge = models.CharField(max_length=30, blank=True, help_text="Optional label on the card, e.g. Best seller.")
     duration = models.CharField(max_length=40, blank=True, help_text="Example: Full day, 3 hours")
+    route = models.TextField(
+        blank=True,
+        help_text="Route for the live map: one line per day, places separated by >. "
+                  "Example: Arusha > Tarangire > Karatu. A day with one place (Serengeti) is a full day there. "
+                  "Known places: Arusha, Tarangire, Karatu, Ngorongoro, Serengeti, Maasai village, Manyara, Mto wa Mbu.")
     price_from = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     currency = models.CharField(max_length=3, default="USD", choices=[("USD", "USD"), ("TZS", "TZS")])
     image = models.ImageField(upload_to="experiences/", blank=True)
@@ -91,7 +96,7 @@ class Experience(DetailPage):
 
 
 class PriceLevel(models.Model):
-    """Ngazi ya malazi ya package (mfano Kaa Explorer = Comfort Lodge). Bei za kila package zinapangwa kwa ngazi."""
+    """Ngazi ya malazi ya package (mfano Budget, Middle, Luxury). Bei za kila package zinapangwa kwa ngazi."""
 
     name = models.CharField(max_length=60, unique=True)
     lodge = models.CharField("Lodge type", max_length=80, blank=True, help_text="Example: Comfort lodge")

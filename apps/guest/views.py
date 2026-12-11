@@ -17,6 +17,7 @@ from .templatetags.guest_tags import money
 
 from .content import (DIRECT_REF, DIRECT_TOKEN, active_categories, booking_details, inline_css, price_table,
                       theme_for, whatsapp_url)
+from .routes import day_list, route_for
 from .stories import COMMON_FAQ, ISLAND_GUIDE, LANDING_FAQ, WHY_US, lines, story_for
 
 PAGE_CACHE_SECONDS = 600
@@ -64,6 +65,8 @@ def _render_page(request, hotel) -> str:
                 if e.table:
                     e.category_slug = c.slug
                     e.highlight_list = lines(e.highlights)[:3]
+                    e.days = day_list(e)
+                    e.route_map = route_for(e, e.days)
                     packages.append(e)
         package_categories = [c for c in categories if c.active_experiences
                               and all(getattr(e, "table", None) for e in c.active_experiences)]
@@ -166,6 +169,8 @@ def _render_detail(hotel, category_slug, experience_slug) -> str:
         ordered = siblings[pos + 1:] + siblings[:pos]
         related = [_card(e.name, detail_url(category, e), e.image_small, e.duration) for e in ordered[:4]]
         table = price_table(experience)
+        experience.category_slug = category.slug
+        experience.route_map = route_for(experience)
         related_title = f"More {category.name.replace('Zanzibar ', '').lower()}"
     else:
         book_url = reverse("guest:book-category", args=[token, category.slug])
@@ -221,6 +226,38 @@ def _render_detail(hotel, category_slug, experience_slug) -> str:
     )
     cache.set(key, html, PAGE_CACHE_SECONDS)
     return html
+
+
+def _render_route(hotel, category_slug, experience_slug) -> str:
+    site = SiteSettings.load()
+    token = hotel.qr_token if hotel else DIRECT_TOKEN
+    key = ":".join(str(p) for p in ("guest-route", site.content_version, token, category_slug, experience_slug))
+    html = None if settings.DEBUG else cache.get(key)
+    if html is not None:
+        return html
+    category = next((c for c in active_categories() if c.slug == category_slug), None)
+    experience = next((e for e in category.active_experiences if e.slug == experience_slug), None) if category else None
+    route = route_for(experience) if experience else None
+    if route is None:
+        raise Http404("Njia haijawekwa")
+    html = render_to_string(
+        "guest/route.html",
+        {"site": site, "hotel": hotel, "theme": theme_for(hotel, site), "token": token, "category": category,
+         "experience": experience, "route": route, "inline_css": inline_css("css/guest-route.css")},
+        request=None,
+    )
+    cache.set(key, html, PAGE_CACHE_SECONDS)
+    return html
+
+
+@gzip_page
+@require_GET
+def route(request, token, category_slug, experience_slug):
+    """Ramani ya safari siku kwa siku ("live route"). Haihesabu scan."""
+    response = HttpResponse(_render_route(_hotel_or_none(token), category_slug, experience_slug))
+    response["Cache-Control"] = "private, no-cache"
+    response["X-Robots-Tag"] = "noindex, nofollow"
+    return response
 
 
 @gzip_page

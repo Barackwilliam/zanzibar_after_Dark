@@ -15,10 +15,12 @@ IMAGES = Path(__file__).resolve().parent / "demo_images"
 IMAGE_CREDIT = "Photo: Unsplash (placeholder)"
 
 LEVELS = [
-    ("Kaa Explorer", "Comfort lodge", "Real safari, best value"),
-    ("After Dark Classic", "Best lodge", "Most popular, comfort and value"),
-    ("Crab Royal VIP", "Premium lodge", "Private service, honeymoon and VIP"),
+    ("Budget", "Lodge about $150 per person per night", "Real safari, best value"),
+    ("Middle", "Lodge about $250 per person per night", "Most popular, comfort and value"),
+    ("Luxury", "Lodge about $500 per person per night", "Private service, honeymoon and VIP"),
 ]
+# Majina ya zamani ya brochure ya kwanza -> mapya (migration 0006 inazibadilisha kama mteja hajazigusa).
+OLD_LEVEL_NAMES = {"Kaa Explorer": "Budget", "After Dark Classic": "Middle", "Crab Royal VIP": "Luxury"}
 
 INCLUDED = "4x4 safari jeep\nDriver guide\nAccommodation\nAll meals\nDrinking water\nPark fees"
 
@@ -30,9 +32,10 @@ PACKAGES = [
         "summary": "Elephants, the Big 5 crater and an authentic Maasai village.",
         "tagline": "Elephants, the Big 5 crater and Maasai culture.",
         "highlights": "Big herds of elephants in Tarangire\nNgorongoro Crater: the Big 5 in one day\nAuthentic Maasai village cultural visit",
-        "itinerary": "Day 1 | Arusha to Tarangire. Game drive, elephants and baobabs. Overnight in Karatu.\n"
-                     "Day 2 | Ngorongoro Crater. Big 5 and picnic lunch. Overnight in Karatu.\n"
-                     "Day 3 | Maasai village to Arusha. Culture, dance and traditional houses. Drive back.",
+        "itinerary": "Day 1 | Arusha to Tarangire National Park. Pick-up in Arusha and drive to Tarangire for a full day game drive: elephants, baobab trees and lions. Overnight in Karatu.\n"
+                     "Day 2 | Ngorongoro Crater. Early descent into the crater for a Big 5 game drive: lion, elephant, buffalo, leopard and rhino. Picnic lunch in the crater. Overnight in Karatu.\n"
+                     "Day 3 | Maasai village to Arusha. Visit a Maasai village to learn about the culture, dances and traditional houses. Afternoon drive back to Arusha.",
+        "route": "Arusha > Tarangire > Karatu\nKaratu > Ngorongoro > Karatu\nKaratu > Maasai village > Arusha",
         "facts": "Duration | 3 days\nParks | Tarangire, Ngorongoro\nStarts and ends | Arusha",
         "prices": {
             2: [(1205, 965), (1445, 1155), (2045, 1635)],
@@ -48,9 +51,10 @@ PACKAGES = [
         "summary": "The world-famous Serengeti, the Great Migration and the UNESCO crater.",
         "tagline": "World-famous Serengeti and the UNESCO crater.",
         "highlights": "World-famous Serengeti\nThe Great Migration (seasonal)\nNgorongoro Crater, a UNESCO site",
-        "itinerary": "Day 1 | Arusha to Serengeti via Ngorongoro. Game drive on the way. Overnight in Serengeti.\n"
-                     "Day 2 | Serengeti full day. Lions, leopards, cheetahs and wildebeest. Overnight in Serengeti.\n"
-                     "Day 3 | Ngorongoro to Arusha. Crater game drive, then drive back to Arusha.",
+        "itinerary": "Day 1 | Arusha to Serengeti National Park. Drive to the Serengeti via Ngorongoro, with a game drive on the way. Arrive in the evening. Overnight in Serengeti.\n"
+                     "Day 2 | Serengeti full day. A full day game drive looking for lions, leopards, cheetahs, wildebeest and zebras. Overnight in Serengeti.\n"
+                     "Day 3 | Ngorongoro to Arusha. Morning drive to the Ngorongoro Crater and a game drive in the crater. Afternoon drive back to Arusha.",
+        "route": "Arusha > Karatu > Serengeti\nSerengeti\nSerengeti > Ngorongoro > Arusha",
         "facts": "Duration | 3 days\nParks | Serengeti, Ngorongoro\nStarts and ends | Arusha",
         "prices": {
             2: [(1290, 1030), (1550, 1245), (2210, 1770)],
@@ -70,6 +74,7 @@ PACKAGES = [
                      "Day 2 | Tarangire to Serengeti. Game drive on the way. Overnight in Serengeti.\n"
                      "Day 3 | Serengeti full day of exploring. Overnight in Serengeti.\n"
                      "Day 4 | Ngorongoro to Arusha. Crater game drive, then back to Arusha.",
+        "route": "Arusha > Tarangire > Karatu\nKaratu > Serengeti\nSerengeti\nSerengeti > Ngorongoro > Arusha",
         "facts": "Duration | 4 days\nParks | Tarangire, Serengeti, Ngorongoro\nStarts and ends | Arusha",
         "prices": {
             2: [(1575, 1260), (1935, 1550), (2835, 2270)],
@@ -91,6 +96,7 @@ PACKAGES = [
                      "Day 3 | Serengeti full day of game drives. Overnight in Serengeti.\n"
                      "Day 4 | Serengeti to Ngorongoro. Morning drive, then to Ngorongoro. Overnight in Karatu.\n"
                      "Day 5 | Ngorongoro to Arusha. Crater game drive, return to Arusha.",
+        "route": "Arusha > Tarangire > Karatu\nKaratu > Serengeti\nSerengeti\nSerengeti > Ngorongoro > Karatu\nKaratu > Ngorongoro > Arusha",
         "facts": "Duration | 5 days\nParks | Tarangire, Serengeti, Ngorongoro\nStarts and ends | Arusha",
         "prices": {
             2: [(1910, 1530), (2390, 1910), (3590, 2870)],
@@ -111,6 +117,7 @@ PACKAGES = [
                      "Day 3 | Serengeti full day of game drives. Overnight in Serengeti.\n"
                      "Day 4 | Serengeti to Ngorongoro. Morning drive, then to Ngorongoro. Overnight in Karatu.\n"
                      "Day 5 | Ngorongoro, Maasai village and Arusha. Crater and Maasai village, then drive back.",
+        "route": "Arusha > Tarangire > Karatu\nKaratu > Serengeti\nSerengeti\nSerengeti > Ngorongoro > Karatu\nKaratu > Ngorongoro > Maasai village > Arusha",
         "facts": "Duration | 5 days\nParks | Tarangire, Serengeti, Ngorongoro\nCulture | Maasai village\nStarts and ends | Arusha",
         "prices": {
             2: [(1970, 1575), (2450, 1960), (3650, 2920)],
@@ -122,20 +129,12 @@ PACKAGES = [
     },
 ]
 
-# Kundi la Safari: misimu na masharti ya malipo (kutoka brochure).
+# Kundi la Safari: kichwa na utangulizi. Misimu, malipo na masharti yako kwenye apps/guest/stories.py (STORIES["safari"]).
 SAFARI_CATEGORY = {
     "headline": "Northern Circuit Safaris",
     "description": "Serengeti, Ngorongoro and Tarangire. 100% private safaris with a local team, "
                    "in 3 levels of comfort, with clear prices for 2 to 6 people.",
-    "facts": "High season | 1 Jun – 31 Oct and 20 Dec – 10 Jan\n"
-             "Low season | 1 Mar – 31 May (about 20% lower)\n"
-             "Early bird | Book 6+ months ahead and pay the deposit: extra 5% off (high season)",
-    "faq": "How do I confirm my safari? | Pay a 30% deposit to confirm. The balance (70%) is due 30 days before the safari. "
-           "PayPal, Visa and Apple Pay are accepted.\n"
-           "What if I cancel? | 60 days or more before: 90% refund. 30 to 59 days: 50%. 15 to 29 days: 25%. "
-           "Less than 14 days: no refund.\n"
-           "What if you cancel? | You get a 100% refund or a free move to another date.\n"
-           "Are the safaris private? | Yes. Every safari is 100% private, you never join another group.",
+    
 }
 
 
@@ -155,9 +154,12 @@ def install_packages(category, Experience, PriceLevel, Price, with_images: bool 
     from apps.core.images import optimize_image_fields
 
     levels = [install_levels(PriceLevel)[name] for name, _, _ in LEVELS]
+    # Migration 0005 inaona model ya zamani isiyo na field ya route (inaongezwa na 0006).
+    has_route = any(f.name == "route" for f in Experience._meta.get_fields())
     created_count = 0
     for order, data in enumerate(PACKAGES, start=1):
         slug = slugify(data["name"])[:110]
+        extra = {"route": data.get("route", "")} if has_route else {}
         experience, created = Experience.objects.get_or_create(
             category=category, slug=slug,
             defaults={
@@ -165,6 +167,7 @@ def install_packages(category, Experience, PriceLevel, Price, with_images: bool 
                 "summary": data["summary"], "tagline": data["tagline"], "highlights": data["highlights"],
                 "itinerary": data["itinerary"], "included": INCLUDED, "facts": data["facts"],
                 "sort_order": order * 10, "image_credit": IMAGE_CREDIT,
+                **extra,
                 "price_from": min(Decimal(low) for row in data["prices"].values() for _, low in row),
             },
         )

@@ -12,6 +12,7 @@ urlpatterns = [
     # Kurasa za maelezo ya kila huduma (hazihesabu scan; Book bado inabeba Ref ya hoteli).
     path("h/<str:token>/<slug:category_slug>/", views.detail, name="detail-category"),
     path("h/<str:token>/<slug:category_slug>/<slug:experience_slug>/", views.detail, name="detail-experience"),
+    path("h/<str:token>/<slug:category_slug>/<slug:experience_slug>/route/", views.route, name="route"),
     path("go/<str:token>/", views.book, name="book-general"),
     path("go/<str:token>/<slug:category_slug>/", views.book, name="book-category"),
     path("go/<str:token>/<slug:category_slug>/<slug:experience_slug>/", views.book, name="book-experience"),

@@ -268,15 +268,15 @@ STORIES = {
             "Tanzania's Northern Circuit is the safari people dream about: the endless plains of the Serengeti, "
             "the wildlife-filled Ngorongoro Crater and the giant elephant herds of Tarangire.",
             "Every safari is 100% private, run by our own local team, with the same parks, the same guide and the "
-            "same 4x4 at every level. Only the lodge changes, so you choose the comfort that suits you: Kaa Explorer, "
-            "After Dark Classic or Crab Royal VIP.",
+            "same 4x4 at every level. Only the lodge changes, so you choose the comfort that suits you: Budget, "
+            "Middle or Luxury.",
         ],
         "highlights": [
             "100% private safari, no group joining",
             "Real price, no hidden costs",
             "Local team, direct operator",
             "Safari and Zanzibar in one company, with a free sunset cruise",
-            "Fast answers on WhatsApp, 24/7",
+            "Fast answers on WhatsApp, 24/7, in English, Deutsch, Español and Italiano",
             "Flexible and honest: tell us what you wish",
         ],
         "plan": [
@@ -288,13 +288,13 @@ STORIES = {
         "included": ["4x4 safari jeep", "Driver guide", "Accommodation", "All meals", "Drinking water", "Park fees"],
         "bring": ["Neutral-coloured clothing", "Binoculars and camera", "A warm layer for early mornings", "Passport for travel to Arusha"],
         "facts": [
-            ("High season", "1 Jun – 31 Oct and 20 Dec – 10 Jan"),
-            ("Low season", "1 Mar – 31 May (about 20% lower)"),
-            ("Early bird", "Book 6+ months ahead and pay the deposit: extra 5% off (high season)"),
+            ("High season", "1 Jun – 31 Oct and 20 Dec – 10 Jan: full price"),
+            ("Low season", "1 Mar – 31 May: 20% off"),
+            ("Early bird", "Book 6+ months ahead and pay the 30% deposit: extra 5% off (high season only, not combined with the low season discount)"),
         ],
         "faq": [
-            ("How do I confirm my safari?", "Pay a 30% deposit to confirm. The balance (70%) is due 30 days before the safari. PayPal, Visa and Apple Pay are accepted."),
-            ("What if I cancel?", "60 days or more before: 90% refund. 30 to 59 days: 50%. 15 to 29 days: 25%. Less than 14 days: no refund."),
+            ("How do I confirm my safari?", "Pay a 30% deposit to confirm. The balance (70%) is due 30 days before the safari; if you book less than 30 days ahead, you pay 100% at booking. PayPal, Visa, Mastercard, Apple Pay and bank transfer are accepted. You get your confirmation on WhatsApp and email within 24 hours."),
+            ("What if I cancel?", "60 days or more before: 90% refund (10% admin and lodge deposit kept). 30 to 59 days: 50%. 15 to 29 days: 25%. 14 days or less, or no show: no refund."),
             ("What if you cancel?", "You get a 100% refund or a free move to another date."),
             ("Are the safaris private?", "Yes. Every safari is 100% private, you never join another group."),
         ],

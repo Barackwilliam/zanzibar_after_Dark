@@ -50,6 +50,10 @@ class DeployCommandsTests(TestCase):
         self.assertEqual(safari.experiences.count(), 5)
         self.assertEqual(Price.objects.count(), 75)
         self.assertIn("30% deposit", safari.faq)
+        self.assertIn("no show: no refund", safari.faq)
+        self.assertEqual(safari.experiences.exclude(route="").count(), 5)  # njia za live route
+        from apps.catalog.models import PriceLevel
+        self.assertEqual(list(PriceLevel.objects.values_list("name", flat=True)), ["Budget", "Middle", "Luxury"])
         count = Category.objects.count()
         Category.objects.order_by("sort_order").first().delete()
         call_command("seed_demo", "--no-hotels", "--once", stdout=io.StringIO())

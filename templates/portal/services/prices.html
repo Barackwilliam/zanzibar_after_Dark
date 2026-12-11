@@ -12,7 +12,7 @@
 </div>
 
 {% if not form.levels %}
-<div class="card text-center"><p class="text-mute">Add an accommodation level first (for example Kaa Explorer).</p>
+<div class="card text-center"><p class="text-mute">Add an accommodation level first (for example Budget).</p>
   <a class="btn btn-primary mt-4" href="{% url 'portal:level-new' %}">{% include "portal/includes/icon.html" with name="plus" %}Add level</a></div>
 {% else %}
 <form method="post" class="card">

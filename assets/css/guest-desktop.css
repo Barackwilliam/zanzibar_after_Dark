@@ -3,6 +3,7 @@
  * Inacompiliwa na Tailwind (preflight tu) na kuwekwa inline.
  */
 @import "tailwindcss/preflight" layer(base);
+@import "./_route-map.css";
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
@@ -15,6 +16,13 @@
 }
 
 @layer components {
+  /* Ratiba ya kadi juu ya rangi nyeusi ya theme */
+  .pkg .rmap { background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.07); }
+  .pkg .tl { margin-top: 1rem; }
+  .pkg .tl b { color: #fff; }
+  .pkg .tl p { color: rgba(255,255,255,.62); }
+  .pkg .tl small { color: rgba(255,255,255,.8); }
+  .pkg .tl-d { color: #0B1426; background: var(--accent); }
   .icon { width: 1em; height: 1em; flex: none; }
   .serif, h1, h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: -.01em; }
 

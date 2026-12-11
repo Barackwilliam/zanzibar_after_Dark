@@ -55,19 +55,20 @@ Lengo: mfumo wa daraja la juu (premium), mobile-first, ukurasa wa mgeni ufunguke
 config/          # settings.py (zote kutoka env), urls.py, wsgi/asgi
 apps/core/       # SiteSettings (singleton), Theme, picha->WebP, kinga ya RLS ya Supabase, /healthz, ensure_admin
 apps/hotels/     # Hotel: qr_token (URL ya QR) + ref_code (ZAD-H001) visivyobadilika, asilimia ya gawio; migration 0002 = hoteli 2 za mfano (SAMPLE_HOTELS)
-apps/catalog/    # Category (huduma 8) + Experience (huduma ndogo; badge) + PriceLevel (ngazi 3 za malazi) + Price (bei kwa ngazi/watu, high/low); fields za DetailPage; migration 0003 maudhui, 0005 packages za safari
+apps/catalog/    # Category (huduma 8) + Experience (huduma ndogo; badge, route) + PriceLevel (ngazi 3 za malazi) + Price (bei kwa ngazi/watu, high/low); fields za DetailPage; migration 0003 maudhui, 0005 packages za safari
 apps/catalog/packages.py # packages 5 za Northern Circuit (brochure ya mteja): ngazi, bei, ratiba; inatumiwa na migration 0005 na seed_demo
 apps/analytics/  # ScanEvent, BookClick (visitor_hash ya kila siku, is_bot)
 apps/bookings/   # Booking iliyothibitishwa + gawio (asilimia inanakiliwa wakati wa kuhifadhi)
 apps/guest/      # kurasa za wageni: / (bila hoteli), /h/<token> (scan), /h/<token>/<kundi>/[<huduma>/] (maelezo), /go/<token>/<kundi>/<huduma>/ (click -> WhatsApp)
+apps/guest/routes.py  # live route: maeneo (lon/lat), njia ya kila siku, km za makadirio, link za Google Maps
 apps/guest/stories.py # maudhui ya MWANZO ya kurasa za huduma (seed/migration), kusoma fields (story_for) + mwongozo wa kisiwa, kwa nini sisi, FAQ za landing
 apps/catalog/management/commands/seed_demo.py  # maudhui ya mwanzo (huduma 8 za mteja) + hoteli 3 za mfano
 apps/catalog/demo_images/  # picha za mfano (Unsplash, leseni huru) mpaka mteja atume zake
 apps/portal/     # portal ya mteja (/portal/): views.py, forms.py, stats.py (takwimu), charts.py, qr.py (QR, poster ya ukutani A4 + kadi ya meza A6), exports.py (Excel), pdf.py (ripoti PDF bila library), auth.py (login yenye lockout)
 templates/portal/ # kurasa za portal; templates/django/forms/ = widgets zilizobadilishwa (picha)
 static/js/portal.js # hover ya chart, copy link, preview ya theme, kuona password, Caps Lock (vanilla JS)
-templates/guest/ # base.html + page_app.html (simu/tablet) + page_desktop.html (kompyuta) + detail.html (ukurasa wa huduma, responsive) + includes/book_form.html (fomu ya WhatsApp ya package); templates/icons/ = SVG za inline
-assets/css/      # chanzo cha Tailwind (guest-app.css, guest-desktop.css, guest-detail.css, portal.css)
+templates/guest/ # base.html + page_app.html (simu/tablet) + page_desktop.html (kompyuta) + detail.html (ukurasa wa huduma, responsive) + route.html (ramani ya live route) + includes/ (book_form, tz_map = ramani ya msingi ya SVG, route_card, day_list); templates/icons/ = SVG za inline
+assets/css/      # chanzo cha Tailwind (guest-app/desktop/detail/route.css, portal.css; _route-map.css inaingizwa kwenye 3 za kwanza)
 static/          # CSS iliyocompiliwa (static/css/, iko kwenye git), fonts (Outfit, Instrument Serif, Plus Jakarta Sans; OFL), brand/ (logo, icons)
 package.json     # Tailwind CLI tu (dev). Production haihitaji Node.
 .env.example     # orodha ya env vars; nakili kuwa .env
@@ -149,8 +150,11 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - Django 5.2 LTS badala ya 6.x, kwa sababu ina support ndefu (hadi 2028) kwa mfumo utakaokabidhiwa mteja.
 - Mgeni akiscan anaona PACKAGES kwanza (safari 5 zenye picha, siku, muhtasari, "From $X per person", Book ya WhatsApp), kisha huduma 8 za zamani chini, kwa sababu mteja amebadilisha mpango (brochure ya Northern Circuit). Package = Experience yenye bei; kundi ambalo huduma zake zote ni packages halirudiwi chini.
 - Bei ziko kwenye database (PriceLevel + Price: ngazi x watu, high/low season) na zinaonekana kwa mgeni (majedwali kwenye ukurasa wa package); mteja anazihariri kama gridi kwenye portal (Services > Edit prices) na ngazi kwenye "Accommodation levels". Kwa sababu mteja aliomba bei zionekane.
+- Kadi za packages ni "Day by day": picha yenye jina, kisanduku cha ramani ndogo + "View live route", ratiba ya siku (kichwa, maelezo, Night) kutoka `itinerary`, From + Book. Mmiliki alichagua design hii kati ya 6.
+- Live route (`/h/<token>/<kundi>/<huduma>/route/`): ramani ya SVG iliyochorwa (sio Google/GPS), njia inajichora kwa CSS, gari linaendesha kwa SVG animateMotion, kuchagua siku = radio + :checked; hakuna JS wala huduma ya nje, kwa sababu ya lengo la <1s. Google Maps inafunguka kwa kubonyeza tu (siku moja au safari nzima). Njia inaandikwa na mteja kwenye `Experience.route` (mstari kwa siku, "Arusha > Tarangire > Karatu"); km ni makadirio (mstari ulionyooka x1.3).
+- Ngazi zinaitwa Budget / Middle / Luxury (brochure mpya); bei zimethibitishwa na mteja na zinaonekana kwa mgeni (Flow V3 ilisema "no prices", mmiliki ameamua bei zionekane).
 - Booking ya package: fomu ya GET (ngazi, watu, tarehe) kwenda /go/; server inathibitisha na kuongeza mistari Level/People/Start date kwenye ujumbe wa WhatsApp. Hakuna JS.
-- Migration 0005 inaweka ngazi + packages kwenye DB iliyopo na inabadilisha maandishi ya Safari tu kama bado ni ya seed ya zamani (haiharibu ya mteja).
+- Migrations 0005/0006 zinaweka packages, njia, majina mapya ya ngazi, ratiba na masharti kwenye DB iliyopo, lakini zinabadilisha maandishi tu kama bado ni ya seed ya zamani (haziharibu ya mteja).
 - Picha za packages ni za muda (vipande vya picha za ndani), kwa sababu utafutaji wa Unsplash ulizuiwa; zibadilishwe na za mteja.
 - Picha: za mteja kwanza (hero, excursions zote 8, kundi la Excursions, Place to Eat; `CLIENT_PHOTOS` kwenye seed), zilizobaki (Safari, Mountain Climbing, Bus Tickets, Culture Tourism, Transfers, Curio Shops) ni Unsplash/Pexels (leseni huru) hadi mteja atume zake.
 - Hoteli zote zinaanza na theme moja, lakini kila hoteli inaweza kupewa theme yake baadaye.
@@ -165,15 +169,13 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 
 ## ✅ Hali ilivyo sasa
 Imekamilika:
+- Day by day + live route kwa safari 5 (simu, kompyuta, ukurasa wa maelezo, ukurasa wa ramani; imekaguliwa kwa screenshots). Masharti mapya ya brochure (misimu, malipo, cancellation) yameingia.
 - Packages za safari (5, ngazi 3, bei 75 kutoka brochure) juu ya landing; ukurasa wa package wenye majedwali ya bei, masharti (deposit 30%, cancellation) na fomu ya WhatsApp; gridi ya bei kwenye portal. Imekaguliwa kwa screenshots (simu + kompyuta).
-- Mahitaji, invoice, majibu ya maswali 12 na voice note ya mteja yamechambuliwa; stack imeamuliwa.
 - Design ya ukurasa wa mgeni: Safari App (simu/tablet) + hero ya skrini nzima (kompyuta), picha za mteja; imekaguliwa kwa screenshots (iPhone, laptop 1366). Production mode: simu Slow 4G FCP 0.37s, LCP 0.86s; uzito ~924KB simu (duara za makundi zinatumia picha 720px).
 - Maandalizi ya Render free: render.yaml, settings za Render, IP kutoka True-Client-IP, /healthz bila HTTPS redirect, `ensure_admin` + `seed_demo --once` (zote na tests); imejaribiwa kwa gunicorn production mode. docs/DEPLOY.md sehemu R (VPS ni mbadala).
-- Portal kamili (design mpya ya premium, simu kwanza): dashboard (salamu, vitufe vya haraka, KPIs, chart, hoteli bora, huduma zinazoombwa), hoteli + QR (SVG/PNG, poster A4 + kadi A6 kwa PDF, ZIP ya zote), huduma, muonekano (themes + preview), bookings + gawio, ripoti ya mwezi (PDF + Excel), taarifa ya PDF ya kila hoteli, Excel ya shughuli ghafi, kubadilisha password. Kurasa zote 11 zimekaguliwa kwenye iPhone (hakuna kupanuka nje ya skrini). Tests 51 kwa jumla.
-- Hoteli 2 za mfano (ZAD-H001, ZAD-H002) zinaundwa kwenye deploy kwa migration (mara moja tu).
+- Portal kamili (design mpya ya premium, simu kwanza): dashboard (salamu, vitufe vya haraka, KPIs, chart, hoteli bora, huduma zinazoombwa), hoteli + QR (SVG/PNG, poster A4 + kadi A6 kwa PDF, ZIP ya zote), huduma, muonekano (themes + preview), bookings + gawio, ripoti ya mwezi (PDF + Excel), taarifa ya PDF ya kila hoteli, Excel ya shughuli ghafi, kubadilisha password. Kurasa zote 11 zimekaguliwa kwenye iPhone (hakuna kupanuka nje ya skrini). Tests 55 kwa jumla.
 - Mteja anahariri maelezo ya kila ukurasa wa huduma kwenye portal (fields mpya + migration iliyojaza maudhui ya mwanzo).
 - Landing pages zimejazwa: safari maarufu (spotlight), mwongozo wa kisiwa, kwa nini sisi, FAQ; kurasa za maelezo za huduma zote 16 (simu + kompyuta, zimekaguliwa kwa screenshots, hakuna kupanuka nje ya skrini).
-- Ukurasa wa mgeni + kurekodi scan/click + redirect ya WhatsApp yenye `Ref`; seed ya huduma 8.
 - Models + migrations (core, hotels, catalog, analytics, bookings), tests za codes, gawio, picha na kinga ya RLS (imejaribiwa kwa roles za anon/authenticated).
 - Scaffold ya Django: settings kutoka env, Supabase DB (pamoja na pooler) na Storage, WhiteNoise, security headers, `/healthz` + tests. Imethibitishwa: tests, `check --deploy`, gunicorn.
 
@@ -187,9 +189,11 @@ Inaendelea:
 1. Kufungua project ya Supabase (eu-central-1) na Blueprint ya Render kutoka branch `main`, kwa docs/DEPLOY.md (sehemu R); kisha kufuta ADMIN_PASSWORD na kuweka pinger ya /healthz.
    Baada ya deploy: thibitisha True-Client-IP inafika (wageni wawili tofauti = hash mbili).
 2. Kusajili domain zanzibarafterdark.com na kuweka PUBLIC_BASE_URL KABLA ya kuchapisha QR.
-3. Kutoka kwa mteja: picha halisi za safari 5 (za sasa ni za muda), athibitishe bei/ratiba kwenye portal; orodha ya hoteli 20 (jina, eneo, asilimia ya gawio), picha halisi zilizobaki (kama files, upande mrefu >=1600px; za sasa nyingi ni 570-900px tu, hasa Prison Island), bei (hiari) na maoni halisi ya wateja.
-4. Mteja apitie maneno ya kurasa za huduma kwenye portal (Services > huduma > Guest detail page), hasa "Usually included".
-5. Kupunguza uzito wa simu: picha ndogo (thumbnail ~200px) kwa duara/orodha; inahitaji field mpya kwenye Category (ruhusa ya schema kwanza).
-6. Hiari (haijaamuliwa kama ni ya ziada): link ya siri ya ripoti kwa kila hoteli.
+3. Kilimanjaro: njia 4 (Marangu 5, Machame 6, Lemosho 7, Rongai 7) zenye ratiba, tips/crew, malipo kwa hatua 3 ($300 deposit) na ramani ya mlima (camps + urefu; mmiliki amekubali). Bei za Kili hazijatumwa (mfano mmoja tu: Lemosho watu 2 $1,905): zinahitajika kutoka kwa mteja.
+   Flow V3 ya mteja (programs 8 juu, ukurasa wa excursions 20, fomu yenye hoteli/chumba, lugha 5, USD/EUR, malipo ya kadi, CRM) haijaamuliwa: muulize mmiliki kipi kifanyike.
+4. Kutoka kwa mteja: picha halisi za safari 5 (za sasa ni za muda), athibitishe bei/ratiba kwenye portal; orodha ya hoteli 20 (jina, eneo, asilimia ya gawio), picha halisi zilizobaki (kama files, upande mrefu >=1600px; za sasa nyingi ni 570-900px tu, hasa Prison Island), bei (hiari) na maoni halisi ya wateja.
+5. Mteja apitie maneno ya kurasa za huduma kwenye portal (Services > huduma > Guest detail page), hasa "Usually included".
+6. Kupunguza uzito wa simu: picha ndogo (thumbnail ~200px) kwa duara/orodha; inahitaji field mpya kwenye Category (ruhusa ya schema kwanza).
+7. Hiari (haijaamuliwa kama ni ya ziada): link ya siri ya ripoti kwa kila hoteli.
 
 Ilisasishwa mwisho: 2026-12-11

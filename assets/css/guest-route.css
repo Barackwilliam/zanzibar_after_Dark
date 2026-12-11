@@ -1,0 +1,75 @@
+/*
+ * Ukurasa wa "live route" (simu kwanza; kompyuta = ramani kushoto, maelezo kulia). Inawekwa inline.
+ * Kuchagua siku = radio + :checked; sheria za kila siku zinatengenezwa na template (route.html).
+ */
+@import "tailwindcss/preflight" layer(base);
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: #0E1A30; color: #0B1426; font-family: "Jakarta", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid #22C4F0; outline-offset: 3px; border-radius: .5rem; }
+}
+
+@layer components {
+  .icon { width: 1em; height: 1em; flex: none; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .rp { position: relative; min-height: 100svh; }
+  .rp-map { position: sticky; top: 0; height: 58svh; min-height: 22rem; background: #0E1A30; }
+  .rp-map svg { display: block; width: 100%; height: 100%; }
+  .seg, .seg-h { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .seg { stroke: #3C5A7A; stroke-width: 3; transition: stroke .3s; }
+  .seg-h { stroke: #22C4F0; stroke-width: 12; opacity: 0; transition: opacity .3s; }
+  .dot { fill: #0B1426; stroke: #22C4F0; stroke-width: 2.5; }
+  .pulse { fill: #22C4F0; opacity: .45; transform-box: fill-box; transform-origin: center; animation: pulse 2.2s ease-out infinite; }
+  .lbl { font-family: "Jakarta", ui-sans-serif, system-ui, sans-serif; font-size: 11.5px; font-weight: 800; fill: #fff; paint-order: stroke; stroke: #0E1A30; stroke-width: 3px; }
+  .jeep { display: none; }
+
+  .rp-top { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: .6rem; padding: calc(.8rem + env(safe-area-inset-top)) 1rem .8rem; }
+  .rp-back { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; border-radius: 50%; color: #fff;
+    background: rgba(11,20,38,.72); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .rp-back .icon { width: 1.1rem; height: 1.1rem; }
+  .rp-title { min-width: 0; flex: 1; padding: .4rem .8rem; border-radius: 1rem; color: #fff; background: rgba(11,20,38,.72); border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .rp-title small { display: flex; align-items: center; gap: .4rem; font-size: .62rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #22C4F0; }
+  .rp-title i { width: .45rem; height: .45rem; border-radius: 50%; background: #22C4F0; animation: blink 1.6s ease-in-out infinite; }
+  .rp-title h1 { overflow: hidden; font-size: .88rem; font-weight: 700; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }
+
+  .rp-sheet { position: relative; z-index: 1; display: flex; flex-direction: column; gap: .9rem; margin-top: -1.6rem; padding: .9rem 1.1rem calc(1.4rem + env(safe-area-inset-bottom));
+    border-radius: 1.6rem 1.6rem 0 0; background: #fff; box-shadow: 0 -12px 30px rgba(0,0,0,.25); }
+  .rp-sheet::before { content: ""; align-self: center; width: 2.5rem; height: .25rem; border-radius: 1rem; background: #D5DBE4; }
+  .rp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; text-align: center; }
+  .rp-stats div { padding: .55rem .3rem; border-radius: .8rem; background: #F4F6F9; }
+  .rp-stats b { display: block; font-size: 1.02rem; font-weight: 800; }
+  .rp-stats span { display: block; font-size: .68rem; color: #4A5568; }
+  .rp-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.6rem, 1fr)); gap: .4rem; }
+  .rp-tabs label { display: grid; place-items: center; min-height: 2.75rem; border-radius: .8rem; border: 1px solid #D5DBE4; font-size: .8rem; font-weight: 700; cursor: pointer;
+    transition: background .2s, color .2s; }
+  .rp-day { display: none; min-height: 7.5rem; animation: rise .4s ease-out both; }
+  .rp-places { font-size: .76rem; font-weight: 700; color: #0A6F8F; }
+  .rp-day h2 { margin-top: .15rem; font-size: 1.15rem; font-weight: 800; line-height: 1.25; }
+  .rp-text { margin-top: .3rem; font-size: .86rem; line-height: 1.5; color: #4A5568; }
+  .rp-meta { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin-top: .5rem; font-size: .76rem; font-weight: 600; }
+  .rp-meta a { color: #0A6F8F; text-decoration: underline; text-underline-offset: 2px; }
+  .rp-actions { display: flex; gap: .5rem; }
+  .rp-actions a { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 3rem; border-radius: 99px; font-size: .86rem; font-weight: 700; }
+  .rp-actions .icon { width: 1.05rem; height: 1.05rem; }
+  .rp-gm { flex: 1; border: 1px solid #0B1426; }
+  .rp-book { flex: 1.35; color: #fff; background: #0E7A43; }
+  .rp-note { font-size: .7rem; line-height: 1.45; color: #667085; }
+
+  @media (min-width: 56rem) {
+    .rp { display: grid; grid-template-columns: minmax(0, 1fr) 26rem; height: 100vh; overflow: hidden; }
+    .rp-map { position: relative; height: 100vh; }
+    .rp-top { right: 26rem; padding: 1.2rem 1.4rem; }
+    .rp-top .rp-title { flex: 0 1 26rem; }
+    .rp-sheet { margin: 0; height: 100vh; overflow-y: auto; border-radius: 0; padding: 1.6rem 1.6rem 1.4rem; justify-content: center; box-shadow: none; }
+    .rp-sheet::before { display: none; }
+  }
+
+  @keyframes rt-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes pulse { 0% { transform: scale(.9); opacity: .5; } 100% { transform: scale(2.2); opacity: 0; } }
+  @keyframes blink { 50% { opacity: .3; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .pulse, .rp-title i, .rp-day, .seg { animation: none !important; } .jeep animateMotion { display: none; } }
+}

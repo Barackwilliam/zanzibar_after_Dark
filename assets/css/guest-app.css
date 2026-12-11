@@ -3,6 +3,7 @@
  * Inacompiliwa na Tailwind (preflight tu) na kuwekwa inline. Rangi kuu zinatoka kwenye theme.
  */
 @import "tailwindcss/preflight" layer(base);
+@import "./_route-map.css";
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }

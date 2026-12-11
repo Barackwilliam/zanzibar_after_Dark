@@ -13,6 +13,7 @@
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("{% static 'fonts/instrument-serif-latin-italic.woff2' %}") format("woff2")}{% endblock %}
 
 {% block body %}
+{% if packages %}{% include "guest/includes/tz_map.html" %}{% endif %}
 <header class="nav">
   <a class="brand" href="#top"><img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'brand/logo-128.webp' %}{% endif %}" width="40" height="40" alt="">{{ site.brand_name }}</a>
   <nav aria-label="Sections">
@@ -60,18 +61,17 @@
   <div class="pkgs">
     {% for p in packages %}
     <article class="pkg">
-      <a class="pkg-im" href="{% url 'guest:detail-experience' token p.category_slug p.slug %}" tabindex="-1" aria-hidden="true">
+      <a class="pkg-im dd-im" href="{% url 'guest:detail-experience' token p.category_slug p.slug %}">
         {% if p.image %}<img src="{{ p.image_small.url }}" alt="" loading="lazy" decoding="async">{% endif %}
-        {% if p.duration %}<span class="tag">{% include "icons/clock.svg" %}{{ p.duration }}</span>{% endif %}
         {% if p.badge %}<span class="ribbon">{{ p.badge }}</span>{% endif %}
+        <span class="dd-cap"><small>Safari {{ forloop.counter|pad2 }}{% if p.duration %} · {{ p.duration }}{% endif %} · Private 4x4</small><h3>{{ p.name }}</h3></span>
       </a>
       <div class="pkg-tx">
-        <p class="pkg-n">Safari {{ forloop.counter|pad2 }}</p>
-        <h3><a href="{% url 'guest:detail-experience' token p.category_slug p.slug %}">{{ p.name }}</a></h3>
-        {% if p.highlight_list %}<ul class="pkg-hl">{% for h in p.highlight_list %}<li>{% include "icons/check.svg" %}{{ h }}</li>{% endfor %}</ul>{% endif %}
+        {% if p.route_map %}{% include "guest/includes/route_card.html" %}{% endif %}
+        {% if p.days %}{% include "guest/includes/day_list.html" %}{% endif %}
         <div class="pkg-foot">
           <p class="from"><small>From</small><b>{{ p.table.from|money:p.table.currency }}</b><small>per person</small></p>
-          <a class="pkg-more" href="{% url 'guest:detail-experience' token p.category_slug p.slug %}">Prices &amp; itinerary</a>
+          <a class="pkg-more" href="{% url 'guest:detail-experience' token p.category_slug p.slug %}">Prices &amp; booking</a>
         </div>
       </div>
     </article>

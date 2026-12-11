@@ -21,6 +21,7 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("{% static 'fonts/instrument-serif-latin-italic.woff2' %}") format("woff2")}{% endblock %}
 
 {% block body %}
+{% if experience.route_map %}{% include "guest/includes/tz_map.html" %}{% endif %}
 <header class="top">
   <a class="back" href="{{ back_url }}"><span class="flip">{% include "icons/arrow.svg" %}</span><span>All experiences</span></a>
   <a class="brand" href="{{ landing_url }}"><img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'brand/logo-128.webp' %}{% endif %}" width="34" height="34" alt="">{{ site.brand_name }}</a>
@@ -131,6 +132,7 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
       <ol class="plan">
         {% for when, what in story.plan %}<li><span class="dot">{{ forloop.counter }}</span><div>{% if when %}<b>{{ when }}</b>{% endif %}<p>{{ what }}</p></div></li>{% endfor %}
       </ol>
+      {% if experience.route_map %}<div class="plan-map">{% include "guest/includes/route_card.html" with p=experience %}</div>{% endif %}
     </section>
     {% endif %}
 
