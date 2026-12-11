@@ -1,10 +1,11 @@
 """
-Ramani ya "live route" ya safari: njia ya kila siku juu ya ramani ya SVG iliyochorwa (Northern Tanzania).
+Ramani ya "live route" ya safari: njia ya kila siku juu ya ramani halisi ya miinuko (Northern Tanzania).
 
 Mteja anaandika njia kwenye field `Experience.route`: mstari mmoja kwa siku, maeneo yanatenganishwa na ">"
 (mfano "Arusha > Tarangire > Karatu"). Siku yenye eneo moja tu (mfano "Serengeti") ni siku nzima ndani ya
-eneo hilo: inachorwa kama kitanzi. Majina yasiyojulikana yanarukwa. Hakuna JS wala huduma ya nje: ramani
-ni SVG ya server na animation ni CSS tu; Google Maps inafunguka tu mgeni akibonyeza kitufe chake.
+eneo hilo: inachorwa kama kitanzi. Majina yasiyojulikana yanarukwa. Hakuna JS wala huduma ya nje: msingi ni
+picha ya WebP (static/maps/tz-relief.webp), njia ni SVG, alama na majina ni HTML (ukubwa sawa simu na kompyuta)
+kwa asilimia ya fremu; animation ni CSS tu. Google Maps inafunguka tu mgeni akibonyeza kitufe chake.
 """
 
 import math
@@ -27,6 +28,12 @@ PLACES = {
     "mto wa mbu": (35.85, -3.36, "Mto wa Mbu", "Mto wa Mbu, Tanzania"),
 }
 PARKS = {"tarangire": "Tarangire", "serengeti": "Serengeti", "ngorongoro": "Ngorongoro", "manyara": "Lake Manyara"}
+# Majina ya maeneo makubwa (katikati ya maandishi, kwa vipimo vya viewBox ya msingi).
+REGIONS = [("Serengeti", 62, 40), ("Ngorongoro highlands", 196, 182), ("Lake Eyasi", 92, 378), ("Lake Manyara", 262, 318),
+           ("Lake Natron", 292, 50), ("Tarangire", 252, 436), ("Mt Meru", 352, 240), ("Kilimanjaro", 442, 262)]
+KM_PER_UNIT_X = (EAST - WEST) * 111.32 * math.cos(math.radians(3.1)) / WIDTH
+# Upana wa makadirio wa fremu ya ramani (px) simu / kompyuta: gari la SVG linapimwa kwa hizi ili libaki ~ukubwa mmoja.
+FRAME_PX_PHONE, FRAME_PX_DESKTOP = 340, 800
 ALIASES = {
     "ngorongoro crater": "ngorongoro",
     "crater": "ngorongoro",
@@ -75,6 +82,11 @@ def _segment(points: list[tuple[float, float]]) -> str:
         cx, cy = mx - dy * 0.18, my + dx * 0.18
         d += f" Q{round(cx, 1)} {round(cy, 1)} {x2} {y2}"
     return d
+
+
+def _deg(value: float, pos: str, neg: str) -> str:
+    whole, half = divmod(round(abs(value) * 2), 2)
+    return f"{whole}°{'30′' if half else ''}{pos if value >= 0 else neg}"
 
 
 def maps_url(keys: list[str]) -> str:
@@ -161,13 +173,43 @@ def route_for(experience, plan=None) -> dict | None:
     side = max(right - left, bottom - top, 160)
     cx, cy = (left + right) / 2, (top + bottom) / 2
     mini_box = f"{round(cx - side / 2)} {round(cy - side / 2)} {round(side)} {round(side)}"
-    # Ramani kubwa (preserveAspectRatio slice): mraba unaobaki na njia nzima kwenye simu (wima, ~0.8)
-    # na kompyuta (mlalo, ~1.15); juu kuna nafasi ya kichwa kinachoelea. Haitoki nje ya picha ya ramani.
-    rw, rh = max(xs) - min(xs) + 90, max(ys) - min(ys) + 150
-    big = min(max(rw / 0.8, rh * 1.15, 300), 600)
+    # Ramani kubwa: mraba (fremu ni mraba pia, kwa hiyo hakuna kinachokatwa) unaozunguka njia nzima, ndani ya picha ya miinuko.
+    big = min(max(max(xs) - min(xs) + 120, max(ys) - min(ys) + 150, 260), 600)
     bx = min(max((min(xs) + max(xs)) / 2 - big / 2, -150), 540 - big)
-    by = min(max((min(ys) + max(ys)) / 2 - 30 - big / 2, -90), 520 - big)
-    view_box = f"{round(bx)} {round(by)} {round(big)} {round(big)}"
+    by = min(max((min(ys) + max(ys)) / 2 - 22 - big / 2, -90), 520 - big)
+
+    def pct(x, y):
+        return round((x - bx) / big * 100, 2), round((y - by) / big * 100, 2)
+
+    for st in stops:
+        st["px"], st["py"] = pct(st["x"], st["y"])
+        st["side"] = {"start": "r", "end": "l", "middle": "b"}[st["anchor"]]
+        st["days"] = [d["n"] for d in days if any(PLACES[k][2] == st["label"] for k in d["keys"])]
+    regions = []
+    for name, x, y in REGIONS:
+        px, py = pct(x, y)
+        if 8 < px < 92 and 6 < py < 94:
+            regions.append({"name": name, "px": px, "py": py})
+    # Gridi ya lon/lat kila nusu digrii (mistari kwenye SVG, namba pembeni ya fremu).
+    grid = []
+    lon = math.ceil((WEST + bx / WIDTH * (EAST - WEST)) * 2) / 2
+    while (x := (lon - WEST) / (EAST - WEST) * WIDTH) < bx + big:
+        if bx + big * 0.06 < x < bx + big * 0.94:
+            grid.append({"axis": "x", "v": round(x, 1), "pct": pct(x, by)[0], "label": _deg(lon, "E", "W")})
+        lon += 0.5
+    lat = math.floor((NORTH - by / HEIGHT * (NORTH - SOUTH)) * 2) / 2
+    while (y := (NORTH - lat) / (NORTH - SOUTH) * HEIGHT) < by + big:
+        if by + big * 0.06 < y < by + big * 0.94:
+            grid.append({"axis": "y", "v": round(y, 1), "pct": pct(bx, y)[1], "label": _deg(lat, "N", "S")})
+        lat -= 0.5
+    # Kipimo: umbali "mzuri" unaochukua ~1/4 ya upana.
+    scale_km = min((25, 50, 100, 200), key=lambda km: abs(km / KM_PER_UNIT_X / big - 0.24))
+    frame = {
+        "box": f"{round(bx)} {round(by)} {round(big)} {round(big)}",
+        "x": round(bx), "y": round(by), "x2": round(bx + big), "y2": round(by + big),
+        "scale_km": scale_km, "scale_pct": round(scale_km / KM_PER_UNIT_X / big * 100, 2),
+        "jeep_phone": round(big / FRAME_PX_PHONE, 3), "jeep_desktop": round(big / FRAME_PX_DESKTOP, 3),
+    }
     return {
         "days": days,
         "stops": stops,
@@ -175,7 +217,9 @@ def route_for(experience, plan=None) -> dict | None:
         "km": int(round(total / 50.0) * 50) if total >= 50 else total,
         "maps_url": maps_url([k for k in all_keys]),
         "mini_box": mini_box,
-        "view_box": view_box,
+        "frame": frame,
+        "regions": regions,
+        "grid": grid,
         "nights": max(len(days) - 1, 0),
         "parks": [PARKS[k] for k in dict.fromkeys(all_keys) if k in PARKS],
     }

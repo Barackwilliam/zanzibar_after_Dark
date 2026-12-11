@@ -41,16 +41,16 @@ class GuestViewTests(TestCase):
         self.assertEqual((scan.hotel, scan.device, scan.is_bot), (self.hotel, "mobile", False))
 
     @override_settings(DEBUG=False)
-    def test_phone_gets_app_layout_and_desktop_gets_desktop(self):
+    def test_scan_page_is_cards_only_on_phone_and_desktop(self):
         url = f"/h/{self.hotel.qr_token}"
-        phone, desktop = self.get(url), self.get(url, ua=DESKTOP_UA)
-        self.assertContains(phone, 'class="bar"')
-        self.assertNotContains(phone, 'class="cats"')
-        self.assertContains(desktop, 'class="cats"')
-        self.assertContains(desktop, "Safari Blue Paradise")
-        self.assertIn("User-Agent", phone["Vary"])
-        # cache ni tofauti kwa kila layout: simu ya pili bado inapata app
-        self.assertContains(self.get(url), 'class="bar"')
+        for ua in (PHONE_UA, DESKTOP_UA):
+            r = self.get(url, ua=ua)
+            self.assertContains(r, 'class="pkg svc"')  # kadi za huduma
+            self.assertContains(r, "Safari Blue Paradise")
+            self.assertContains(r, "More services")
+            for marketing in ("Know the island", 'class="hero"', "Signature experience"):
+                self.assertNotContains(r, marketing)  # hakuna sehemu za matangazo
+        self.assertContains(self.get(url), f'href="/go/{self.hotel.qr_token}/zanzibar-excursions/safari-blue-paradise/"')
 
     def test_landing_cards_open_detail_pages(self):
         token = self.hotel.qr_token
@@ -58,7 +58,7 @@ class GuestViewTests(TestCase):
             response = self.get(f"/h/{token}", ua=ua)
             self.assertContains(response, f'href="/h/{token}/zanzibar-excursions/safari-blue-paradise/"')
             self.assertContains(response, f'href="/h/{token}/transfers/"')
-            self.assertContains(response, "Know the island")
+            self.assertContains(response, 'id="transfers"')  # kitufe cha kundi kinaruka kwenye kadi yake
 
     @override_settings(DEBUG=False)
     def test_experience_detail_page_is_rich_and_books_with_hotel_ref(self):
@@ -117,10 +117,10 @@ class GuestViewTests(TestCase):
             self.assertContains(r, "$665")  # bei ya chini kabisa
             self.assertContains(r, "Best seller")
             self.assertContains(r, f'href="/h/{token}/safari/serengeti-ngorongoro/"')
-            self.assertContains(r, "Budget")
             html = r.content.decode()
             self.assertLess(html.index("Northern Circuit Safaris"), html.index("Safari Blue Paradise"))  # packages juu
-        self.assertContains(self.get(f"/h/{token}"), f'href="/go/{token}/safari/serengeti-ngorongoro/"')
+        # kadi ya package inafungua ukurasa wake (bei + fomu ya WhatsApp), kama kwenye design ya mteja
+        self.assertContains(self.get(f"/h/{token}/safari/serengeti-ngorongoro/"), f'action="/go/{token}/safari/serengeti-ngorongoro/"')
 
     def test_package_page_has_price_tables_terms_and_booking_form(self):
         safari, pkg, royal = self.make_package()

@@ -1,64 +1,82 @@
 {% extends "guest/base.html" %}
 {% load static guest_tags %}
 {% comment %}
-"Live route": ramani ya safari siku kwa siku. Hakuna JS: kuchagua siku ni radio + CSS (:checked), njia
-inajichora kwa CSS na gari linaendesha kwa SVG <animateMotion>. Google Maps inafunguka tu kwa kubonyeza.
+"Live route": ramani ya safari ndani ya fremu (kama atlas). Hakuna JS: kuchagua siku ni radio + CSS (:checked),
+njia inajichora kwa CSS na gari linaendesha kwa SVG <animateMotion>. Alama na majina ni HTML kwa asilimia ya fremu
+(ukubwa sawa simu na kompyuta); --u = vipimo vya SVG kwa px 1 (simu / kompyuta). Google Maps inafunguka kwa kubonyeza tu.
 {% endcomment %}
 
 {% block title %}Route · {{ experience.name }} · {{ site.brand_name }}{% endblock %}
 {% block description %}{{ experience.name }}: the route day by day.{% endblock %}
-{% block theme_color %}#EFE6CC{% endblock %}
-{% block preload %}<link rel="preload" href="{% static 'fonts/plus-jakarta-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>{% endblock %}
+{% block theme_color %}#F4EEDF{% endblock %}
+{% block preload %}<link rel="preload" href="{% static 'fonts/plus-jakarta-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'fonts/instrument-serif-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'maps/tz-relief.webp' %}" as="image" fetchpriority="high">{% endblock %}
 {% block fonts %}@font-face{font-family:"Jakarta";font-style:normal;font-weight:200 800;font-display:swap;src:url("{% static 'fonts/plus-jakarta-sans-latin.woff2' %}") format("woff2")}
-{% for d in route.days %}#d{{ d.n }}:checked~.rp-map .s{{ d.n }}{stroke:#0B1426;stroke-width:var(--sel-w,4.2);opacity:1;stroke-dasharray:1;animation:rt-draw 1.6s ease-out both}#d{{ d.n }}:checked~.rp-map .h{{ d.n }}{opacity:.95}#d{{ d.n }}:checked~.rp-map .j{{ d.n }},#d{{ d.n }}:checked~.rp-sheet .p{{ d.n }}{display:block}#d{{ d.n }}:checked~.rp-sheet label[for=d{{ d.n }}]{background:#0B1426;border-color:#0B1426;color:#fff}#d{{ d.n }}:focus-visible~.rp-sheet label[for=d{{ d.n }}]{outline:2px solid #22C4F0;outline-offset:2px}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url("{% static 'fonts/instrument-serif-latin.woff2' %}") format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("{% static 'fonts/instrument-serif-latin-italic.woff2' %}") format("woff2")}
+{% for d in route.days %}#d{{ d.n }}:checked~.rp-map .s{{ d.n }}{opacity:1;animation:rt-draw 1.8s ease-out both}#d{{ d.n }}:checked~.rp-map .h{{ d.n }}{opacity:1}#d{{ d.n }}:checked~.rp-map .j{{ d.n }},#d{{ d.n }}:checked~.rp-side .p{{ d.n }}{display:block}#d{{ d.n }}:checked~.rp-map .on{{ d.n }}{opacity:1;z-index:2}#d{{ d.n }}:checked~.rp-map .on{{ d.n }} i{background:#0B1426;box-shadow:0 0 0 3px #fff,0 0 0 7px rgba(201,162,78,.45)}#d{{ d.n }}:checked~.rp-map .on{{ d.n }} b{color:#fff;background:#0B1426}#d{{ d.n }}:checked~.rp-map .on{{ d.n }} i::after{display:block}#d{{ d.n }}:checked~.rp-side label[for=d{{ d.n }}]{color:#fff;background:#0B1426;border-color:#0B1426}#d{{ d.n }}:checked~.rp-side label[for=d{{ d.n }}] small{color:#E2C47F}#d{{ d.n }}:focus-visible~.rp-side label[for=d{{ d.n }}]{outline:2px solid #C9A24E;outline-offset:2px}
 {% endfor %}{% endblock %}
 
 {% block body %}
-{% include "guest/includes/tz_map.html" %}
 <main class="rp">
   {% for d in route.days %}<input class="sr" type="radio" name="day" id="d{{ d.n }}"{% if forloop.first %} checked{% endif %}>{% endfor %}
-
-  <div class="rp-map">
-    <svg viewBox="{{ route.view_box }}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of the route: {% for s in route.stops %}{{ s.label }}{% if not forloop.last %}, {% endif %}{% endfor %}">
-      {% include "guest/includes/tz_relief.html" %}
-      <use href="#tz-labels" width="390" height="460"/>
-      {% for d in route.days %}<path class="seg-h h{{ d.n }}" d="{{ d.path }}"/>{% endfor %}
-      {% for d in route.days %}<path class="seg s{{ d.n }}" d="{{ d.path }}" pathLength="1"/>{% endfor %}
-      {% for s in route.stops %}<g class="stop"><circle class="pulse" cx="{{ s.x }}" cy="{{ s.y }}" r="9"/><circle class="dot" cx="{{ s.x }}" cy="{{ s.y }}" r="7.5"/>
-        <text class="lbl" x="{{ s.lx }}" y="{{ s.ly }}" text-anchor="{{ s.anchor }}">{{ s.label }}</text></g>{% endfor %}
-      {% for d in route.days %}<g class="jeep j{{ d.n }}"><animateMotion dur="{% if d.km %}5s{% else %}4s{% endif %}" repeatCount="indefinite" path="{{ d.path }}" keyPoints="0;1;1" keyTimes="0;.85;1" calcMode="linear"/>
-        <circle r="10" fill="#fff"/><path d="M-6 2h12v-3l-2-4h-8l-2 4z" fill="#0B1426"/><circle cx="-3.5" cy="3" r="1.6" fill="#0B1426"/><circle cx="3.5" cy="3" r="1.6" fill="#0B1426"/></g>{% endfor %}
-    </svg>
-  </div>
 
   <header class="rp-top">
     <a class="rp-back" href="{% url 'guest:detail-experience' token category.slug experience.slug %}" aria-label="Back to {{ experience.name }}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
     <div class="rp-title"><small><i></i>Live route</small><h1>{{ experience.name }}</h1></div>
   </header>
 
-  <section class="rp-sheet" aria-label="Route day by day">
-    <div class="rp-stats">
-      <div><b>{{ route.days|length }} day{{ route.days|length|pluralize }}</b><span>{{ route.nights }} night{{ route.nights|pluralize }}</span></div>
-      <div><b>~{{ route.km }} km</b><span>approx. driving</span></div>
-      <div><b>{{ route.parks|length }} park{{ route.parks|length|pluralize }}</b><span>private 4x4</span></div>
-    </div>
+  <div class="rp-map">
+    <figure class="frame">
+      <div class="map" style="--jm:{{ route.frame.jeep_phone }};--jd:{{ route.frame.jeep_desktop }}">
+        <svg viewBox="{{ route.frame.box }}" role="img" aria-label="Map of the route: {% for s in route.stops %}{{ s.label }}{% if not forloop.last %}, {% endif %}{% endfor %}">
+          {% include "guest/includes/tz_relief.html" %}
+          {% for g in route.grid %}{% if g.axis == "x" %}<line class="grat" x1="{{ g.v }}" y1="{{ route.frame.y }}" x2="{{ g.v }}" y2="{{ route.frame.y2 }}"/>{% else %}<line class="grat" x1="{{ route.frame.x }}" y1="{{ g.v }}" x2="{{ route.frame.x2 }}" y2="{{ g.v }}"/>{% endif %}{% endfor %}
+          <path class="trip" d="{{ route.path }}"/>
+          {% for d in route.days %}<path class="seg-h h{{ d.n }}" d="{{ d.path }}"/>{% endfor %}
+          {% for d in route.days %}<path class="seg s{{ d.n }}" d="{{ d.path }}" pathLength="1"/>{% endfor %}
+          {% for d in route.days %}<g class="jeep j{{ d.n }}"><animateMotion dur="{% if d.km %}5s{% else %}4s{% endif %}" repeatCount="indefinite" path="{{ d.path }}" keyPoints="0;1;1" keyTimes="0;.85;1" calcMode="linear"/>
+            <g class="jeep-i"><circle r="13" fill="#C9A24E" opacity=".4"/><circle r="9.5" fill="#fff"/><path d="M-6 2.2h12v-3l-2-4h-8l-2 4z" fill="#0B1426"/><circle cx="-3.5" cy="3.2" r="1.6" fill="#0B1426"/><circle cx="3.5" cy="3.2" r="1.6" fill="#0B1426"/></g></g>{% endfor %}
+        </svg>
+        {% for r in route.regions %}<span class="region" style="left:{{ r.px }}%;top:{{ r.py }}%">{{ r.name }}</span>{% endfor %}
+        {% for g in route.grid %}<span class="g{{ g.axis }}" style="{% if g.axis == 'x' %}left{% else %}top{% endif %}:{{ g.pct }}%">{{ g.label }}</span>{% endfor %}
+        {% for s in route.stops %}<span class="pin {{ s.side }}{% for n in s.days %} on{{ n }}{% endfor %}" style="left:{{ s.px }}%;top:{{ s.py }}%"><i></i><b>{{ s.label }}</b></span>{% endfor %}
+        <svg class="compass" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="#fff" fill-opacity=".92" stroke="#0B1426" stroke-opacity=".15"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#C9A24E" stroke-width=".8"/><path d="M24 12l3.6 12h-7.2z" fill="#0B1426"/><path d="M24 36l-3.6-12h7.2z" fill="#C9A24E"/><text x="24" y="9.6" text-anchor="middle">N</text></svg>
+        <div class="scale"><span class="bar" style="width:{{ route.frame.scale_pct }}cqw"></span><span class="nums"><span>0</span><span>{{ route.frame.scale_km }} km</span></span></div>
+      </div>
+      <figcaption class="cartouche"><small>Tanzania · Northern Circuit</small><b>{{ route.days|length }} day{{ route.days|length|pluralize }} · ~{{ route.km }} km</b></figcaption>
+    </figure>
+  </div>
+
+  <section class="rp-side" aria-label="Route day by day">
+    <dl class="rp-stats">
+      <div><dt>Days</dt><dd>{{ route.days|length }}</dd></div>
+      <div><dt>Nights</dt><dd>{{ route.nights }}</dd></div>
+      <div><dt>Driving</dt><dd>~{{ route.km }}<small> km</small></dd></div>
+      <div><dt>Parks</dt><dd>{{ route.parks|length }}</dd></div>
+    </dl>
+    <p class="rp-h">Day by day</p>
     <div class="rp-tabs" role="group" aria-label="Choose a day">
-      {% for d in route.days %}<label for="d{{ d.n }}">Day {{ d.n }}</label>{% endfor %}
+      {% for d in route.days %}<label for="d{{ d.n }}"><small>Day {{ d.n }}</small><span>{{ d.places }}</span></label>{% endfor %}
     </div>
     {% for d in route.days %}
-    <div class="rp-day p{{ d.n }}">
-      <p class="rp-places">{{ d.places }}</p>
-      {% if d.title %}<h2>{{ d.title }}</h2>{% endif %}
+    <article class="rp-day p{{ d.n }}">
+      <p class="rp-kick">Day {{ d.n }} of {{ route.days|length }}</p>
+      <h2>{% if d.title %}{{ d.title }}{% else %}{{ d.places }}{% endif %}</h2>
       {% if d.text %}<p class="rp-text">{{ d.text }}</p>{% endif %}
-      <p class="rp-meta">{% if d.km %}<span>~{{ d.km }} km</span>{% else %}<span>Game drives all day</span>{% endif %}{% if d.night %}<span>Night: {{ d.night }}</span>{% endif %}
-        <a href="{{ d.maps_url }}" target="_blank" rel="noopener">Day {{ d.n }} in Google Maps</a></p>
-    </div>
+      <ul class="rp-meta">
+        <li>{% if d.km %}~{{ d.km }} km driving{% else %}Game drives all day{% endif %}</li>
+        {% if d.night %}<li>Night: {{ d.night }}</li>{% endif %}
+        <li><a href="{{ d.maps_url }}" target="_blank" rel="noopener">{% include "icons/pin.svg" %}Day {{ d.n }} in Google Maps</a></li>
+      </ul>
+    </article>
     {% endfor %}
+    <p class="rp-note">The route is an overview: distances and times are approximate, and your guide adapts each day to the wildlife and the roads. Terrain: Mapzen Terrain Tiles (AWS Open Data, SRTM/NASA).</p>
     <div class="rp-actions">
-      <a class="rp-gm" href="{{ route.maps_url }}" target="_blank" rel="noopener">{% include "icons/pin.svg" %}Google Maps</a>
-      <a class="rp-book" href="{% url 'guest:detail-experience' token category.slug experience.slug %}#book">{% include "icons/whatsapp.svg" %}Prices &amp; booking</a>
+      <a class="rp-gm" href="{{ route.maps_url }}" target="_blank" rel="noopener">{% include "icons/pin.svg" %}Full trip</a>
+      <a class="rp-book" href="{% url 'guest:detail-experience' token category.slug experience.slug %}#book">Prices &amp; booking {% include "icons/arrow.svg" %}</a>
     </div>
-    <p class="rp-note">Routes are drawn as an overview. Distances and times are approximate; your guide adapts the day to the wildlife and the roads. Terrain: Mapzen Terrain Tiles (AWS Open Data, SRTM/NASA).</p>
   </section>
 </main>
 {% endblock %}
