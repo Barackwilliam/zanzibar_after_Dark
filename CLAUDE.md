@@ -61,14 +61,14 @@ apps/analytics/  # ScanEvent, BookClick (visitor_hash ya kila siku, is_bot)
 apps/bookings/   # Booking iliyothibitishwa + gawio (asilimia inanakiliwa wakati wa kuhifadhi)
 apps/guest/      # kurasa za wageni: / = redirect kwenda /portal/ (dashboard), /h/<token> (scan; /h/direct = bila hoteli), /h/<token>/<kundi>/[<huduma>/] (maelezo), /go/<token>/<kundi>/<huduma>/ (click -> WhatsApp)
 apps/guest/routes.py  # live route: maeneo (lon/lat), njia ya kila siku, km za makadirio, link za Google Maps
-apps/guest/stories.py # maudhui ya MWANZO ya kurasa za huduma (seed/migration), kusoma fields (story_for) + mwongozo wa kisiwa, kwa nini sisi, FAQ za landing
+apps/guest/stories.py # maudhui ya MWANZO ya kurasa za huduma (seed/migration), kusoma fields (story_for)
 apps/catalog/management/commands/seed_demo.py  # maudhui ya mwanzo (huduma 8 za mteja) + hoteli 3 za mfano
 apps/catalog/demo_images/  # picha za mfano (Unsplash, leseni huru) mpaka mteja atume zake
 apps/portal/     # portal ya mteja (/portal/): views.py, forms.py, stats.py (takwimu), charts.py, qr.py (QR, poster ya ukutani A4 + kadi ya meza A6), exports.py (Excel), pdf.py (ripoti PDF bila library), auth.py (login yenye lockout)
 templates/portal/ # kurasa za portal; templates/django/forms/ = widgets zilizobadilishwa (picha)
 static/js/portal.js # hover ya chart, copy link, preview ya theme, kuona password, Caps Lock (vanilla JS)
-templates/guest/ # base.html + scan.html (ukurasa wa QR: kadi tu, simu+kompyuta) + detail.html (ukurasa wa huduma) + route.html (live route) + includes/ (book_form, service_card, route_card, route_mini, tz_relief, day_list); page_app/page_desktop = za zamani, hazitumiki tena; templates/icons/ = SVG za inline
-assets/css/      # chanzo cha Tailwind (guest-scan/detail/route.css, portal.css; _route-map.css inaingizwa kwenye scan/detail; guest-app/desktop = za zamani)
+templates/guest/ # base.html + scan.html (ukurasa wa QR: kadi tu, simu+kompyuta) + detail.html (ukurasa wa huduma) + route.html (live route) + includes/ (book_form, service_card, route_card, route_mini, tz_relief, day_list); templates/icons/ = SVG za inline
+assets/css/      # chanzo cha Tailwind (guest-scan/detail/route.css, portal.css; _route-map.css inaingizwa kwenye scan/detail)
 static/          # CSS iliyocompiliwa (static/css/, iko kwenye git), fonts (OFL), brand/ (logo, icons), maps/tz-relief.webp (ramani halisi ya miinuko)
 tools/           # terrain_fetch.py + terrain_render.py: kutengeneza upya ramani ya miinuko (numpy+Pillow, nje ya production)
 package.json     # Tailwind CLI tu (dev). Production haihitaji Node.
@@ -197,6 +197,5 @@ Inaendelea:
 5. Mteja apitie maneno ya kurasa za huduma kwenye portal (Services > huduma > Guest detail page), hasa "Usually included".
 6. Kupunguza uzito wa simu: picha ndogo (thumbnail ~200px) kwa duara/orodha; inahitaji field mpya kwenye Category (ruhusa ya schema kwanza).
 7. Hiari (haijaamuliwa kama ni ya ziada): link ya siri ya ripoti kwa kila hoteli.
-8. Kufuta files za zamani zisizotumika (page_app/page_desktop, guest-app/desktop.css, tz_map.html, ISLAND_GUIDE/WHY_US/LANDING_FAQ) baada ya mmiliki kukubali.
 
 Ilisasishwa mwisho: 2026-12-12

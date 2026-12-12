@@ -497,29 +497,6 @@ COMMON_FAQ = [
     ("When do I pay?", "Prices and payment are confirmed with our team on WhatsApp before anything is booked."),
 ]
 
-# ---------------------------------------------------------------- Landing page
-ISLAND_GUIDE = [
-    ("Spice Island", "Cloves, nutmeg and cinnamon once made Zanzibar one of the richest trading ports of the Indian Ocean."),
-    ("Stone Town", "A UNESCO World Heritage Site of carved doors, bazaars and Swahili, Arab and Indian history."),
-    ("The ocean", "Warm, turquoise water, coral reefs, sandbanks and dolphins, with tides that reshape the beaches every day."),
-    ("Best seasons", "June to October and December to February are dry and sunny. Every month has its own beauty."),
-]
-
-WHY_US = [
-    ("users", "Local experts", "Guides and drivers who were born on the island and know it best."),
-    ("chat", "One message", "Plan everything on WhatsApp. No forms, no apps, no waiting."),
-    ("shield", "Trusted partner", "Your request carries your hotel's reference, so everyone is in the loop."),
-    ("sparkle", "Made for you", "Private or shared, relaxed or adventurous, every plan fits your trip."),
-]
-
-LANDING_FAQ = [
-    ("How does booking work?", "Choose an experience and tap Book. WhatsApp opens with a message ready to send, and our team replies to plan the details with you."),
-    ("Can you pick me up from my hotel?", "For most excursions and services, yes. Pick-up details are confirmed on WhatsApp."),
-    ("When do I pay?", "Prices and payment are agreed with our team on WhatsApp before anything is confirmed. There is nothing to pay on this page."),
-    ("Can I plan several days at once?", "Of course. Send one message with everything you would like to do and we will build your days around it."),
-]
-
-
 def editorial_fields(slug: str) -> dict:
     """Maudhui ya mwanzo ya slug, kama maandishi ya fields za DetailPage (kwa seed na migration)."""
     data = STORIES.get(slug)
