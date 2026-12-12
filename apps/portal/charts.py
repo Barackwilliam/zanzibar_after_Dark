@@ -57,3 +57,29 @@ def bar_rows(items: list[dict], value_key: str) -> list[dict]:
     """Upana wa bar kwa asilimia ya thamani kubwa zaidi (kwa bars za mlalo)."""
     top = max([i[value_key] for i in items] + [1])
     return [{**i, "pct": round(i[value_key] * 100 / top, 1)} for i in items]
+
+
+def sparkline(values: list[int], width=120, height=34) -> dict | None:
+    """Mstari mdogo wa mwenendo kwa kadi za KPI (SVG ya server): line + eneo chini yake."""
+    if len(values) < 2 or not any(values):
+        return None
+    top = max(values) or 1
+    step = width / (len(values) - 1)
+    pts = [(round(i * step, 1), round(height - 3 - v * (height - 6) / top, 1)) for i, v in enumerate(values)]
+    line = " ".join(f"{x},{y}" for x, y in pts)
+    return {"w": width, "h": height, "line": line, "area": f"0,{height} {line} {width},{height}", "last": pts[-1]}
+
+
+def funnel(summary) -> list[dict]:
+    """Safari ya mgeni: scans -> wageni -> Book -> booking; upana kwa asilimia ya hatua ya kwanza."""
+    steps = [("QR scans", summary.scans, "Times your pages were opened"),
+             ("Guests", summary.visitors, "Different people per day"),
+             ("Tapped Book", summary.clicks, "Opened WhatsApp to book"),
+             ("Booked", summary.bookings, "Confirmed by your team")]
+    first = steps[0][1] or 1
+    out, prev = [], None
+    for label, n, note in steps:
+        out.append({"label": label, "n": n, "note": note, "pct": max(round(n * 100 / first, 1), 2 if n else 0),
+                    "rate": round(n * 100 / prev) if prev else None})
+        prev = n or None
+    return out

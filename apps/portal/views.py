@@ -82,11 +82,20 @@ class DashboardView(StaffRequired, TemplateView):
         chart = charts.trend_chart(daily)
         ranked = sorted([r for r in rows if r["visitors"] or r["clicks"] or r["bookings"]],
                         key=lambda r: (-r["visitors"], -r["clicks"]))[:10]
+        summary = stats.summary(period)
+        before = stats.summary(stats.previous(period))
         return {
             **super().get_context_data(**kwargs),
             "period": period,
             "ranges": stats.RANGES,
-            "summary": stats.summary(period),
+            "summary": summary,
+            # ↑/↓ dhidi ya kipindi kilichopita + mistari midogo ya mwenendo kwa kila KPI
+            "delta": {k: stats.change(getattr(summary, k), getattr(before, k)) for k in ("scans", "visitors", "clicks", "bookings")},
+            "spark": {"scans": charts.sparkline([d["scans"] for d in daily]),
+                      "visitors": charts.sparkline([d["visitors"] for d in daily]),
+                      "clicks": charts.sparkline([d["clicks"] for d in daily])},
+            "funnel": charts.funnel(summary),
+            "activity": stats.recent_activity(),
             "chart": chart,
             "chart_json": json.dumps(chart["points"]),
             "daily": daily,

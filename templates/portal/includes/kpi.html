@@ -1,0 +1,11 @@
+{% load portal_tags %}{% comment %}Kadi ya KPI: namba, maana yake kwa lugha rahisi, ↑/↓ dhidi ya kipindi kilichopita (d) na mwenendo (sp).{% endcomment %}
+<div class="card kpi tone-{{ tone }}">
+  <div class="flex items-start justify-between gap-2">
+    <div class="kpi-icon">{% include "portal/includes/icon.html" with name=icon %}</div>
+    {% if d %}<span class="delta {% if d.up %}up{% else %}down{% endif %}" title="Compared with the previous {{ period.days }} days">{% if d.pct is None %}New{% else %}{% if d.up %}↑{% else %}↓{% endif %} {{ d.pct }}%{% endif %}</span>{% endif %}
+  </div>
+  <p class="stat-label">{{ label }}</p>
+  <p class="stat-value">{{ value|num }}</p>
+  {% if money %}<p class="stat-note">{% for cur, m in money.items %}<b class="text-good">{{ m.amount|money:cur }}</b> sales{% if not forloop.last %} · {% endif %}{% empty %}{{ note }}{% endfor %}</p>{% else %}<p class="stat-note">{{ note }}</p>{% endif %}
+  {% if sp %}<svg class="spark" viewBox="0 0 {{ sp.w }} {{ sp.h }}" preserveAspectRatio="none" aria-hidden="true"><polygon points="{{ sp.area }}"/><polyline points="{{ sp.line }}"/></svg>{% endif %}
+</div>

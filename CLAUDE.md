@@ -59,7 +59,7 @@ apps/catalog/    # Category (huduma 8) + Experience (huduma ndogo; badge, route)
 apps/catalog/packages.py # packages 5 za Northern Circuit (brochure ya mteja): ngazi, bei, ratiba; inatumiwa na migration 0005 na seed_demo
 apps/analytics/  # ScanEvent, BookClick (visitor_hash ya kila siku, is_bot)
 apps/bookings/   # Booking iliyothibitishwa + gawio (asilimia inanakiliwa wakati wa kuhifadhi)
-apps/guest/      # kurasa za wageni: / (bila hoteli), /h/<token> (scan), /h/<token>/<kundi>/[<huduma>/] (maelezo), /go/<token>/<kundi>/<huduma>/ (click -> WhatsApp)
+apps/guest/      # kurasa za wageni: / = redirect kwenda /portal/ (dashboard), /h/<token> (scan; /h/direct = bila hoteli), /h/<token>/<kundi>/[<huduma>/] (maelezo), /go/<token>/<kundi>/<huduma>/ (click -> WhatsApp)
 apps/guest/routes.py  # live route: maeneo (lon/lat), njia ya kila siku, km za makadirio, link za Google Maps
 apps/guest/stories.py # maudhui ya MWANZO ya kurasa za huduma (seed/migration), kusoma fields (story_for) + mwongozo wa kisiwa, kwa nini sisi, FAQ za landing
 apps/catalog/management/commands/seed_demo.py  # maudhui ya mwanzo (huduma 8 za mteja) + hoteli 3 za mfano
@@ -115,7 +115,7 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 
 ## 🧭 Maamuzi muhimu
 - Django + Supabase Postgres + Supabase Storage, kwa sababu ndiyo stack ambayo mmiliki wa project amechagua.
-- Booking inaenda WhatsApp (sio malipo), kwa sababu mteja amechagua hivyo; ujumbe uje umejazwa jina la hoteli na huduma.
+- Booking inaenda WhatsApp (sio malipo), kwa sababu mteja amechagua hivyo. Link ni `api.whatsapp.com/send` (sio wa.me, redirect yake inaharibu emoji/&). Ujumbe (apps/guest/content.py) una *bold*/_italic_ ya WhatsApp na emoji: huduma, kundi, "My booking details" (jina, ngazi, watu, tarehe, bei kamili ya jedwali), hoteli + chumba, Ref. Maandishi ya mgeni yanasafishwa (`_clean`) ili yasivunje ujumbe.
 - QR inaelekeza kwenye link ya kudumu (`/h/<code>`) isiyobadilika kamwe, kwa sababu QR zilizochapishwa lazima ziishi hata mfumo ukibadilishwa.
 - Scan na click za "Book" zinahesabiwa upande wa server, kwa sababu dashboard inahitaji takwimu kwa hoteli/huduma bila JS nzito.
 - Kila ujumbe wa WhatsApp wa booking unabeba code ya hoteli (mfano `Ref: ZAD-H07`), kwa sababu mteja anagawana faida na hoteli na lazima kusiwe na utata booking imetoka wapi.
@@ -123,14 +123,14 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - Kila hoteli ina asilimia yake ya gawio; mfumo unatoa ripoti ya mwezi (booking, mauzo, gawio) kwa Excel/PDF, kwa sababu ya mikataba ya kugawana faida.
 - Takwimu zinaonyesha scan zote na wageni halisi (unique kwa siku) na zinachuja bots, kwa sababu takwimu zinatumika kugawa pesa.
 - Link ya siri ya ripoti kwa kila hoteli ni hiari (haijaamuliwa kama ni ya ziada au ndani ya invoice).
-- Hakuna homepage/website kubwa: landing page ya kuuza moja kwa moja tu, kwa sababu mteja ameomba hivyo.
+- Hakuna homepage ya umma: `/` ni dashboard ya management (login), mgeni anaingia kwa QR tu moja kwa moja kwenye packages bila signup, kwa sababu mteja ameomba hivyo.
 - QR inatumia `qr_token` ya nasibu (herufi 8) na WhatsApp inatumia `ref_code` (ZAD-H001); vyote haviwezi kubadilishwa, kwa sababu QR zilizochapishwa na ripoti za gawio lazima zibaki sahihi.
 - Baada ya kila migrate, RLS inawashwa na ruhusa za `anon`/`authenticated` zinaondolewa kwenye tables zote za `public` (apps/core/supabase.py), kwa sababu Supabase inafungua public schema kupitia Data API.
 - Kurasa za wageni zinawekwa kwenye cache; `SiteSettings.content_version` inaongezwa kila maudhui yakibadilika, ili cache ibatilike bila Redis.
 - Picha zote zinabadilishwa kuwa WebP wakati wa kupakia: kubwa 1600px (mlalo, q74) na ndogo 720px iliyokatwa wima 4:5 (q70) kwa kadi; hero ndogo ni wima 3:5 na inatumika kwenye simu kupitia `<picture>` (orientation). Kwa sababu kadi na hero ya simu ni za wima, na kupanua picha ya mlalo kungezifanya ziwe na ukungu.
 - gzip ni kwa kurasa za wageni tu (gzip_page); portal haina gzip kwa sababu ya CSRF tokens (BREACH).
 - Ukurasa wa mgeni: CSS yote inline (~10KB), fonts za ndani zenye preload (Plus Jakarta Sans + Instrument Serif kwa vichwa vya kompyuta; OFL), hakuna JS; animations ni CSS tu. Kwa sababu ya lengo la kufunguka <1s.
-- Ukurasa wa QR (`scan.html`) ni KADI TU, template moja kwa simu na kompyuta (gridi 1/2/3): kichwa kidogo (logo, hoteli, Ref), vitufe vya makundi, packages, makundi yenye huduma ndogo, kisha "More services" (makundi yasiyo na huduma ndogo). Hakuna hero, spotlight, mwongozo wa kisiwa, why us, FAQ wala CTA, kwa sababu mteja haonyeshi matangazo bali huduma kwa mtindo wa kipekee. Kadi ya huduma: Details + Book (WhatsApp); kadi ya package: Prices & booking (fomu iko kwenye ukurasa wake).
+- Ukurasa wa QR (`scan.html`) ni KADI TU, template moja kwa simu na kompyuta (gridi 1/2/3): kichwa kidogo (logo, hoteli, Ref), vitufe vya makundi, packages, makundi yenye huduma ndogo, kisha "More services" (makundi yasiyo na huduma ndogo). Hakuna hero, spotlight, mwongozo wa kisiwa, why us, FAQ wala CTA, kwa sababu mteja haonyeshi matangazo bali huduma kwa mtindo wa kipekee. Kadi ya huduma: Details + Book (WhatsApp); kadi ya package: Prices & booking (fomu iko kwenye ukurasa wake). Simu: kadi ya karibu (hatua 3), vitufe vinavyonata juu, rails za kuswipe (`.grid.rail`), "More services" ni tiles 2 (`.grid.tiles`), kitufe cha WhatsApp kinachoelea.
 - Kila huduma na kundi lina ukurasa wake wa maelezo (`/h/<token>/<kundi>/[<huduma>/]`): hero kubwa, utangulizi, highlights, ratiba, kilichojumuishwa/cha kuleta, FAQ, kadi ya booking (kompyuta) / upau wa chini (simu). Kadi za landing zinafungua ukurasa huu badala ya WhatsApp moja kwa moja, kwa sababu mmiliki aliomba maelezo zaidi na muonekano wa kifahari. Kurasa hizi hazihesabu scan; Book bado inabeba Ref ya hoteli.
 - Maelezo ya kurasa za huduma yanakaa kwenye database (fields za `DetailPage`: tagline, story, highlights, itinerary, included, bring, facts, faq) na mteja anayahariri kwenye portal (sehemu "Guest detail page" ya fomu ya huduma). Ni maandishi rahisi: kitu kimoja kwa mstari, `Label | maelezo` kwa ratiba/facts/FAQ, aya zinatenganishwa na mstari mtupu; sehemu tupu inafichwa. Kwa sababu mteja si developer, na hakutakiwi editor nzito. `description`/`summary` ndiyo utangulizi.
 - Maudhui ya mwanzo yako kwenye apps/guest/stories.py (STORIES) na yanajazwa na `seed_demo` (DB mpya) na migration ya catalog 0003 (DB iliyopo, fields tupu tu). Hakuna bei wala maoni ya kubuni; inclusions zinasemwa "usually included" na kuthibitishwa WhatsApp.
@@ -139,7 +139,7 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - QR: error correction H, navy juu ya nyeupe, logo katikati ~20%. Moduli zina pembe za mviringo lakini "macho" (finder patterns) ni ya mraba, kwa sababu macho ya mviringo yalishindwa kusomwa na OpenCV; imethibitishwa kwa ZXing + OpenCV (kupunguzwa, ukungu, kuzungushwa). Rangi za kinyume hazitumiki kwa sababu baadhi ya kamera haziwezi kuzisoma.
 - Poster ya ukutani (A4, 300dpi, PDF/PNG) na kadi ya meza (A6) zinatumia design moja: picha ya hero ya theme, tagline ya serif, QR kwenye kadi nyeupe, hatua 3, huduma, Ref ya hoteli. Zinatengenezwa na Pillow (hakuna dependency mpya); preview ya WebP inaonekana kwenye ukurasa wa hoteli.
 - Portal ni ya Kiingereza (UI, help texts, messages); comments za code zinaweza kuwa Kiswahili.
-- Muonekano wa portal: dark premium (Plus Jakarta Sans), kadi zenye mpaka wa gradient, sidebar yenye makundi; simu = upau wa juu wenye menu + upau wa chini unaoelea, majedwali (`.table.stack` + `data-label`) yanakuwa kadi. Inputs ni 16px kwenye simu ili iOS isi-zoom. Login = picha + fomu, kitufe cha kuona password na onyo la Caps Lock.
+- Muonekano wa portal: dark premium (Plus Jakarta Sans), kadi zenye mpaka wa gradient, sidebar yenye makundi; simu = upau wa juu wenye menu + upau wa chini unaoelea, majedwali (`.table.stack` + `data-label`) yanakuwa kadi. Inputs ni 16px kwenye simu ili iOS isi-zoom. Login = picha nzima nyuma (simu: juu) + kadi ya kioo yenye mpaka wa gradient, hatua 3 za mfumo (hakuna data halisi kwenye ukurasa wa umma), kuona password na onyo la Caps Lock. Dashboard ni ya lugha rahisi: sentensi ya muhtasari, vitufe 4 vya haraka, KPIs zenye ↑/↓ dhidi ya kipindi kilichopita na sparkline, chart, safari ya mgeni (funnel), hoteli bora, shughuli za karibuni, huduma zinazoombwa, mauzo na gawio.
 - Ripoti ya PDF imeandikwa kwa mkono (apps/portal/pdf.py, fonts za ndani za PDF, logo kama JPEG) badala ya kuongeza dependency; ripoti ya mwezi + taarifa ya kila hoteli (`?hotel=`).
 - Charts ni SVG za server + JS ndogo ya hover; palette ya series (#10AFD6 wageni, #D4842A clicks) imepita validator ya dataviz (dark).
 - Login ya portal: akaunti lazima iwe is_staff; majaribio 5 mabaya kwa IP = kufungiwa dakika 15.
@@ -169,6 +169,7 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 
 ## ✅ Hali ilivyo sasa
 Imekamilika:
+- `/` = dashboard; ujumbe mpya wa WhatsApp; ukurasa wa QR wa simu kama app; login na dashboard mpya (simu + kompyuta, screenshots); tests zinapita.
 - Ukurasa wa QR wa kadi tu (simu + kompyuta) na live route ya atlas yenye fremu (simu + kompyuta); imekaguliwa kwa screenshots, tests 55 zinapita.
 - Ramani halisi ya miinuko; kurasa za maelezo zina maudhui mepesi chini ya hero.
 - Day by day + live route kwa safari 5 (simu, kompyuta, ukurasa wa maelezo, ukurasa wa ramani; imekaguliwa kwa screenshots). Masharti mapya ya brochure (misimu, malipo, cancellation) yameingia.
@@ -198,4 +199,4 @@ Inaendelea:
 7. Hiari (haijaamuliwa kama ni ya ziada): link ya siri ya ripoti kwa kila hoteli.
 8. Kufuta files za zamani zisizotumika (page_app/page_desktop, guest-app/desktop.css, tz_map.html, ISLAND_GUIDE/WHY_US/LANDING_FAQ) baada ya mmiliki kukubali.
 
-Ilisasishwa mwisho: 2026-12-11
+Ilisasishwa mwisho: 2026-12-12

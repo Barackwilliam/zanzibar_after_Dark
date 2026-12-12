@@ -99,9 +99,59 @@
                 linear-gradient(135deg, #0E1D3D, #08122A); animation: rise .45s ease-out both; }
   .hero-card::after { content: ""; @apply pointer-events-none absolute inset-0 opacity-[.07];
     background-image: radial-gradient(rgb(255 255 255) 1px, transparent 1px); background-size: 18px 18px; }
-  .quick { @apply relative z-10 mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap; }
-  .quick a { @apply flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[.06] px-3.5 py-3 text-sm font-semibold no-underline backdrop-blur transition hover:-translate-y-0.5 hover:border-cyan/40 hover:bg-white/10; }
-  .quick a svg { @apply size-5 shrink-0 text-cyan; }
+  .quick { @apply relative z-10 mt-6 grid grid-cols-2 gap-2.5 lg:grid-cols-4; }
+  .quick a { @apply flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[.05] p-3 no-underline backdrop-blur transition hover:-translate-y-0.5 hover:border-cyan/40 hover:bg-white/10; }
+  .quick a > span { @apply grid size-10 shrink-0 place-items-center rounded-xl bg-cyan/12 text-cyan ring-1 ring-cyan/25; }
+  .quick a svg { @apply size-5; }
+  .quick b { @apply min-w-0 text-sm leading-tight font-semibold; }
+  .quick small { @apply mt-0.5 hidden text-[.7rem] font-normal leading-snug text-mute sm:block; }
+  .story { @apply mt-3 text-[.95rem] leading-relaxed text-ink/75 sm:text-base; }
+  .story b { @apply font-bold text-ink; }
+  .story b.good { @apply text-good; }
+
+  /* KPI: rangi kwa kila aina, ↑/↓, mwenendo */
+  .kpi.tone-cyan { --tone: var(--color-cyan); --glow: rgb(28 200 240 / .22); }
+  .kpi.tone-violet { --tone: var(--color-violet); --glow: rgb(139 124 246 / .22); }
+  .kpi.tone-gold { --tone: var(--color-gold); --glow: rgb(233 184 114 / .2); }
+  .kpi.tone-good { --tone: var(--color-good); --glow: rgb(52 211 153 / .2); }
+  .kpi .kpi-icon { color: var(--tone); background: color-mix(in srgb, var(--tone) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 25%, transparent); }
+  .delta { @apply rounded-full px-2 py-0.5 text-[.7rem] font-bold tabular-nums; }
+  .delta.up { @apply bg-good/12 text-good; }
+  .delta.down { @apply bg-bad/12 text-bad; }
+  .spark { @apply mt-3 block h-9 w-full overflow-visible; }
+  .spark polyline { fill: none; stroke: var(--tone); stroke-width: 1.8; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .spark polygon { fill: color-mix(in srgb, var(--tone) 14%, transparent); }
+
+  /* Safari ya mgeni (funnel) */
+  .funnel { @apply mt-5 space-y-4; }
+  .funnel li { animation: rise .5s ease-out both; }
+  .funnel li:nth-child(2) { animation-delay: .06s; } .funnel li:nth-child(3) { animation-delay: .12s; } .funnel li:nth-child(4) { animation-delay: .18s; }
+  .funnel b { @apply text-sm font-semibold; }
+  .funnel-bar { @apply mt-1.5 h-2.5 overflow-hidden rounded-full bg-white/6; }
+  .funnel-bar span { @apply block h-full rounded-full; width: var(--w); background: linear-gradient(90deg, #0E8FB3, #22D3F5); box-shadow: 0 0 14px rgb(28 200 240 / .45); animation: grow .9s cubic-bezier(.2,.7,.2,1) both; }
+  .funnel li:nth-child(3) .funnel-bar span { background: linear-gradient(90deg, #B7782A, #E9B872); box-shadow: 0 0 14px rgb(233 184 114 / .4); }
+  .funnel li:nth-child(4) .funnel-bar span { background: linear-gradient(90deg, #12976B, #34D399); box-shadow: 0 0 14px rgb(52 211 153 / .4); }
+  .funnel p { @apply mt-1 text-[.72rem] text-mute; }
+  .funnel em { @apply not-italic font-semibold text-ink/80; }
+
+  /* Matukio ya karibuni */
+  .live { @apply inline-flex items-center gap-1.5 rounded-full bg-good/10 px-2.5 py-1 text-[.68rem] font-bold tracking-wider text-good uppercase; }
+  .live i { @apply size-1.5 rounded-full bg-good; box-shadow: 0 0 0 0 rgb(52 211 153 / .6); animation: pulse-g 1.8s infinite; }
+  .feed { @apply space-y-1; }
+  .feed li { @apply flex items-center gap-3 rounded-xl px-2 py-2 text-sm transition hover:bg-white/[.04]; animation: rise .45s ease-out both; }
+  .feed small { @apply text-[.72rem] text-mute; }
+  .feed-dot { @apply grid size-8 shrink-0 place-items-center rounded-full; }
+  .feed-dot svg { @apply size-4; }
+  .feed .scan .feed-dot { @apply bg-cyan/12 text-cyan; }
+  .feed .click .feed-dot { @apply bg-gold/12 text-gold; }
+  .feed .booking .feed-dot { @apply bg-good/12 text-good; }
+  .rank { @apply mr-2 inline-grid size-5 place-items-center rounded-full bg-white/8 text-[.66rem] font-bold text-mute; }
+  .hbar.gold > span { background: linear-gradient(90deg, #B7782A, #E9B872) !important; box-shadow: 0 0 12px rgb(233 184 114 / .4); }
+
+  /* Mauzo na gawio */
+  .money-row { @apply mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-line bg-white/[.03] p-3; }
+  .money-row dt { @apply text-[.64rem] font-semibold tracking-[.12em] text-mute uppercase; }
+  .money-row dd { @apply mt-1 text-lg font-bold tabular-nums; }
 
   /* ---------- Vitufe ---------- */
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold whitespace-nowrap no-underline transition active:scale-[.97] cursor-pointer disabled:opacity-60; }
@@ -212,25 +262,43 @@
   .empty svg { @apply size-10 rounded-2xl bg-cyan/10 p-2.5 text-cyan; }
 
   /* ---------- Login ---------- */
-  .auth { @apply grid min-h-dvh lg:grid-cols-[1.1fr_1fr]; }
-  .auth-art { @apply relative hidden overflow-hidden lg:block; }
-  .auth-art img { @apply absolute inset-0 size-full object-cover; animation: drift 30s ease-out both; }
-  .auth-art::after { content: ""; @apply absolute inset-0;
-    background: linear-gradient(180deg, rgb(5 10 24 / .25), rgb(5 10 24 / .1) 40%, rgb(5 10 24 / .92)), linear-gradient(90deg, transparent 70%, var(--color-night)); }
-  .auth-copy { @apply absolute inset-x-12 bottom-12 z-10; }
-  .auth-feats { @apply mt-6 grid grid-cols-3 gap-3; }
-  .auth-feats li { @apply rounded-2xl border border-white/12 bg-white/[.07] p-3.5 text-xs leading-snug text-ink/80 backdrop-blur-md; }
-  .auth-feats b { @apply mb-1 block text-sm text-ink; }
-  .auth-panel { @apply relative flex flex-col justify-center px-5 py-10 sm:px-12; }
-  .auth-box { @apply mx-auto w-full max-w-[25rem]; animation: rise .6s ease-out both; }
-  .auth-logo { @apply relative mx-auto mb-7 size-24 lg:mx-0 lg:size-16; }
-  .auth-logo::before { content: ""; @apply absolute -inset-3 rounded-full blur-xl; background: conic-gradient(from 0deg, #1CC8F0, #8B7CF6, #E9B872, #1CC8F0); opacity: .45; animation: spin 8s linear infinite; }
-  .auth-logo img { @apply relative size-full rounded-full ring-2 ring-white/15; }
+  /* Login: picha nzima nyuma; simu = picha juu + kadi inayopanda; kompyuta = maneno kushoto + kadi ya kioo kulia */
+  .auth { @apply relative grid min-h-dvh overflow-hidden lg:grid-cols-[1.15fr_1fr]; }
+  .auth-bg { @apply absolute inset-x-0 top-0 h-[40vh] overflow-hidden lg:inset-0 lg:h-auto; }
+  .auth-bg img { @apply size-full object-cover; animation: drift 30s ease-out both; }
+  .auth-bg::after { content: ""; @apply absolute inset-0;
+    background: linear-gradient(180deg, rgb(5 10 24 / .15) 0%, rgb(5 10 24 / .55) 60%, var(--color-night) 100%); }
+  .auth-art { @apply relative z-10 hidden flex-col justify-end p-12 lg:flex; }
+  .auth-art h2 { @apply max-w-xl text-[2.9rem] leading-[1.05] font-bold tracking-tight; text-shadow: 0 10px 40px rgb(0 0 0 / .5); }
+  .auth-art h2 span { background: linear-gradient(90deg, #1CC8F0, #E9B872); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .eyebrow.gold { @apply text-gold; }
+  .auth-flow { @apply mt-8 grid max-w-2xl grid-cols-3 gap-3; }
+  .auth-flow li { @apply relative rounded-2xl border border-white/12 bg-night/45 p-4 text-sm backdrop-blur-xl; animation: rise .6s ease-out both; }
+  .auth-flow li:nth-child(2) { animation-delay: .12s; } .auth-flow li:nth-child(3) { animation-delay: .24s; }
+  .auth-flow li:not(:last-child)::after { content: "→"; @apply absolute top-1/2 -right-3 z-10 grid size-6 -translate-y-1/2 place-items-center rounded-full bg-panel-2 text-xs text-gold ring-1 ring-white/15; }
+  .auth-flow i { @apply mb-3 grid size-9 place-items-center rounded-xl bg-cyan/15 text-cyan ring-1 ring-cyan/25; }
+  .auth-flow i svg { @apply size-5; }
+  .auth-flow b { @apply block font-semibold; }
+  .auth-flow small { @apply mt-0.5 block text-xs text-mute; }
+  .auth-panel { @apply relative z-10 flex flex-col justify-end px-4 pt-[30vh] pb-6 sm:px-8 lg:justify-center lg:p-12; }
+  .auth-box { @apply relative mx-auto w-full max-w-[26rem] rounded-[1.8rem] p-6 sm:p-8; animation: rise .6s ease-out both;
+    border: 1px solid transparent;
+    background: linear-gradient(rgb(11 21 41 / .82), rgb(11 21 41 / .82)) padding-box,
+                linear-gradient(150deg, rgb(28 200 240 / .55), rgb(255 255 255 / .08) 40%, rgb(233 184 114 / .45)) border-box;
+    backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+    box-shadow: 0 40px 90px -30px rgb(0 0 0 / .85); }
+  .auth-logo { @apply relative mx-auto -mt-16 mb-5 size-20 lg:-mt-0 lg:size-[4.5rem]; }
+  .auth-logo::before { content: ""; @apply absolute -inset-3 rounded-full blur-xl; background: conic-gradient(from 0deg, #1CC8F0, #8B7CF6, #E9B872, #1CC8F0); opacity: .55; animation: spin 8s linear infinite; }
+  .auth-logo img { @apply relative size-full rounded-full ring-2 ring-white/20; }
+  .auth-secure { @apply mt-6 flex items-center justify-center gap-2 text-center text-[.72rem] text-mute; }
+  .auth-secure span { @apply size-4 shrink-0 text-good; }
   .icon-input { @apply relative; }
   .icon-input > svg { @apply pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-mute; }
   .field .icon-input input { padding-left: 2.85rem !important; }
 }
 
+@keyframes grow { from { width: 0; } }
+@keyframes pulse-g { 70% { box-shadow: 0 0 0 7px rgb(52 211 153 / 0); } 100% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0); } }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: scale(.96) translateY(-4px); } to { opacity: 1; transform: none; } }
 @keyframes drift { from { transform: scale(1.1); } to { transform: scale(1); } }

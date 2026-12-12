@@ -4,10 +4,15 @@
 {% now "G" as hour %}
 <section class="hero-card">
   <div class="relative z-10 flex flex-wrap items-start justify-between gap-4">
-    <div>
+    <div class="max-w-2xl">
       <p class="eyebrow">{% include "portal/includes/icon.html" with name="sparkle" %}{{ period.label }} · {{ period.start|date:"d M" }} – {{ period.end|date:"d M Y" }}</p>
-      <h1 class="text-2xl font-bold tracking-tight sm:text-[2rem]">{% if hour|add:0 < 12 %}Good morning{% elif hour|add:0 < 17 %}Good afternoon{% else %}Good evening{% endif %} 👋</h1>
-      <p class="mt-1.5 max-w-xl text-sm text-ink/70">{{ hotel_counts.active }} active hotel{{ hotel_counts.active|pluralize }} sending guests your way. Here is how your QR network is performing.</p>
+      <h1 class="text-[1.7rem] leading-tight font-bold tracking-tight sm:text-[2.1rem]">{% if hour|add:0 < 12 %}Good morning{% elif hour|add:0 < 17 %}Good afternoon{% else %}Good evening{% endif %}{% if user.first_name %}, {{ user.first_name }}{% endif %} 👋</h1>
+      {# Muhtasari kwa lugha rahisi: kila namba ina maana yake #}
+      <p class="story">
+        {% if summary.scans %}Guests opened your pages <b>{{ summary.scans|num }}</b> time{{ summary.scans|pluralize }} from <b>{{ hotel_counts.active }}</b> hotel{{ hotel_counts.active|pluralize }}.
+        <b>{{ summary.clicks|num }}</b> tapped Book on WhatsApp{% if summary.bookings %} and your team confirmed <b class="good">{{ summary.bookings|num }}</b> booking{{ summary.bookings|pluralize }}{% for cur, m in summary.money.items %}{% if forloop.first %} worth {% else %} + {% endif %}<b class="good">{{ m.amount|money:cur }}</b>{% endfor %}{% endif %}.
+        {% else %}No QR scans yet in this period. Print the QR cards and place them in your <b>{{ hotel_counts.active }}</b> active hotel{{ hotel_counts.active|pluralize }}: every scan appears here live.{% endif %}
+      </p>
     </div>
     <div class="flex flex-wrap items-center gap-2">
       {% include "portal/includes/range.html" %}
@@ -15,64 +20,118 @@
     </div>
   </div>
   <nav class="quick" aria-label="Quick actions">
-    <a href="{% url 'portal:hotel-new' %}">{% include "portal/includes/icon.html" with name="plus" %}Add hotel</a>
-    <a href="{% url 'portal:booking-new' %}">{% include "portal/includes/icon.html" with name="bookings" %}Record booking</a>
-    <a href="{% url 'portal:qr-pack' %}">{% include "portal/includes/icon.html" with name="qr" %}All QR codes</a>
-    <a href="{% url 'portal:reports' %}">{% include "portal/includes/icon.html" with name="pdf" %}Monthly report</a>
+    <a href="{% url 'portal:booking-new' %}"><span>{% include "portal/includes/icon.html" with name="bookings" %}</span><b>Record booking<small>After a guest confirms on WhatsApp</small></b></a>
+    <a href="{% url 'portal:hotel-new' %}"><span>{% include "portal/includes/icon.html" with name="plus" %}</span><b>Add hotel<small>Gets its own QR code</small></b></a>
+    <a href="{% url 'portal:qr-pack' %}"><span>{% include "portal/includes/icon.html" with name="qr" %}</span><b>All QR codes<small>Print-ready ZIP</small></b></a>
+    <a href="{% url 'portal:reports' %}"><span>{% include "portal/includes/icon.html" with name="pdf" %}</span><b>Monthly report<small>Commission PDF + Excel</small></b></a>
   </nav>
 </section>
 
 {% if not site.whatsapp_number %}<div class="flash error">The WhatsApp number is not set, so the Book buttons cannot work yet. <a href="{% url 'portal:settings' %}" class="font-semibold underline">Add it now</a>.</div>{% endif %}
 
 <section class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-  <div class="card kpi" style="--glow:rgb(28 200 240 / .22)"><div class="kpi-icon bg-cyan/12 text-cyan">{% include "portal/includes/icon.html" with name="scan" %}</div><p class="stat-label">QR scans</p><p class="stat-value">{{ summary.scans }}</p><p class="stat-note">Page opens from hotel QR codes</p></div>
-  <div class="card kpi" style="--glow:rgb(139 124 246 / .22)"><div class="kpi-icon bg-violet/15 text-violet">{% include "portal/includes/icon.html" with name="users" %}</div><p class="stat-label">Unique visitors</p><p class="stat-value">{{ summary.visitors }}</p><p class="stat-note">Different guests per day</p></div>
-  <div class="card kpi" style="--glow:rgb(233 184 114 / .2)"><div class="kpi-icon bg-gold/12 text-gold">{% include "portal/includes/icon.html" with name="click" %}</div><p class="stat-label">Book clicks</p><p class="stat-value">{{ summary.clicks }}</p><p class="stat-note"><b class="text-gold">{{ summary.conversion }}%</b> of visitors tapped Book</p></div>
-  <div class="card kpi" style="--glow:rgb(52 211 153 / .2)"><div class="kpi-icon bg-good/12 text-good">{% include "portal/includes/icon.html" with name="money" %}</div><p class="stat-label">Confirmed bookings</p><p class="stat-value">{{ summary.bookings }}</p>
-    <p class="stat-note">{% for cur, m in summary.money.items %}<b class="text-good">{{ m.amount|money:cur }}</b> sales{% if not forloop.last %} · {% endif %}{% empty %}Recorded in Bookings{% endfor %}</p></div>
+  {% include "portal/includes/kpi.html" with label="QR scans" value=summary.scans note="Times guests opened a hotel page" icon="scan" tone="cyan" d=delta.scans sp=spark.scans %}
+  {% include "portal/includes/kpi.html" with label="Guests" value=summary.visitors note="Different people, counted per day" icon="users" tone="violet" d=delta.visitors sp=spark.visitors %}
+  {% include "portal/includes/kpi.html" with label="Tapped Book" value=summary.clicks note=summary.conversion|stringformat:"s"|add:"% of guests opened WhatsApp" icon="click" tone="gold" d=delta.clicks sp=spark.clicks %}
+  {% include "portal/includes/kpi.html" with label="Bookings" value=summary.bookings note="Confirmed and recorded by you" icon="money" tone="good" d=delta.bookings sp=None money=summary.money %}
 </section>
 
-<section class="card mt-4">
-  <div class="mb-4 flex items-baseline justify-between gap-3">
-    <div><h2 class="card-title">Daily activity</h2><p class="mt-0.5 text-xs text-mute">Unique visitors and Book clicks per day</p></div>
-    <details class="text-sm text-mute"><summary class="cursor-pointer">View as table</summary>
-      <div class="absolute right-6 z-20 mt-2 max-h-80 w-72 overflow-auto rounded-xl border border-line bg-panel-2 p-3 shadow-2xl">
-        <table class="table"><thead><tr><th>Day</th><th class="num">Visitors</th><th class="num">Clicks</th></tr></thead>
-        <tbody>{% for d in daily reversed %}<tr><td>{{ d.day|date:"d M" }}</td><td class="num">{{ d.visitors }}</td><td class="num">{{ d.clicks }}</td></tr>{% endfor %}</tbody></table>
-      </div>
-    </details>
+<section class="mt-4 grid gap-4 xl:grid-cols-3">
+  <div class="card xl:col-span-2">
+    <div class="mb-4 flex items-baseline justify-between gap-3">
+      <div><h2 class="card-title">Daily activity</h2><p class="mt-0.5 text-xs text-mute">How many guests came each day, and how many of them tapped Book</p></div>
+      <details class="text-sm text-mute"><summary class="cursor-pointer">View as table</summary>
+        <div class="absolute right-6 z-20 mt-2 max-h-80 w-72 overflow-auto rounded-xl border border-line bg-panel-2 p-3 shadow-2xl">
+          <table class="table"><thead><tr><th>Day</th><th class="num">Guests</th><th class="num">Book</th></tr></thead>
+          <tbody>{% for d in daily reversed %}<tr><td>{{ d.day|date:"d M" }}</td><td class="num">{{ d.visitors }}</td><td class="num">{{ d.clicks }}</td></tr>{% endfor %}</tbody></table>
+        </div>
+      </details>
+    </div>
+    {% include "portal/includes/trend_chart.html" %}
   </div>
-  {% include "portal/includes/trend_chart.html" %}
+
+  <div class="card">
+    <h2 class="card-title">Guest journey</h2>
+    <p class="mt-0.5 text-xs text-mute">From the QR on the wall to a confirmed booking</p>
+    <ol class="funnel">
+      {% for f in funnel %}
+      <li style="--w:{{ f.pct }}%">
+        <div class="flex items-baseline justify-between gap-2"><b>{{ f.label }}</b><span class="tabular-nums text-lg font-bold">{{ f.n|num }}</span></div>
+        <div class="funnel-bar"><span></span></div>
+        <p>{{ f.note }}{% if f.rate is not None %} · <em>{{ f.rate }}% of previous step</em>{% endif %}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
 </section>
 
 <section class="mt-4 grid gap-4 lg:grid-cols-5">
   <div class="card lg:col-span-3">
-    <div class="mb-4 flex items-baseline justify-between"><h2 class="card-title">Top hotels</h2><a class="text-sm text-cyan no-underline" href="{% url 'portal:hotels' %}?range={{ period.key }}">All hotels →</a></div>
+    <div class="mb-4 flex items-baseline justify-between"><div><h2 class="card-title">Top hotels</h2><p class="mt-0.5 text-xs text-mute">Which partners send you the most guests</p></div><a class="text-sm text-cyan no-underline" href="{% url 'portal:hotels' %}?range={{ period.key }}">All hotels →</a></div>
     {% if top_hotels %}
     <ol class="space-y-3.5">
       {% for r in top_hotels %}
       <li>
         <div class="mb-1.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-sm">
-          <a class="min-w-0 truncate no-underline hover:text-cyan" href="{% url 'portal:hotel' r.hotel.pk %}"><span class="ref mr-2">{{ r.hotel.ref_code }}</span>{{ r.hotel.name }}</a>
-          <span class="tabular-nums text-xs text-mute sm:text-sm"><b class="text-ink">{{ r.visitors }}</b> visitors · {{ r.clicks }} clicks · {{ r.bookings }} booked</span>
+          <a class="min-w-0 truncate no-underline hover:text-cyan" href="{% url 'portal:hotel' r.hotel.pk %}"><span class="rank">{{ forloop.counter }}</span><span class="ref mr-2">{{ r.hotel.ref_code }}</span>{{ r.hotel.name }}</a>
+          <span class="tabular-nums text-xs text-mute sm:text-sm"><b class="text-ink">{{ r.visitors }}</b> guests · {{ r.clicks }} Book · {{ r.bookings }} booked</span>
         </div>
-        <div class="hbar"><span style="width:{{ r.pct }}%;background:#10AFD6"></span></div>
+        <div class="hbar"><span style="width:{{ r.pct }}%"></span></div>
       </li>
       {% endfor %}
     </ol>
     {% else %}<div class="empty">{% include "portal/includes/icon.html" with name="scan" %}No scans yet in this period. Once guests scan a hotel QR code it appears here.</div>{% endif %}
   </div>
+
   <div class="card lg:col-span-2">
-    <h2 class="card-title mb-4">Most requested services</h2>
+    <div class="mb-3 flex items-center justify-between"><h2 class="card-title">Live activity</h2><span class="live"><i></i>Live</span></div>
+    {% if activity %}
+    <ol class="feed">
+      {% for a in activity %}
+      <li class="{{ a.kind }}">
+        <span class="feed-dot">{% if a.kind == "scan" %}{% include "portal/includes/icon.html" with name="scan" %}{% elif a.kind == "click" %}{% include "portal/includes/icon.html" with name="click" %}{% else %}{% include "portal/includes/icon.html" with name="money" %}{% endif %}</span>
+        <div class="min-w-0">
+          <p class="truncate">{{ a.text }}{% if a.amount %} · <b class="text-good">{{ a.amount|money:a.currency }}</b>{% endif %}</p>
+          <small>{% if a.hotel %}{{ a.hotel.name }} · {% endif %}{{ a.at|timesince }} ago</small>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}<div class="empty">{% include "portal/includes/icon.html" with name="sparkle" %}Nothing yet. Scans, Book taps and bookings show up here as they happen.</div>{% endif %}
+  </div>
+</section>
+
+<section class="mt-4 grid gap-4 lg:grid-cols-5">
+  <div class="card lg:col-span-3">
+    <h2 class="card-title">Most requested</h2>
+    <p class="mb-4 mt-0.5 text-xs text-mute">What guests tap Book on: use it to choose what to promote</p>
     {% if top_services %}
     <ol class="space-y-3.5">
       {% for s in top_services %}
       <li><div class="mb-1.5 flex justify-between gap-3 text-sm"><span class="truncate">{{ s.label }}</span><b class="tabular-nums">{{ s.n }}</b></div>
-        <div class="hbar"><span style="width:{{ s.pct }}%;background:#10AFD6"></span></div></li>
+        <div class="hbar gold"><span style="width:{{ s.pct }}%"></span></div></li>
       {% endfor %}
     </ol>
-    {% else %}<div class="empty">{% include "portal/includes/icon.html" with name="click" %}No Book clicks yet in this period.</div>{% endif %}
-    {% if devices %}<p class="mt-5 border-t border-line pt-4 text-xs text-mute">Devices: {% for k, v in devices.items %}{{ k|capfirst }} {{ v|pct:summary.scans }}%{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+    {% else %}<div class="empty">{% include "portal/includes/icon.html" with name="click" %}No Book taps yet in this period.</div>{% endif %}
+    {% if devices %}<p class="mt-5 border-t border-line pt-4 text-xs text-mute">Phones vs computers: {% for k, v in devices.items %}{{ k|capfirst }} {{ v|pct:summary.scans }}%{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  </div>
+
+  <div class="card money-card lg:col-span-2">
+    <h2 class="card-title">Sales &amp; commission</h2>
+    <p class="mt-0.5 text-xs text-mute">Confirmed bookings in this period, and what you owe hotels</p>
+    {% for cur, m in summary.money.items %}
+    <dl class="money-row">
+      <div><dt>Sales</dt><dd>{{ m.amount|money:cur }}</dd></div>
+      <div><dt>Owed to hotels</dt><dd class="text-gold">{{ m.commission|money:cur }}</dd></div>
+      <div><dt>Bookings</dt><dd>{{ m.n }}</dd></div>
+    </dl>
+    {% empty %}
+    <div class="empty">{% include "portal/includes/icon.html" with name="money" %}No confirmed bookings yet. Record one after a guest confirms on WhatsApp.</div>
+    {% endfor %}
+    <div class="mt-4 flex flex-wrap gap-2">
+      <a class="btn btn-primary flex-1" href="{% url 'portal:booking-new' %}">{% include "portal/includes/icon.html" with name="plus" %}Record booking</a>
+      <a class="btn btn-ghost flex-1" href="{% url 'portal:reports' %}">{% include "portal/includes/icon.html" with name="pdf" %}Monthly report</a>
+    </div>
   </div>
 </section>
 {% endblock %}

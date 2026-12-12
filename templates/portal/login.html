@@ -12,29 +12,28 @@
 </head>
 <body>
 <div class="auth">
+  <div class="auth-bg" aria-hidden="true"><img src="{% static 'brand/login.webp' %}" alt=""></div>
+
   <aside class="auth-art" aria-hidden="true">
-    <img src="{% static 'brand/login.webp' %}" alt="">
-    <div class="auth-copy">
-      <p class="eyebrow">Partner portal</p>
-      <h2 class="max-w-lg text-4xl leading-tight font-bold tracking-tight xl:text-5xl">Every hotel, every QR scan, every booking. <span class="text-cyan">One place.</span></h2>
-      <ul class="auth-feats">
-        <li><b>Live analytics</b>Scans, visitors and Book clicks per hotel</li>
-        <li><b>QR studio</b>Print-ready cards for every partner</li>
-        <li><b>Commission</b>Monthly PDF and Excel reports</li>
-      </ul>
-    </div>
+    <p class="eyebrow gold">Partner portal</p>
+    <h2>Every hotel, every scan, every booking. <span>One place.</span></h2>
+    <ol class="auth-flow">
+      <li><i>{% include "portal/includes/icon.html" with name="scan" %}</i><b>Guest scans the QR</b><small>in the hotel room or lobby</small></li>
+      <li><i>{% include "portal/includes/icon.html" with name="click" %}</i><b>Books on WhatsApp</b><small>with the hotel Ref inside</small></li>
+      <li><i>{% include "portal/includes/icon.html" with name="money" %}</i><b>You see it here</b><small>sales and commission, live</small></li>
+    </ol>
   </aside>
 
   <main class="auth-panel">
     <div class="auth-box">
       <div class="auth-logo"><img src="{% static 'brand/logo-256.webp' %}" width="96" height="96" alt="Zanzibar After Dark"></div>
-      <div class="text-center lg:text-left">
-        <p class="eyebrow">Zanzibar After Dark</p>
-        <h1 class="text-[1.9rem] leading-tight font-bold tracking-tight">Welcome back</h1>
-        <p class="mt-2 text-sm text-mute">Sign in to manage hotels, QR codes, bookings and reports.</p>
+      <div class="text-center">
+        <p class="eyebrow gold">Zanzibar After Dark</p>
+        <h1 class="text-[2rem] leading-tight font-bold tracking-tight">Welcome back</h1>
+        <p class="mt-1.5 text-sm text-mute">Sign in to your management dashboard.</p>
       </div>
 
-      <form method="post" class="mt-8 space-y-5" data-loading>
+      <form method="post" class="mt-7 space-y-4" data-loading>
         {% csrf_token %}
         {% for error in form.non_field_errors %}<div class="flash error" role="alert">{{ error }}</div>{% endfor %}
         <div class="field">
@@ -52,7 +51,7 @@
         <button class="btn btn-primary w-full py-3.5 text-[.95rem]"><span data-label>Sign in</span>{% include "portal/includes/icon.html" with name="arrow" %}</button>
       </form>
 
-      <p class="mt-8 flex items-center justify-center gap-2 text-xs text-mute lg:justify-start"><span class="size-4 text-good">{% include "portal/includes/icon.html" with name="shield" %}</span>Secure sign-in · 5 wrong attempts lock the account for 15 minutes</p>
+      <p class="auth-secure"><span>{% include "portal/includes/icon.html" with name="shield" %}</span>Encrypted · locks for 15 min after 5 wrong tries</p>
     </div>
   </main>
 </div>

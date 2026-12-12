@@ -178,3 +178,31 @@ def totals_by_currency(rows) -> dict:
 
 def lifetime_counts() -> dict:
     return Hotel.objects.aggregate(total=Count("id"), active=Count("id", filter=Q(is_active=True)))
+
+
+def previous(period: Period) -> Period:
+    """Kipindi cha urefu ule ule kilichotangulia (kwa kulinganisha ↑/↓ kwenye dashboard)."""
+    end = period.start - timedelta(days=1)
+    return Period(end - timedelta(days=period.days - 1), end, period.key, "Previous period")
+
+
+def change(now: int, before: int) -> dict | None:
+    """Mabadiliko kwa asilimia dhidi ya kipindi kilichopita; None kama hakuna cha kulinganisha."""
+    if not before:
+        return {"pct": None, "up": True, "new": bool(now)} if now else None
+    pct = round((now - before) * 100 / before)
+    return {"pct": abs(pct), "up": pct >= 0, "new": False}
+
+
+def recent_activity(limit=8) -> list[dict]:
+    """Matukio ya karibuni (scan, Book, booking) kwa lugha rahisi, mapya kwanza."""
+    items = []
+    for s in ScanEvent.objects.filter(is_bot=False).select_related("hotel").order_by("-created_at")[:limit]:
+        items.append({"kind": "scan", "at": s.created_at, "hotel": s.hotel,
+                      "text": f"A guest scanned the QR{f' on {s.device}' if s.device else ''}"})
+    for c in BookClick.objects.filter(is_bot=False).select_related("hotel").order_by("-created_at")[:limit]:
+        items.append({"kind": "click", "at": c.created_at, "hotel": c.hotel, "text": f"Tapped Book · {c.label}"})
+    for b in Booking.objects.select_related("hotel").order_by("-created_at")[:limit]:
+        items.append({"kind": "booking", "at": b.created_at, "hotel": b.hotel, "text": f"Booking recorded · {b.service_label}",
+                      "amount": b.amount, "currency": b.currency, "status": b.status})
+    return sorted(items, key=lambda i: i["at"], reverse=True)[:limit]
