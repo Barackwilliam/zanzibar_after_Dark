@@ -111,9 +111,9 @@
 
   /* Kompyuta: fremu kubwa kushoto, maelezo kulia (yanajisogeza yenyewe) */
   @media (min-width: 64rem) {
-    .rp { display: grid; grid-template-columns: minmax(0, 1fr) 27rem; grid-template-rows: auto minmax(0, 1fr); height: 100vh; padding: 0; overflow: hidden; }
-    .rp-top { grid-column: 2; grid-row: 1; padding: 1.6rem 1.8rem .4rem; }
-    .rp-map { grid-column: 1; grid-row: 1 / 3; display: grid; place-items: center; padding: 1.2rem 0 1.2rem 1.6rem; }
+    .rp { display: grid; grid-template-columns: auto minmax(0, 27rem); justify-content: center; column-gap: 2.2rem; grid-template-rows: auto minmax(0, 1fr); height: 100vh; padding: 0; overflow: hidden; }
+    .rp-top { grid-column: 2; grid-row: 1; padding: 1.6rem 1.6rem .4rem 0; }
+    .rp-map { grid-column: 1; grid-row: 1 / 3; display: grid; place-items: center; padding: 1.2rem 0 1.2rem 1.6rem; justify-items: end; }
     .frame { width: min(calc(100vh - 6.4rem), calc(100vw - 33rem)); padding: 12px 12px 0; border-radius: 1.8rem; }
     .frame::before { inset: 5px; border-radius: calc(1.8rem - 5px); }
     .map { border-radius: 1.2rem; --u: var(--jd); }
@@ -124,7 +124,7 @@
     .scale { left: 14px; bottom: 14px; }
     .cartouche { padding: .8rem .7rem .9rem; }
     .cartouche b { font-size: 1.25rem; }
-    .rp-side { grid-column: 2; grid-row: 2; overflow-y: auto; padding: 1rem 1.8rem 1.6rem; scrollbar-width: thin; }
+    .rp-side { grid-column: 2; grid-row: 2; overflow-y: auto; padding: 1rem 1.6rem 1.6rem 0; scrollbar-width: thin; }
     .rp-tabs { flex-direction: column; overflow: visible; margin: -.3rem 0 0; padding: 0; }
     .rp-tabs label { width: auto; min-height: 0; display: flex; align-items: center; gap: .8rem; padding: .7rem .9rem; }
     .rp-tabs small { width: 3.4rem; flex: none; }
