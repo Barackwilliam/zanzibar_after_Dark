@@ -12,15 +12,26 @@
 </head>
 <body>
 <div class="auth">
-  <div class="auth-bg" aria-hidden="true"><img src="{% static 'brand/login.webp' %}" alt=""></div>
+  <div class="auth-bg" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 63.99rem)" srcset="{% static 'brand/login-m.webp' %}">
+      <img src="{% static 'brand/login.webp' %}" alt="" fetchpriority="high">
+    </picture>
+    <i class="auth-sun"></i>
+  </div>
+
+  <header class="auth-brand">
+    <img src="{% static 'brand/logo-128.webp' %}" width="44" height="44" alt="">
+    <div><b>Zanzibar After Dark</b><small>Partner portal</small></div>
+  </header>
 
   <aside class="auth-art" aria-hidden="true">
-    <p class="eyebrow gold">Partner portal</p>
+    <div class="auth-scan"><span class="qr">{% include "portal/includes/icon.html" with name="qr" %}<i></i></span><div><b>Every QR, live</b><small>Scans, bookings and commission in one place</small></div></div>
     <h2>Every hotel, every scan, every booking. <span>One place.</span></h2>
     <ol class="auth-flow">
-      <li><i>{% include "portal/includes/icon.html" with name="scan" %}</i><b>Guest scans the QR</b><small>in the hotel room or lobby</small></li>
-      <li><i>{% include "portal/includes/icon.html" with name="click" %}</i><b>Books on WhatsApp</b><small>with the hotel Ref inside</small></li>
-      <li><i>{% include "portal/includes/icon.html" with name="money" %}</i><b>You see it here</b><small>sales and commission, live</small></li>
+      <li><i>{% include "portal/includes/icon.html" with name="scan" %}</i><b><span class="lg:hidden">Scan QR</span><span class="hidden lg:inline">Guest scans the QR</span></b><small>in the hotel room or lobby</small></li>
+      <li><i>{% include "portal/includes/icon.html" with name="click" %}</i><b><span class="lg:hidden">Book on WhatsApp</span><span class="hidden lg:inline">Books on WhatsApp</span></b><small>with the hotel Ref inside</small></li>
+      <li><i>{% include "portal/includes/icon.html" with name="money" %}</i><b><span class="lg:hidden">See it here</span><span class="hidden lg:inline">You see it here</span></b><small>sales and commission, live</small></li>
     </ol>
   </aside>
 
@@ -28,12 +39,12 @@
     <div class="auth-box">
       <div class="auth-logo"><img src="{% static 'brand/logo-256.webp' %}" width="96" height="96" alt="Zanzibar After Dark"></div>
       <div class="text-center">
-        <p class="eyebrow gold">Zanzibar After Dark</p>
-        <h1 class="text-[2rem] leading-tight font-bold tracking-tight">Welcome back</h1>
+        <p class="eyebrow gold hidden lg:block">Management dashboard</p>
+        <h1>Welcome back</h1>
         <p class="mt-1.5 text-sm text-mute">Sign in to your management dashboard.</p>
       </div>
 
-      <form method="post" class="mt-7 space-y-4" data-loading>
+      <form method="post" class="mt-6 space-y-4" data-loading>
         {% csrf_token %}
         {% for error in form.non_field_errors %}<div class="flash error" role="alert">{{ error }}</div>{% endfor %}
         <div class="field">

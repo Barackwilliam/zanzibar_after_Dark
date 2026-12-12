@@ -262,35 +262,61 @@
   .empty svg { @apply size-10 rounded-2xl bg-cyan/10 p-2.5 text-cyan; }
 
   /* ---------- Login ---------- */
-  /* Login: picha nzima nyuma; simu = picha juu + kadi inayopanda; kompyuta = maneno kushoto + kadi ya kioo kulia */
-  .auth { @apply relative grid min-h-dvh overflow-hidden lg:grid-cols-[1.15fr_1fr]; }
-  .auth-bg { @apply absolute inset-x-0 top-0 h-[40vh] overflow-hidden lg:inset-0 lg:h-auto; }
-  .auth-bg img { @apply size-full object-cover; animation: drift 30s ease-out both; }
+  /* Login: picha ya machweo ya safari nyuma (simu: picha wima, skrini nzima).
+     Simu = brand juu, kichwa juu ya picha, fomu kama "sheet" inayopanda kutoka chini.
+     Kompyuta = brand + maneno + kadi ya QR inayoskani kushoto, kadi ya kioo kulia. */
+  .auth { @apply relative flex min-h-dvh flex-col overflow-hidden lg:grid lg:grid-cols-[1.12fr_1fr] lg:grid-rows-[auto_1fr]; }
+  .auth-bg { @apply fixed inset-0 overflow-hidden; }
+  .auth-bg img { @apply size-full object-cover object-[50%_40%]; animation: drift 32s ease-out both; }
   .auth-bg::after { content: ""; @apply absolute inset-0;
-    background: linear-gradient(180deg, rgb(5 10 24 / .15) 0%, rgb(5 10 24 / .55) 60%, var(--color-night) 100%); }
-  .auth-art { @apply relative z-10 hidden flex-col justify-end p-12 lg:flex; }
-  .auth-art h2 { @apply max-w-xl text-[2.9rem] leading-[1.05] font-bold tracking-tight; text-shadow: 0 10px 40px rgb(0 0 0 / .5); }
-  .auth-art h2 span { background: linear-gradient(90deg, #1CC8F0, #E9B872); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    background: linear-gradient(180deg, rgb(5 10 24 / .55) 0%, rgb(5 10 24 / .05) 26%, rgb(5 10 24 / .1) 48%, rgb(5 10 24 / .85) 72%, var(--color-night) 100%); }
+  .auth-sun { @apply hidden lg:block; @apply pointer-events-none absolute top-[33%] left-[55%] size-64 -translate-x-1/2 -translate-y-1/2 rounded-full mix-blend-screen lg:top-[42%] lg:left-[58%] lg:size-[24rem];
+    background: radial-gradient(circle, rgb(255 190 120 / .55), rgb(255 140 80 / .18) 40%, transparent 70%); animation: glow 6s ease-in-out infinite; }
+
+  .auth-brand { @apply relative z-10 flex lg:col-start-1 lg:row-start-1 items-center gap-3 px-5 pt-[max(1.1rem,env(safe-area-inset-top))] lg:px-12 lg:pt-10; }
+  .auth-brand img { @apply size-11 rounded-full ring-2 ring-white/25; box-shadow: 0 0 24px rgb(28 200 240 / .45); }
+  .auth-brand b { @apply block text-[.8rem] font-bold tracking-[.2em] uppercase; text-shadow: 0 2px 12px rgb(0 0 0 / .6); }
+  .auth-brand small { @apply mt-0.5 inline-block rounded-full bg-white/12 px-2 py-0.5 text-[.65rem] font-semibold tracking-wide text-gold ring-1 ring-white/15 backdrop-blur-md; }
+
+  .auth-art { @apply relative z-10 flex flex-1 flex-col justify-end px-6 pt-6 pb-5 lg:col-start-1 lg:row-start-2 lg:px-12 lg:pb-12; }
+  .auth-art h2 { @apply max-w-xl text-[1.7rem] leading-[1.08] font-bold tracking-tight lg:text-[3.1rem]; text-shadow: 0 10px 40px rgb(0 0 0 / .55); animation: rise .7s ease-out both; }
+  .auth-art h2 span { white-space: nowrap; background: linear-gradient(90deg, #FFD08A, #FF9F6B 55%, #1CC8F0); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .eyebrow.gold { @apply text-gold; }
-  .auth-flow { @apply mt-8 grid max-w-2xl grid-cols-3 gap-3; }
-  .auth-flow li { @apply relative rounded-2xl border border-white/12 bg-night/45 p-4 text-sm backdrop-blur-xl; animation: rise .6s ease-out both; }
-  .auth-flow li:nth-child(2) { animation-delay: .12s; } .auth-flow li:nth-child(3) { animation-delay: .24s; }
-  .auth-flow li:not(:last-child)::after { content: "→"; @apply absolute top-1/2 -right-3 z-10 grid size-6 -translate-y-1/2 place-items-center rounded-full bg-panel-2 text-xs text-gold ring-1 ring-white/15; }
-  .auth-flow i { @apply mb-3 grid size-9 place-items-center rounded-xl bg-cyan/15 text-cyan ring-1 ring-cyan/25; }
-  .auth-flow i svg { @apply size-5; }
+  @media (max-height: 700px) and (max-width: 63.99rem) { .auth .auth-flow { display: none; } .auth .auth-art { padding-top: 1rem; } }
+  .auth-scan { @apply mb-8 hidden w-fit items-center gap-4 rounded-2xl border border-white/15 bg-night/40 py-3 pr-5 pl-3 backdrop-blur-xl lg:flex; animation: rise .6s ease-out both; }
+  .auth-scan .qr { @apply relative grid size-14 place-items-center overflow-hidden rounded-xl bg-white text-night; }
+  .auth-scan .qr svg { @apply size-9; }
+  .auth-scan .qr i { @apply absolute inset-x-1 h-0.5 rounded-full bg-cyan; box-shadow: 0 0 12px 2px rgb(28 200 240 / .8); animation: scanline 2.4s ease-in-out infinite; }
+  .auth-scan b { @apply block text-sm font-semibold; }
+  .auth-scan small { @apply mt-0.5 flex items-center gap-1.5 text-xs text-mute; }
+  .auth-scan small::before { content: ""; @apply size-1.5 rounded-full bg-good; animation: pulse-g 1.8s infinite; }
+  .auth-flow { @apply mt-4 flex flex-wrap gap-1.5 lg:mt-8 lg:grid lg:max-w-2xl lg:grid-cols-3 lg:gap-3; }
+  .auth-flow li { @apply relative flex items-center gap-2 rounded-full border border-white/15 bg-night/45 py-1 pr-2.5 pl-1 text-[.68rem] font-semibold whitespace-nowrap backdrop-blur-xl
+    lg:block lg:rounded-2xl lg:p-4 lg:text-sm; animation: rise .6s ease-out both; }
+  .auth-flow li:nth-child(2) { animation-delay: .1s; } .auth-flow li:nth-child(3) { animation-delay: .2s; }
+  .auth-flow li:not(:last-child)::after { content: "→"; @apply absolute top-1/2 -right-3 z-10 hidden size-6 -translate-y-1/2 place-items-center rounded-full bg-panel-2 text-xs text-gold ring-1 ring-white/15 lg:grid; }
+  .auth-flow i { @apply grid size-5 place-items-center rounded-full bg-cyan/15 text-cyan ring-1 ring-cyan/25 lg:mb-3 lg:size-9 lg:rounded-xl; }
+  .auth-flow i svg { @apply size-3 lg:size-5; }
   .auth-flow b { @apply block font-semibold; }
-  .auth-flow small { @apply mt-0.5 block text-xs text-mute; }
-  .auth-panel { @apply relative z-10 flex flex-col justify-end px-4 pt-[30vh] pb-6 sm:px-8 lg:justify-center lg:p-12; }
-  .auth-box { @apply relative mx-auto w-full max-w-[26rem] rounded-[1.8rem] p-6 sm:p-8; animation: rise .6s ease-out both;
-    border: 1px solid transparent;
-    background: linear-gradient(rgb(11 21 41 / .82), rgb(11 21 41 / .82)) padding-box,
-                linear-gradient(150deg, rgb(28 200 240 / .55), rgb(255 255 255 / .08) 40%, rgb(233 184 114 / .45)) border-box;
-    backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
-    box-shadow: 0 40px 90px -30px rgb(0 0 0 / .85); }
-  .auth-logo { @apply relative mx-auto -mt-16 mb-5 size-20 lg:-mt-0 lg:size-[4.5rem]; }
-  .auth-logo::before { content: ""; @apply absolute -inset-3 rounded-full blur-xl; background: conic-gradient(from 0deg, #1CC8F0, #8B7CF6, #E9B872, #1CC8F0); opacity: .55; animation: spin 8s linear infinite; }
+  .auth-flow small { @apply mt-0.5 hidden text-xs font-normal text-mute lg:block; }
+
+  .auth-panel { @apply relative z-10 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:items-center lg:justify-center lg:p-12; }
+  .auth-box { @apply relative w-full rounded-t-[2rem] px-5 pt-7 pb-[max(1.2rem,env(safe-area-inset-bottom))]
+    lg:max-w-[26rem] lg:rounded-[1.8rem] lg:p-8; animation: sheet .7s cubic-bezier(.2,.8,.2,1) both;
+    border: 1px solid transparent; border-bottom-width: 0;
+    background: linear-gradient(rgb(9 17 34 / .86), rgb(9 17 34 / .86)) padding-box,
+                linear-gradient(160deg, rgb(255 190 120 / .55), rgb(255 255 255 / .06) 40%, rgb(28 200 240 / .5)) border-box;
+    backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%);
+    box-shadow: 0 -30px 70px -30px rgb(0 0 0 / .8); }
+  .auth-box::before { content: ""; @apply absolute top-2.5 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-white/20 lg:hidden; }
+  @media (min-width: 64rem) { .auth-box { border-bottom-width: 1px; box-shadow: 0 40px 90px -30px rgb(0 0 0 / .85); } }
+  .auth-logo { @apply relative mx-auto mb-5 hidden size-[4.5rem] lg:block; }
+  .auth-logo::before { content: ""; @apply absolute -inset-3 rounded-full blur-xl; background: conic-gradient(from 0deg, #1CC8F0, #FF9F6B, #E9B872, #1CC8F0); opacity: .55; animation: spin 8s linear infinite; }
   .auth-logo img { @apply relative size-full rounded-full ring-2 ring-white/20; }
-  .auth-secure { @apply mt-6 flex items-center justify-center gap-2 text-center text-[.72rem] text-mute; }
+  .auth-box h1 { @apply text-[1.75rem] leading-tight font-bold tracking-tight lg:text-[2rem]; }
+  .auth-box .icon-input input { @apply transition-shadow; }
+  .auth-box .icon-input input:focus { box-shadow: 0 0 0 4px rgb(28 200 240 / .15); }
+  .auth-secure { @apply mt-5 flex items-center justify-center gap-2 text-center text-[.72rem] text-mute; }
   .auth-secure span { @apply size-4 shrink-0 text-good; }
   .icon-input { @apply relative; }
   .icon-input > svg { @apply pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-mute; }
@@ -303,6 +329,9 @@
 @keyframes pop { from { opacity: 0; transform: scale(.96) translateY(-4px); } to { opacity: 1; transform: none; } }
 @keyframes drift { from { transform: scale(1.1); } to { transform: scale(1); } }
 @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes sheet { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes glow { 50% { opacity: .6; transform: translate(-50%, -50%) scale(1.08); } }
+@keyframes scanline { 0%, 100% { top: 12%; } 50% { top: 84%; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
