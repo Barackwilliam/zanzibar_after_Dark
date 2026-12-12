@@ -138,7 +138,7 @@
 {% if qr_hotel %}
 <section class="card qr-preview mt-4" id="qr">
   <div class="qr-art">
-    <img src="{% url 'portal:hotel-qr' qr_hotel.pk 'poster-preview' %}?preview=1" alt="QR poster for {{ qr_hotel.name }}" width="620" height="874" loading="lazy">
+    <img src="{% url 'portal:hotel-qr' qr_hotel.pk 'poster-preview' %}?preview=1&amp;v={{ qr_fp }}" alt="QR poster for {{ qr_hotel.name }}" width="620" height="874" loading="lazy">
   </div>
   <div class="min-w-0">
     <h2 class="card-title">QR poster preview</h2>

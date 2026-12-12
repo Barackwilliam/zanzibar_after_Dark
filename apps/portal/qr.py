@@ -7,12 +7,16 @@ Module ni miraba yenye pembe laini na kitovu cha "macho" ni teal: muonekano wa k
 (umepimwa kwa ZXing na OpenCV, pamoja na kupunguzwa, kuzungushwa na ukungu).
 """
 
+import hashlib
+import logging
 from functools import lru_cache
 from io import BytesIO
 
 import segno
 from django.conf import settings
 from django.contrib.staticfiles import finders
+from django.core.files.base import ContentFile
+from django.core.files.storage import default_storage
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 NAVY = "#060C1D"
@@ -192,10 +196,29 @@ def _vgrad(w: int, h: int, color, stops) -> Image.Image:
 
 def _shadow_text(card, xy, text, font, fill, anchor, blur, alpha=150):
     """Maandishi yenye kivuli laini (yasomeke juu ya picha)."""
-    layer = Image.new("RGBA", card.size, (0, 0, 0, 0))
-    ImageDraw.Draw(layer).text((xy[0], xy[1] + blur * .4), text, font=font, fill=(3, 18, 70, alpha), anchor=anchor)
-    card.alpha_composite(layer.filter(ImageFilter.GaussianBlur(blur)))
+    pos = (xy[0], xy[1] + blur * .4)
+    box = ImageDraw.Draw(card).textbbox(pos, text, font=font, anchor=anchor)
+    _soft(card, box, blur, lambda d, dx, dy: d.text((pos[0] + dx, pos[1] + dy), text, font=font, fill=(3, 18, 70, alpha), anchor=anchor))
     ImageDraw.Draw(card).text(xy, text, font=font, fill=fill, anchor=anchor)
+
+
+def _soft(card, box, blur, paint):
+    """Kivuli/mng'ao laini, lakini blur inafanyika kwenye eneo lake tu (sio poster nzima),
+    na blur kubwa inafanyika kwenye nakala ndogo. Ndiyo inayofanya poster itoke haraka."""
+    pad = round(blur * 3) + 2
+    x0, y0 = max(0, round(box[0]) - pad), max(0, round(box[1]) - pad)
+    x1, y1 = min(card.width, round(box[2]) + pad), min(card.height, round(box[3]) + pad)
+    if x1 <= x0 or y1 <= y0:
+        return
+    layer = Image.new("RGBA", (x1 - x0, y1 - y0), (0, 0, 0, 0))
+    paint(ImageDraw.Draw(layer), -x0, -y0)
+    f = max(1, int(blur // 8))
+    if f > 1:
+        small = layer.resize((max(1, layer.width // f), max(1, layer.height // f)), Image.BOX)
+        layer = small.filter(ImageFilter.GaussianBlur(blur / f)).resize(layer.size, Image.BILINEAR)
+    else:
+        layer = layer.filter(ImageFilter.GaussianBlur(blur))
+    card.alpha_composite(layer, (x0, y0))
 
 
 def _icon(draw, kind, cx, cy, r, width):
@@ -234,9 +257,8 @@ def poster(hotel, site, size=A4) -> Image.Image:
         card.paste(_cover(hero, w, h), (0, 0))
         card.alpha_composite(Image.new("RGBA", (w, h), (0, 70, 200, 35)))
     card.alpha_composite(_vgrad(w, h, BLUE_TOP, [(0, 255), (.26, 230), (.42, 110), (.58, 25), (.82, 70), (1, 210)]))
-    glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).ellipse((w * .05, 380 * u, w * .95, 1150 * u), fill=(30, 120, 240, 60))
-    card.alpha_composite(glow.filter(ImageFilter.GaussianBlur(110 * u)))
+    oval = (w * .05, 380 * u, w * .95, 1150 * u)
+    _soft(card, oval, 110 * u, lambda d, dx, dy: d.ellipse((oval[0] + dx, oval[1] + dy, oval[2] + dx, oval[3] + dy), fill=(30, 120, 240, 60)))
     draw = ImageDraw.Draw(card)
 
     # 2. Logo | ZANZIBAR / AFTER DARK
@@ -286,9 +308,8 @@ def poster(hotel, site, size=A4) -> Image.Image:
     # 5. QR kwenye kadi nyeupe yenye mpaka wa njano
     box = round(560 * u)
     bx, by = round((w - box) / 2), round(548 * u)
-    shadow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle((bx, by + 26 * u, bx + box, by + box + 40 * u), radius=50 * u, fill=(2, 14, 60, 170))
-    card.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(34 * u)))
+    rect = (bx, by + 26 * u, bx + box, by + box + 40 * u)
+    _soft(card, rect, 34 * u, lambda d, dx, dy: d.rounded_rectangle((rect[0] + dx, rect[1] + dy, rect[2] + dx, rect[3] + dy), radius=50 * u, fill=(2, 14, 60, 170)))
     draw = ImageDraw.Draw(card)
     draw.rounded_rectangle((bx - 14 * u, by - 14 * u, bx + box + 14 * u, by + box + 14 * u), radius=56 * u, fill=YELLOW)
     draw.rounded_rectangle((bx, by, bx + box, by + box), radius=44 * u, fill=WHITE)
@@ -368,3 +389,76 @@ def poster_png(hotel, site, preview=False) -> bytes:
 
 def poster_pdf(hotel, site) -> bytes:
     return _save(poster(hotel, site), "pdf")
+
+
+# ---- Kuhifadhi files zilizotengenezwa ----
+# Poster ya A4 inachukua sekunde kadhaa kwenye server ndogo (Render free). Kwa hiyo kila file linatengenezwa
+# mara moja tu na kuhifadhiwa kwenye storage (Supabase kwenye production). Alama (fingerprint) inabadilika
+# yenyewe jina/link ya hoteli, tagline au picha ya theme ikibadilika, na file linatengenezwa upya.
+DESIGN_VERSION = 2  # ongeza ukibadilisha design ya poster/QR
+CACHE_DIR = "qr-cache"
+log = logging.getLogger(__name__)
+
+
+def fingerprint(hotel, site) -> str:
+    from apps.guest.content import theme_for
+
+    theme = theme_for(hotel, site)
+    parts = [DESIGN_VERSION, hotel.ref_code, hotel.name, hotel_url(hotel), site.tagline,
+             theme.pk, theme.hero_image.name if theme.hero_image else ""]
+    return hashlib.sha1("|".join(map(str, parts)).encode()).hexdigest()[:12]
+
+
+def _cache_name(hotel, kind, ext, fp) -> str:
+    return f"{CACHE_DIR}/{hotel.ref_code}-{kind}-{fp}.{ext}"
+
+
+def is_cached(hotel, site, kind, ext, fp=None) -> bool:
+    try:
+        return default_storage.exists(_cache_name(hotel, kind, ext, fp or fingerprint(hotel, site)))
+    except Exception:
+        return False
+
+
+def cached(hotel, site, kind, ext, make, fp=None) -> bytes:
+    """Rudisha file lililohifadhiwa; kama halipo, litengeneze, lihifadhi, na ufute matoleo ya zamani."""
+    fp = fp or fingerprint(hotel, site)
+    name = _cache_name(hotel, kind, ext, fp)
+    try:
+        if default_storage.exists(name):
+            with default_storage.open(name, "rb") as f:
+                return f.read()
+    except Exception:  # storage ikisumbua, tengeneza tu (isishindwe)
+        log.warning("qr cache read failed: %s", name, exc_info=True)
+    data = make()
+    try:
+        prefix = f"{hotel.ref_code}-{kind}-"
+        _dirs, files = default_storage.listdir(CACHE_DIR) if default_storage.exists(CACHE_DIR) else ([], [])
+        for old in files:
+            if old.startswith(prefix) and old.endswith(f".{ext}"):
+                default_storage.delete(f"{CACHE_DIR}/{old}")
+        default_storage.save(name, ContentFile(data))
+    except Exception:
+        log.warning("qr cache write failed: %s", name, exc_info=True)
+    return data
+
+
+# Files zote za hoteli moja: kind -> (ext, content type, jina la file, kitengenezaji)
+FILES = {
+    "svg": ("svg", "image/svg+xml", "qr.svg", lambda h, s: qr_svg(h)),
+    "png": ("png", "image/png", "qr.png", lambda h, s: qr_png(h)),
+    "card": ("png", "image/png", "card.png", card_png),
+    "pdf": ("pdf", "application/pdf", "card.pdf", card_pdf),
+    "poster": ("pdf", "application/pdf", "poster-A4.pdf", poster_pdf),
+    "poster-png": ("png", "image/png", "poster-A4.png", poster_png),
+    "poster-preview": ("webp", "image/webp", "poster.webp", lambda h, s: poster_png(h, s, preview=True)),
+}
+# Zinazoingia kwenye ZIP ya hoteli zote
+PACK = ("poster", "pdf", "png", "svg")
+
+
+def get_file(hotel, site, kind, fp=None) -> bytes:
+    ext, _type, _name, make = FILES[kind]
+    if kind == "svg":  # ndogo na ya haraka: haihitaji kuhifadhiwa
+        return make(hotel, site)
+    return cached(hotel, site, kind, ext, lambda: make(hotel, site), fp)

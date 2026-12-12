@@ -5,7 +5,7 @@ import zipfile
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.db.models import Count, ProtectedError, Q
-from django.http import Http404, HttpResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse, reverse_lazy
 from django.utils.text import slugify
@@ -90,6 +90,7 @@ class DashboardView(StaffRequired, TemplateView):
         return {
             "qr_hotels": qr_hotels,
             "qr_hotel": qr_hotel,
+            "qr_fp": qr.fingerprint(qr_hotel, SiteSettings.load()) if qr_hotel else "",
             "qr_url": qr.hotel_url(qr_hotel) if qr_hotel else "",
             "qr_temp_domain": "onrender.com" in qr.hotel_url(qr_hotel) or "localhost" in qr.hotel_url(qr_hotel) if qr_hotel else False,
             **super().get_context_data(**kwargs),
@@ -143,6 +144,7 @@ class HotelDetailView(StaffRequired, TemplateView):
             "chart": chart, "chart_json": json.dumps(chart["points"]),
             "top_services": charts.bar_rows(stats.top_services(period, hotel), "n"),
             "public_url": qr.hotel_url(hotel),
+            "qr_fp": qr.fingerprint(hotel, SiteSettings.load()),
             "recent_bookings": hotel.bookings.select_related("category")[:8],
         }
 
@@ -180,28 +182,54 @@ class HotelDeleteView(ConfirmDelete):
 class HotelQRView(StaffRequired, View):
     def get(self, request, pk, kind):
         hotel = get_object_or_404(Hotel, pk=pk)
-        name = f"{hotel.ref_code}-{slugify(hotel.name)}"
-        site = SiteSettings.load()
-        makers = {
-            "svg": (lambda: qr.qr_svg(hotel), "image/svg+xml", f"{name}-qr.svg"),
-            "png": (lambda: qr.qr_png(hotel), "image/png", f"{name}-qr.png"),
-            "card": (lambda: qr.card_png(hotel, site), "image/png", f"{name}-card.png"),
-            "pdf": (lambda: qr.card_pdf(hotel, site), "application/pdf", f"{name}-card.pdf"),
-            "poster": (lambda: qr.poster_pdf(hotel, site), "application/pdf", f"{name}-poster-A4.pdf"),
-            "poster-png": (lambda: qr.poster_png(hotel, site), "image/png", f"{name}-poster-A4.png"),
-            "poster-preview": (lambda: qr.poster_png(hotel, site, preview=True), "image/webp", f"{name}-poster.webp"),
-        }
-        if kind not in makers:
+        if kind not in qr.FILES:
             raise Http404
-        make, content_type, filename = makers[kind]
-        response = HttpResponse(make(), content_type=content_type)
+        site = SiteSettings.load()
+        _ext, content_type, suffix, _make = qr.FILES[kind]
+        response = HttpResponse(qr.get_file(hotel, site, kind), content_type=content_type)
         disposition = "inline" if request.GET.get("preview") else "attachment"
-        response["Content-Disposition"] = f'{disposition}; filename="{filename}"'
+        response["Content-Disposition"] = f'{disposition}; filename="{hotel.ref_code}-{slugify(hotel.name)}-{suffix}"'
+        if request.GET.get("v"):  # link yenye alama ya toleo: browser inaweza kuiweka muda mrefu
+            response["Cache-Control"] = "private, max-age=2592000, immutable"
         return response
 
 
+class HotelQRWarmView(StaffRequired, View):
+    """Tayarisha (tengeneza na hifadhi) files za ZIP kwa hoteli moja. Ukurasa wa maandalizi unaita hii
+    hoteli moja baada ya nyingine, ili kila ombi libaki chini ya muda wa server."""
+
+    def post(self, request, pk):
+        hotel = get_object_or_404(Hotel, pk=pk, is_active=True)
+        site = SiteSettings.load()
+        fp = qr.fingerprint(hotel, site)
+        for kind in qr.PACK:
+            qr.get_file(hotel, site, kind, fp)
+        return JsonResponse({"ok": True, "ref": hotel.ref_code})
+
+
+class QRPackPrepareView(StaffRequired, TemplateView):
+    """Ukurasa wenye progress: unatayarisha hoteli zilizobaki, kisha unapakua ZIP yenyewe."""
+
+    template_name = "portal/hotels/qr_pack.html"
+
+    def get_context_data(self, **kwargs):
+        site = SiteSettings.load()
+        hotels = list(Hotel.objects.filter(is_active=True).order_by("ref_code"))
+        rows = []
+        for hotel in hotels:
+            fp = qr.fingerprint(hotel, site)
+            ready = all(qr.is_cached(hotel, site, k, qr.FILES[k][0], fp) for k in qr.PACK if k != "svg")
+            rows.append({"hotel": hotel, "ready": ready,
+                         "warm_url": reverse("portal:hotel-qr-warm", args=[hotel.pk])})
+        todo = sum(not r["ready"] for r in rows)
+        return super().get_context_data(rows=rows, todo=todo, done=len(rows) - todo, **kwargs)
+
+
 class QRPackView(StaffRequired, View):
-    """Kadi za PDF + QR za PNG za hoteli zote hai, ndani ya ZIP moja (kwa kuchapisha kwa pamoja)."""
+    """Poster A4 (PDF) + QR za PNG/SVG za hoteli zote hai, ndani ya ZIP moja (kwa kuchapisha kwa pamoja).
+    Files zinachukuliwa kutoka storage (zilizotayarishwa), kwa hiyo ZIP inatoka haraka."""
+
+    folders = {"poster": "posters-A4", "pdf": "cards-A6", "png": "qr", "svg": "qr"}
 
     def get(self, request):
         site = SiteSettings.load()
@@ -209,10 +237,9 @@ class QRPackView(StaffRequired, View):
         with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as zf:
             for hotel in Hotel.objects.filter(is_active=True).order_by("ref_code"):
                 name = f"{hotel.ref_code}-{slugify(hotel.name)}"
-                zf.writestr(f"posters-A4/{name}-poster-A4.pdf", qr.poster_pdf(hotel, site))
-                zf.writestr(f"cards-A6/{name}-card.pdf", qr.card_pdf(hotel, site))
-                zf.writestr(f"qr/{name}-qr.png", qr.qr_png(hotel))
-                zf.writestr(f"qr/{name}-qr.svg", qr.qr_svg(hotel))
+                fp = qr.fingerprint(hotel, site)
+                for kind in qr.PACK:
+                    zf.writestr(f"{self.folders[kind]}/{name}-{qr.FILES[kind][2]}", qr.get_file(hotel, site, kind, fp))
         response = HttpResponse(buffer.getvalue(), content_type="application/zip")
         response["Content-Disposition"] = 'attachment; filename="zanzibar-after-dark-qr-codes.zip"'
         return response

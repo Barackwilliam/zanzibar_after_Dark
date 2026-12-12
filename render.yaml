@@ -13,7 +13,7 @@ services:
       python manage.py migrate --noinput &&
       python manage.py seed_demo --no-hotels --once &&
       python manage.py ensure_admin
-    startCommand: gunicorn config.wsgi --bind 0.0.0.0:$PORT --access-logfile -
+    startCommand: gunicorn config.wsgi --bind 0.0.0.0:$PORT --timeout 90 --access-logfile -
     healthCheckPath: /healthz
     envVars:
       - key: DEBUG

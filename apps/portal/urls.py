@@ -19,11 +19,13 @@ urlpatterns = [
 
     path("hotels/", views.HotelListView.as_view(), name="hotels"),
     path("hotels/new/", views.HotelCreateView.as_view(), name="hotel-new"),
-    path("hotels/qr-pack.zip", views.QRPackView.as_view(), name="qr-pack"),
+    path("hotels/qr-pack/", views.QRPackPrepareView.as_view(), name="qr-pack"),
+    path("hotels/qr-pack.zip", views.QRPackView.as_view(), name="qr-pack-zip"),
     path("hotels/<int:pk>/", views.HotelDetailView.as_view(), name="hotel"),
     path("hotels/<int:pk>/edit/", views.HotelUpdateView.as_view(), name="hotel-edit"),
     path("hotels/<int:pk>/delete/", views.HotelDeleteView.as_view(), name="hotel-delete"),
     path("hotels/<int:pk>/qr/<str:kind>/", views.HotelQRView.as_view(), name="hotel-qr"),
+    path("hotels/<int:pk>/qr-warm/", views.HotelQRWarmView.as_view(), name="hotel-qr-warm"),
 
     path("services/", views.ServicesView.as_view(), name="services"),
     path("services/categories/new/", views.CategoryCreateView.as_view(), name="category-new"),

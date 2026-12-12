@@ -1,0 +1,34 @@
+{% extends "portal/base.html" %}
+{% block title %}All QR codes{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><p class="eyebrow">Hotels &amp; QR</p><h1 class="page-title">All QR codes</h1>
+    <p class="page-sub">One ZIP with the A4 poster, the A6 table card and the QR (PNG + SVG) of every active hotel.</p></div>
+  <div class="actions"><a class="btn btn-ghost" href="{% url 'portal:hotels' %}">Back to hotels</a></div>
+</div>
+
+<section class="card pack" data-qr-pack data-zip="{% url 'portal:qr-pack-zip' %}" data-todo="{{ todo }}">
+  {% csrf_token %}
+  {% if rows %}
+  <div class="pack-head">
+    <div>
+      <p class="pack-status" data-pack-status>{% if todo %}Preparing {{ todo }} hotel{{ todo|pluralize }}…{% else %}All files are ready.{% endif %}</p>
+      <p class="pack-note">Each poster is made once and saved, so next time the ZIP is ready right away. Keep this page open.</p>
+    </div>
+    <a class="btn btn-primary" data-pack-download href="{% url 'portal:qr-pack-zip' %}"{% if todo %} aria-disabled="true"{% endif %}>
+      {% include "portal/includes/icon.html" with name="download" %}<span data-label>Download ZIP</span></a>
+  </div>
+  <div class="pack-bar" role="progressbar" aria-label="Prepared hotels" aria-valuemin="0" aria-valuemax="{{ rows|length }}" aria-valuenow="{{ done }}" data-pack-bar><i style="width: {% widthratio done rows|length 100 %}%"></i></div>
+  <ul class="pack-list">
+    {% for r in rows %}
+    <li data-pack-row{% if not r.ready %} data-warm="{{ r.warm_url }}"{% endif %} class="{% if r.ready %}is-done{% endif %}">
+      <span class="ref">{{ r.hotel.ref_code }}</span><span class="pack-name">{{ r.hotel.name }}</span>
+      <span class="pack-state" data-state>{% if r.ready %}Ready{% else %}Waiting{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="text-mute">No active hotels yet. <a class="text-cyan" href="{% url 'portal:hotel-new' %}">Add the first one</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}

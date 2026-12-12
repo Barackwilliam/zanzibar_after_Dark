@@ -1,3 +1,5 @@
+import shutil
+import tempfile
 import zipfile
 from datetime import timedelta
 from decimal import Decimal
@@ -19,6 +21,11 @@ from apps.portal import stats
 class PortalTestCase(TestCase):
     def setUp(self):
         cache.clear()
+        media = tempfile.mkdtemp()  # files za QR zinazohifadhiwa zisiingie kwenye media/ halisi
+        self.addCleanup(shutil.rmtree, media, ignore_errors=True)
+        override = override_settings(MEDIA_ROOT=media)
+        override.enable()
+        self.addCleanup(override.disable)
         self.admin = User.objects.create_user("boss", password="Strong-Pass-123", is_staff=True)
         self.client.force_login(self.admin)
         self.hotel = Hotel.objects.create(name="Coral Bay", commission_rate=Decimal("10"))
@@ -100,6 +107,26 @@ class PageTests(PortalTestCase):
         self.assertIn("cards-A6/ZAD-H001-coral-bay-card.pdf", names)
         self.assertIn("posters-A4/ZAD-H001-coral-bay-poster-A4.pdf", names)
         self.assertFalse(any("paused" in n for n in names))
+
+    def test_qr_pack_is_prepared_hotel_by_hotel_then_served_from_storage(self):
+        from apps.core.models import SiteSettings
+        from apps.portal import qr
+
+        page = self.client.get("/portal/hotels/qr-pack/")
+        self.assertContains(page, f'data-warm="/portal/hotels/{self.hotel.pk}/qr-warm/"')
+        self.assertEqual(self.client.get(f"/portal/hotels/{self.hotel.pk}/qr-warm/").status_code, 405)
+        self.assertEqual(self.client.post(f"/portal/hotels/{self.hotel.pk}/qr-warm/").json()["ref"], "ZAD-H001")
+        self.assertContains(self.client.get("/portal/hotels/qr-pack/"), "All files are ready.")
+        site = SiteSettings.load()
+        self.assertTrue(qr.is_cached(self.hotel, site, "poster", "pdf"))
+        # Jina likibadilika poster inatengenezwa upya (alama mpya), na ya zamani inafutwa
+        old = qr.fingerprint(self.hotel, site)
+        self.hotel.name = "Coral Bay Resort"
+        self.hotel.save()
+        self.assertNotEqual(qr.fingerprint(self.hotel, site), old)
+        self.assertFalse(qr.is_cached(self.hotel, site, "poster", "pdf"))
+        qr.get_file(self.hotel, site, "poster")
+        self.assertFalse(qr.is_cached(self.hotel, site, "poster", "pdf", fp=old))
 
     def test_service_detail_page_is_edited_in_the_portal(self):
         form = self.client.get(f"/portal/services/categories/{self.safari.pk}/")

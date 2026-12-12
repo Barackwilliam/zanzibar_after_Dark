@@ -18,7 +18,7 @@
   <section class="card lg:row-span-2">
     <h2 class="card-title">QR poster</h2>
     <p class="mt-1 text-sm text-mute">This code never changes. Print it once and it keeps working.</p>
-    <img src="{% url 'portal:hotel-qr' hotel.pk 'poster-preview' %}?preview=1" alt="Wall poster for {{ hotel.name }}" width="620" height="877" class="mt-4 w-full rounded-xl border border-line shadow-[0_30px_60px_-30px_rgb(28_200_240/.5)]" loading="lazy">
+    <img src="{% url 'portal:hotel-qr' hotel.pk 'poster-preview' %}?preview=1&amp;v={{ qr_fp }}" alt="Wall poster for {{ hotel.name }}" width="620" height="877" class="mt-4 w-full rounded-xl border border-line shadow-[0_30px_60px_-30px_rgb(28_200_240/.5)]" loading="lazy">
     <div class="mt-4 grid grid-cols-2 gap-2">
       <a class="btn btn-primary col-span-2" href="{% url 'portal:hotel-qr' hotel.pk 'poster' %}">{% include "portal/includes/icon.html" with name="download" %}Wall poster A4 (PDF)</a>
       <a class="btn btn-ghost col-span-2" href="{% url 'portal:hotel-qr' hotel.pk 'pdf' %}">{% include "portal/includes/icon.html" with name="qr" %}Table card A6 (PDF)</a>

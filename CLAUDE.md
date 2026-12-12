@@ -138,6 +138,8 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - Hoteli iliyozimwa: QR inaonyesha ukurasa wa kawaida (Ref WEB) na scan hazihesabiwi.
 - QR: error correction H, navy juu ya nyeupe, logo katikati ~20%. Moduli zina pembe za mviringo lakini "macho" (finder patterns) ni ya mraba, kwa sababu macho ya mviringo yalishindwa kusomwa na OpenCV; imethibitishwa kwa ZXing + OpenCV (kupunguzwa, ukungu, kuzungushwa). Rangi za kinyume hazitumiki kwa sababu baadhi ya kamera haziwezi kuzisoma.
 - Poster ya ukutani (A4, 300dpi, PDF/PNG) na kadi ya meza (A6) zinatumia design moja ya mmiliki: bluu angavu juu ya picha ya hero ya theme, logo + ZANZIBAR / AFTER DARK, "Welcome to the Spice Island", Discover / Zanzibar / & Beyond (kutoka tagline), QR KUBWA kwenye kadi nyeupe yenye mpaka wa njano, hatua 3 (duara la navy + kidonge cha njano), upau wa navy chini wenye jina la hoteli + Ref. Pillow tu; QR imepimwa kusomeka (OpenCV + ZXing) kwa A4, A6 na nakala ndogo. Preview ya WebP iko kwenye ukurasa wa hoteli NA kwenye dashboard (kadi "QR poster preview": chagua hoteli, link ya QR, onyo kama bado ni onrender/localhost, downloads).
+- Files za QR (poster A4/A6, PNG, preview) zinatengenezwa mara moja tu na kuhifadhiwa kwenye storage (`qr-cache/`, Supabase kwenye production) kwa alama (fingerprint: jina/link/tagline/theme + `qr.DESIGN_VERSION`); ukibadilisha design ya poster ongeza `DESIGN_VERSION`. Kwa sababu Render free ni polepole na ZIP ya hoteli zote ilizidi muda wa server (500). "All QR codes" ni ukurasa wa maandalizi (`/portal/hotels/qr-pack/`) unaotayarisha hoteli moja moja (`qr-warm/`) kwa progress, kisha unapakua ZIP. gunicorn `--timeout 90`.
+- Portal: kila link/fomu inaonyesha "inapakia" papo hapo (upau juu + spinner kwenye kitufe) na kubonyeza mara ya pili kunazuiwa (static/js/portal.js), kwa sababu watu walibonyeza mara nyingi.
 - Portal ni ya Kiingereza (UI, help texts, messages); comments za code zinaweza kuwa Kiswahili.
 - Muonekano wa portal: dark premium (Plus Jakarta Sans), kadi zenye mpaka wa gradient, sidebar yenye makundi; simu = upau wa juu wenye menu + upau wa chini unaoelea, majedwali (`.table.stack` + `data-label`) yanakuwa kadi. Inputs ni 16px kwenye simu ili iOS isi-zoom. Login = picha ya machweo ya safari skrini nzima (brand/login.webp; simu: login-m.webp wima), simu = fomu kama sheet inayopanda kutoka chini, kompyuta = kadi ya kioo yenye mpaka wa gradient + kadi ya QR inayoskani; hatua 3 za mfumo (hakuna data halisi kwenye ukurasa wa umma), kuona password na onyo la Caps Lock. Dashboard ni ya lugha rahisi: sentensi ya muhtasari, vitufe 4 vya haraka, KPIs zenye ↑/↓ dhidi ya kipindi kilichopita na sparkline, chart, safari ya mgeni (funnel), hoteli bora, shughuli za karibuni, huduma zinazoombwa, mauzo na gawio.
 - Ripoti ya PDF imeandikwa kwa mkono (apps/portal/pdf.py, fonts za ndani za PDF, logo kama JPEG) badala ya kuongeza dependency; ripoti ya mwezi + taarifa ya kila hoteli (`?hotel=`).
@@ -171,15 +173,15 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 Imekamilika:
 - `/` = dashboard; ujumbe mpya wa WhatsApp; ukurasa wa QR wa simu kama app; login na dashboard mpya (simu + kompyuta, screenshots); tests zinapita.
 - Ukurasa wa QR wa kadi tu (simu + kompyuta) na live route ya atlas yenye fremu (simu + kompyuta); imekaguliwa kwa screenshots, tests 55 zinapita.
-- Ramani halisi ya miinuko; kurasa za maelezo zina maudhui mepesi chini ya hero.
 - Day by day + live route kwa safari 5 (simu, kompyuta, ukurasa wa maelezo, ukurasa wa ramani; imekaguliwa kwa screenshots). Masharti mapya ya brochure (misimu, malipo, cancellation) yameingia.
 - Packages za safari (5, ngazi 3, bei 75 kutoka brochure) juu ya landing; ukurasa wa package wenye majedwali ya bei, masharti (deposit 30%, cancellation) na fomu ya WhatsApp; gridi ya bei kwenye portal. Imekaguliwa kwa screenshots (simu + kompyuta).
 - Maandalizi ya Render free: render.yaml, settings za Render, IP kutoka True-Client-IP, /healthz bila HTTPS redirect, `ensure_admin` + `seed_demo --once` (zote na tests); imejaribiwa kwa gunicorn production mode. docs/DEPLOY.md sehemu R (VPS ni mbadala).
 - Portal kamili (design mpya ya premium, simu kwanza): dashboard (salamu, vitufe vya haraka, KPIs, chart, hoteli bora, huduma zinazoombwa), hoteli + QR (SVG/PNG, poster A4 + kadi A6 kwa PDF, ZIP ya zote), huduma, muonekano (themes + preview), bookings + gawio, ripoti ya mwezi (PDF + Excel), taarifa ya PDF ya kila hoteli, Excel ya shughuli ghafi, kubadilisha password. Kurasa zote 11 zimekaguliwa kwenye iPhone (hakuna kupanuka nje ya skrini). Tests 55 kwa jumla.
-- Mteja anahariri maelezo ya kila ukurasa wa huduma kwenye portal (fields mpya + migration iliyojaza maudhui ya mwanzo).
 - Kurasa za maelezo za huduma zote 16 (simu + kompyuta, zimekaguliwa kwa screenshots, hakuna kupanuka nje ya skrini).
 - Models + migrations (core, hotels, catalog, analytics, bookings), tests za codes, gawio, picha na kinga ya RLS (imejaribiwa kwa roles za anon/authenticated).
 - Scaffold ya Django: settings kutoka env, Supabase DB (pamoja na pooler) na Storage, WhiteNoise, security headers, `/healthz` + tests. Imethibitishwa: tests, `check --deploy`, gunicorn.
+
+- Portal ya haraka: QR files zinahifadhiwa (ZIP ya pili ~1s), ukurasa wa maandalizi wa ZIP, loading kwenye kila kitufe; tests 56.
 
 Inaendelea:
 - Hakuna.
@@ -198,4 +200,4 @@ Inaendelea:
 6. Kupunguza uzito wa simu: picha ndogo (thumbnail ~200px) kwa duara/orodha; inahitaji field mpya kwenye Category (ruhusa ya schema kwanza).
 7. Hiari (haijaamuliwa kama ni ya ziada): link ya siri ya ripoti kwa kila hoteli.
 
-Ilisasishwa mwisho: 2026-12-12
+Ilisasishwa mwisho: 2026-12-12 (QR cache + loading)
