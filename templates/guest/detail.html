@@ -10,8 +10,6 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
 {% block og %}{% if item.image %}<meta property="og:image" content="{{ item.image.url }}">{% endif %}{% endblock %}
 
 {% block preload %}
-{% if item.image %}<link rel="preload" as="image" href="{{ item.image_small.url }}" media="(max-width: 47.99rem)" fetchpriority="high">
-<link rel="preload" as="image" href="{{ item.image.url }}" media="(min-width: 48rem)" fetchpriority="high">{% endif %}
 <link rel="preload" href="{% static 'fonts/plus-jakarta-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{% static 'fonts/instrument-serif-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
 {% endblock %}
@@ -28,10 +26,6 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
 </header>
 
 <section class="hero">
-  {% if item.image %}<picture>
-    <source media="(max-width: 47.99rem)" srcset="{{ item.image_small.url }}">
-    <img src="{{ item.image.url }}" alt="{{ item.name }}" fetchpriority="high" decoding="async">
-  </picture>{% endif %}
   <div class="hero-in">
     {% if experience %}<p class="eyebrow">{{ category.name }}</p>{% endif %}
     <h1>{{ item.name }}</h1>
@@ -108,6 +102,7 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
       </div>
       {% endif %}
       {% if terms %}<dl class="seasons">{% for label, value in terms %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>{% endif %}
+      {% if story.faq %}<details class="terms"><summary>Payment &amp; cancellation</summary><dl>{% for q, ans in story.faq %}<div><dt>{{ q }}</dt><dd>{{ ans }}</dd></div>{% endfor %}</dl></details>{% endif %}
       <p class="small">Same parks, same guide and same 4x4 at every level: only the lodge changes.</p>
     </section>
 
@@ -132,12 +127,6 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
     </section>
     {% endif %}
 
-    <section class="block" aria-labelledby="h-faq">
-      <h2 id="h-faq">Questions</h2>
-      <div class="faq">
-        {% for q, a in story.faq %}<details><summary>{{ q }}<span class="plus"></span></summary><p>{{ a }}</p></details>{% endfor %}
-      </div>
-    </section>
   </main>
 
   <aside class="book" aria-label="Book">

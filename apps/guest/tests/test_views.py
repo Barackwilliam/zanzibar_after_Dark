@@ -90,7 +90,7 @@ class GuestViewTests(TestCase):
             facts="Duration | Full day\nbroken line", faq="Kids? | Yes, welcome", included="", bring="")
         r = self.get(f"/h/{self.hotel.qr_token}/zanzibar-excursions/safari-blue-paradise/")
         for text in ["Our own words", "<p>First paragraph.</p>", "Second paragraph.",
-                     "<b>Morning</b>", "Just a note", "<dd>Full day</dd>", "Kids?", "When do I pay?"]:
+                     "<b>Morning</b>", "Just a note", "<dd>Full day</dd>"]:
             self.assertContains(r, text, html=False)
         self.assertNotContains(r, "Menai Bay")
         self.assertNotContains(r, "broken line")

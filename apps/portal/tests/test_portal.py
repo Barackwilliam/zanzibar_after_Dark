@@ -109,7 +109,7 @@ class PageTests(PortalTestCase):
         r = self.client.post(f"/portal/services/categories/{self.safari.pk}/", data)
         self.assertRedirects(r, "/portal/services/")
         page = self.client.get(f"/h/direct/{self.safari.slug}/")
-        for text in ["Into the wild", "How long?"]:
+        for text in ["Into the wild"]:
             self.assertContains(page, text)
 
     def test_package_prices_are_edited_in_a_grid(self):
