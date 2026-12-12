@@ -10,7 +10,7 @@
   .rmap-tx small { display: block; font-size: .62rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #0A6F8F; }
   .rmap-tx b { display: block; margin-top: .2rem; font-size: .95rem; font-weight: 800; line-height: 1.25; }
   .rmap-tx span { display: block; margin-top: .15rem; font-size: .74rem; line-height: 1.4; color: #5B6474; }
-  .rmap-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.75rem; padding: 0 .6rem; border-radius: .8rem;
+  .rmap-btn { white-space: nowrap; font-size: .8rem !important; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 2.75rem; padding: 0 .6rem; border-radius: .8rem;
     font-size: .8rem; font-weight: 800; color: #fff; background: #0B1426; transition: transform .2s, box-shadow .2s; }
   .rmap-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -10px rgba(11,20,38,.6); }
   .rmap-btn .icon { width: 1rem; height: 1rem; }

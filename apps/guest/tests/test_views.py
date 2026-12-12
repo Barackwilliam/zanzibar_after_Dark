@@ -142,7 +142,7 @@ class GuestViewTests(TestCase):
         for ua in (PHONE_UA, DESKTOP_UA):
             r = self.get(f"/h/{token}", ua=ua)
             self.assertContains(r, f'href="{route_url}"')
-            self.assertContains(r, "View live route")
+            self.assertContains(r, "class=\"rmap-btn\"")
             self.assertContains(r, 'maps/tz-relief.webp')  # ramani halisi ya miinuko
             self.assertContains(r, "Night: Serengeti")
         self.assertContains(self.get(f"/h/{token}/safari/serengeti-ngorongoro/"), f'href="{route_url}"')
@@ -156,7 +156,7 @@ class GuestViewTests(TestCase):
         # package bila route: hakuna kitufe, ukurasa wa ramani ni 404
         pkg.route = ""
         pkg.save()
-        self.assertNotContains(self.get(f"/h/{token}"), "View live route")
+        self.assertNotContains(self.get(f"/h/{token}"), "class=\"rmap-btn\"")
         self.assertEqual(self.get(route_url).status_code, 404)
 
     def test_booking_form_fills_whatsapp_message(self):

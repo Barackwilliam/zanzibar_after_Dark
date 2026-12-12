@@ -358,13 +358,12 @@ def card_pdf(hotel, site) -> bytes:
 
 
 def poster_png(hotel, site, preview=False) -> bytes:
-    image = poster(hotel, site)
-    if preview:  # preview ya portal: ndogo ili ifunguke haraka
-        image = image.resize((A4[0] // 2, A4[1] // 2), Image.Resampling.LANCZOS)
+    if preview:  # preview ya portal: design ile ile kwa ukubwa wa A6 (haraka mara ~8 kuliko A4), kisha ndogo zaidi
+        image = poster(hotel, site, A6).resize((A6[0] // 2, A6[1] // 2), Image.Resampling.LANCZOS)
         buffer = BytesIO()
         image.save(buffer, "WEBP", quality=82)
         return buffer.getvalue()
-    return _save(image, "png")
+    return _save(poster(hotel, site), "png")
 
 
 def poster_pdf(hotel, site) -> bytes:

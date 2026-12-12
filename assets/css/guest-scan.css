@@ -24,9 +24,13 @@
     background: color-mix(in srgb, #F7F2E7 86%, transparent); border-bottom: 1px solid rgba(11,20,38,.07);
     backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%); }
   .who { display: flex; align-items: center; gap: .7rem; min-width: 0; }
+  .who > div { min-width: 0; }
   .who img { border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 6px 16px -6px rgba(11,20,38,.5); }
-  .who small { display: block; font-size: .68rem; color: #5B6474; }
+  .who small { display: block; overflow: hidden; font-size: .68rem; color: #5B6474; white-space: nowrap; text-overflow: ellipsis; }
   .who b { display: block; overflow: hidden; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 1.25rem; line-height: 1.1; white-space: nowrap; text-overflow: ellipsis; }
+  .top-r { flex: none; display: flex; align-items: center; gap: .45rem; }
+  .wa { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 99px; color: #fff; background: #1FAF5A; box-shadow: 0 8px 18px -8px rgba(14,122,67,.7); }
+  .wa .icon { width: 1.15rem; height: 1.15rem; }
   .ref { flex: none; padding: .4rem .75rem; border-radius: 99px; font-size: .66rem; font-weight: 700; letter-spacing: .08em; color: #F7F2E7; background: #0B1426; }
 
   /* Vitufe vya makundi */
@@ -54,8 +58,9 @@
 
   .wrap { width: min(76rem, calc(100% - 2rem)); margin: 0 auto; }
   .sec { padding-top: 1.8rem; }
-  .sh { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
-  .sh h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.05; letter-spacing: -.01em; }
+  .sh { display: flex; flex-direction: column; gap: .2rem; margin-bottom: .9rem; }
+  @media (min-width: 40rem) { .sh { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 1rem; } }
+  .sh h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(1.75rem, 6vw, 2.6rem); line-height: 1.05; letter-spacing: -.01em; }
   .sh span { flex: none; font-size: .74rem; font-weight: 600; color: #5B6474; }
   .swipe { font-weight: 700; color: #9A7A35; }
 
@@ -71,12 +76,9 @@
   .tiles .pkg-s, .tiles .from { display: none; }
   .tiles .pkg-foot { margin: 0; padding: 0; border: 0; }
   .tiles .acts { width: 100%; }
-  .tiles .pkg-more { flex: 1; justify-content: center; min-height: 2.6rem; padding: 0 .5rem; font-size: .78rem; }
+  .tiles .pkg-more { flex: 1; justify-content: center; min-height: 2.6rem; padding: 0 .5rem; font-size: .8rem; }
+  .tiles .pkg-more.ghost { display: none; }  /* simu: picha ndiyo inafungua maelezo, Book inachukua upana wote */
 
-  .fab { position: fixed; z-index: 40; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 3.3rem; height: 3.3rem;
-    border-radius: 99px; font-size: .88rem; font-weight: 800; color: #fff; background: #1FAF5A; box-shadow: 0 16px 30px -12px rgba(14,122,67,.75), 0 0 0 4px rgba(255,255,255,.7); animation: up .6s .4s ease-out both; }
-  .fab .icon { width: 1.45rem; height: 1.45rem; }
-  .fab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   /* Kadi */
   .grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
@@ -94,7 +96,7 @@
   .from { line-height: 1.1; }
   .from small { display: block; font-size: .68rem; color: #5B6474; }
   .from b { display: block; margin: .12rem 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 1.9rem; color: var(--accent-2-dk); }
-  .from b.ask { font-size: 1.35rem; }
+  .from b.ask { font-size: 1.1rem; white-space: nowrap; }
   .acts { display: flex; gap: .4rem; }
   .pkg-more { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 99px; font-size: .84rem; font-weight: 700;
     color: #fff; background: var(--accent-dk); white-space: nowrap; transition: filter .2s; }
@@ -123,7 +125,7 @@
     .tiles .pkg-foot { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(11,20,38,.08); }
     .tiles .acts { width: auto; }
     .tiles .pkg-more { flex: none; min-height: 2.75rem; padding: 0 1.1rem; font-size: .84rem; }
-    .fab { display: none; }
+    .tiles .pkg-more.ghost { display: inline-flex; }
     .sec { padding-top: 2.6rem; }
   }
   @media (min-width: 64rem) {

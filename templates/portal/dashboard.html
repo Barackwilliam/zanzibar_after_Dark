@@ -37,11 +37,11 @@
 </section>
 
 <section class="mt-4 grid gap-4 xl:grid-cols-3">
-  <div class="card xl:col-span-2">
+  <div class="card relative xl:col-span-2">
     <div class="mb-4 flex items-baseline justify-between gap-3">
       <div><h2 class="card-title">Daily activity</h2><p class="mt-0.5 text-xs text-mute">How many guests came each day, and how many of them tapped Book</p></div>
-      <details class="text-sm text-mute"><summary class="cursor-pointer">View as table</summary>
-        <div class="absolute right-6 z-20 mt-2 max-h-80 w-72 overflow-auto rounded-xl border border-line bg-panel-2 p-3 shadow-2xl">
+      <details class="text-sm text-mute"><summary class="cursor-pointer whitespace-nowrap">Table</summary>
+        <div class="absolute inset-x-4 z-20 mt-2 max-h-80 overflow-auto sm:inset-x-auto sm:right-6 sm:w-72 rounded-xl border border-line bg-panel-2 p-3 shadow-2xl">
           <table class="table"><thead><tr><th>Day</th><th class="num">Guests</th><th class="num">Book</th></tr></thead>
           <tbody>{% for d in daily reversed %}<tr><td>{{ d.day|date:"d M" }}</td><td class="num">{{ d.visitors }}</td><td class="num">{{ d.clicks }}</td></tr>{% endfor %}</tbody></table>
         </div>
@@ -138,14 +138,14 @@
 {% if qr_hotel %}
 <section class="card qr-preview mt-4" id="qr">
   <div class="qr-art">
-    <img src="{% url 'portal:hotel-qr' qr_hotel.pk 'poster-preview' %}?preview=1" alt="QR poster for {{ qr_hotel.name }}" width="620" height="877" loading="lazy">
+    <img src="{% url 'portal:hotel-qr' qr_hotel.pk 'poster-preview' %}?preview=1" alt="QR poster for {{ qr_hotel.name }}" width="620" height="874" loading="lazy">
   </div>
   <div class="min-w-0">
     <h2 class="card-title">QR poster preview</h2>
     <p class="mt-0.5 text-xs text-mute">Exactly what guests see on the wall. Every hotel gets its own QR and Ref.</p>
     <form method="get" action="#qr" class="mt-4 flex gap-2">
       <input type="hidden" name="range" value="{{ period.key }}">
-      <select name="qr" class="flex-1" aria-label="Hotel">{% for x in qr_hotels %}<option value="{{ x.pk }}"{% if x.pk == qr_hotel.pk %} selected{% endif %}>{{ x.ref_code }} · {{ x.name }}</option>{% endfor %}</select>
+      <select name="qr" class="min-w-0 flex-1" aria-label="Hotel">{% for x in qr_hotels %}<option value="{{ x.pk }}"{% if x.pk == qr_hotel.pk %} selected{% endif %}>{{ x.ref_code }} · {{ x.name }}</option>{% endfor %}</select>
       <button class="btn btn-ghost">Show</button>
     </form>
     <dl class="qr-facts">

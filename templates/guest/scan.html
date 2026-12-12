@@ -21,7 +21,7 @@ kwa sababu mteja anaonyesha huduma (sio website ya kawaida). Packages kwanza, ki
     <img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'brand/logo-128.webp' %}{% endif %}" width="40" height="40" alt="{{ site.brand_name }}">
     <div>{% if hotel %}<small>Welcome, guest of</small><b>{{ hotel.name }}</b>{% else %}<small>Welcome to</small><b>{{ site.brand_name }}</b>{% endif %}</div>
   </div>
-  <span class="ref">Ref {{ ref_code }}</span>
+  <div class="top-r"><span class="ref">Ref {{ ref_code }}</span><a class="wa" href="{% url 'guest:book-general' token %}" rel="nofollow" aria-label="Chat with us on WhatsApp">{% include "icons/whatsapp.svg" %}</a></div>
 </header>
 
 <section class="hello" aria-label="Welcome">
@@ -84,7 +84,6 @@ kwa sababu mteja anaonyesha huduma (sio website ya kawaida). Packages kwanza, ki
 {% endif %}
 </main>
 
-<a class="fab" href="{% url 'guest:book-general' token %}" rel="nofollow" aria-label="Chat with us on WhatsApp">{% include "icons/whatsapp.svg" %}<span>Chat</span></a>
 
 <footer class="foot">
   <a class="help" href="{% url 'guest:book-general' token %}" rel="nofollow">{% include "icons/whatsapp.svg" %}Questions? Chat with us</a>
