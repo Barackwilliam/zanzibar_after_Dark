@@ -93,9 +93,17 @@ def _page_response(html: str, index: bool) -> HttpResponse:
     return response
 
 
+@gzip_page
 @require_GET
 def landing(request):
-    """Mzizi wa domain = dashboard ya management (login inaombwa na portal). Wageni wanaingia kwa QR: /h/<token>."""
+    """Mzizi wa domain = ukurasa wa services (ule wa QR bila hoteli, Ref WEB); hauhesabu scan.
+    Management inaingia kupitia /admin (inaelekeza kwenye /portal/)."""
+    return _page_response(_render_page(request, None), index=True)
+
+
+@require_GET
+def admin_entry(request):
+    """/admin = mlango wa dashboard ya management (login inaombwa na portal)."""
     return HttpResponseRedirect(reverse("portal:dashboard"))
 
 
@@ -266,5 +274,5 @@ def book(request, token, category_slug=None, experience_slug=None):
 
 @require_GET
 def robots_txt(request):
-    body = "User-agent: *\nDisallow: /h/\nDisallow: /go/\nDisallow: /portal/\nDisallow: /dj-admin/\n"
+    body = "User-agent: *\nDisallow: /h/\nDisallow: /go/\nDisallow: /portal/\nDisallow: /dj-admin/\nDisallow: /admin\n"
     return HttpResponse(body, content_type="text/plain")

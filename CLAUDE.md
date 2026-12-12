@@ -59,7 +59,7 @@ apps/catalog/    # Category (huduma 8) + Experience (huduma ndogo; badge, route)
 apps/catalog/packages.py # packages 5 za Northern Circuit (brochure ya mteja): ngazi, bei, ratiba; inatumiwa na migration 0005 na seed_demo
 apps/analytics/  # ScanEvent, BookClick (visitor_hash ya kila siku, is_bot)
 apps/bookings/   # Booking iliyothibitishwa + gawio (asilimia inanakiliwa wakati wa kuhifadhi)
-apps/guest/      # kurasa za wageni: / = redirect kwenda /portal/ (dashboard), /h/<token> (scan; /h/direct = bila hoteli), /h/<token>/<kundi>/[<huduma>/] (maelezo), /go/<token>/<kundi>/<huduma>/ (click -> WhatsApp)
+apps/guest/      # kurasa za wageni: / = ukurasa wa services (umma), /admin = redirect kwenda /portal/ (dashboard), /h/<token> (scan; /h/direct = bila hoteli), /h/<token>/<kundi>/[<huduma>/] (maelezo), /go/<token>/<kundi>/<huduma>/ (click -> WhatsApp)
 apps/guest/routes.py  # live route: maeneo (lon/lat), njia ya kila siku, km za makadirio, link za Google Maps
 apps/guest/stories.py # maudhui ya MWANZO ya kurasa za huduma (seed/migration), kusoma fields (story_for)
 apps/catalog/management/commands/seed_demo.py  # maudhui ya mwanzo (huduma 8 za mteja) + hoteli 3 za mfano
@@ -123,7 +123,7 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - Kila hoteli ina asilimia yake ya gawio; mfumo unatoa ripoti ya mwezi (booking, mauzo, gawio) kwa Excel/PDF, kwa sababu ya mikataba ya kugawana faida.
 - Takwimu zinaonyesha scan zote na wageni halisi (unique kwa siku) na zinachuja bots, kwa sababu takwimu zinatumika kugawa pesa.
 - Link ya siri ya ripoti kwa kila hoteli ni hiari (haijaamuliwa kama ni ya ziada au ndani ya invoice).
-- Hakuna homepage ya umma: `/` ni dashboard ya management (login), mgeni anaingia kwa QR tu moja kwa moja kwenye packages bila signup, kwa sababu mteja ameomba hivyo.
+- Homepage ya umma: `/` ni ukurasa wa services (ule wa QR bila hoteli, Ref WEB, hauhesabu scan, unaweza ku-indexiwa); `/admin` inaelekeza kwenye dashboard (`/portal/`, login), kwa sababu mmiliki ameomba hivyo. Mgeni wa hoteli anaingia kwa QR moja kwa moja bila signup.
 - QR inatumia `qr_token` ya nasibu (herufi 8) na WhatsApp inatumia `ref_code` (ZAD-H001); vyote haviwezi kubadilishwa, kwa sababu QR zilizochapishwa na ripoti za gawio lazima zibaki sahihi.
 - Baada ya kila migrate, RLS inawashwa na ruhusa za `anon`/`authenticated` zinaondolewa kwenye tables zote za `public` (apps/core/supabase.py), kwa sababu Supabase inafungua public schema kupitia Data API.
 - Kurasa za wageni zinawekwa kwenye cache; `SiteSettings.content_version` inaongezwa kila maudhui yakibadilika, ili cache ibatilike bila Redis.
@@ -171,7 +171,7 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 
 ## ✅ Hali ilivyo sasa
 Imekamilika:
-- `/` = dashboard; ujumbe mpya wa WhatsApp; ukurasa wa QR wa simu kama app; login na dashboard mpya (simu + kompyuta, screenshots); tests zinapita.
+- `/` = homepage ya services, `/admin` = dashboard; ujumbe mpya wa WhatsApp; ukurasa wa QR wa simu kama app; login na dashboard mpya (simu + kompyuta, screenshots); tests zinapita.
 - Ukurasa wa QR wa kadi tu (simu + kompyuta) na live route ya atlas yenye fremu (simu + kompyuta); imekaguliwa kwa screenshots, tests 55 zinapita.
 - Day by day + live route kwa safari 5 (simu, kompyuta, ukurasa wa maelezo, ukurasa wa ramani; imekaguliwa kwa screenshots). Masharti mapya ya brochure (misimu, malipo, cancellation) yameingia.
 - Packages za safari (5, ngazi 3, bei 75 kutoka brochure) juu ya landing; ukurasa wa package wenye majedwali ya bei, masharti (deposit 30%, cancellation) na fomu ya WhatsApp; gridi ya bei kwenye portal. Imekaguliwa kwa screenshots (simu + kompyuta).

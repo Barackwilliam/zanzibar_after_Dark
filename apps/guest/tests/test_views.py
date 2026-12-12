@@ -238,8 +238,11 @@ class GuestViewTests(TestCase):
         self.assertEqual(self.get(f"/go/{self.hotel.qr_token}/nothing/").status_code, 404)
 
     def test_landing_page_and_robots(self):
-        root = self.get("/")  # mzizi = dashboard ya management (inaomba login)
-        self.assertRedirects(root, "/portal/", fetch_redirect_response=False)
+        root = self.get("/")  # mzizi = ukurasa wa services (bila hoteli), hauhesabu scan
+        self.assertContains(root, "Zanzibar After Dark")
+        self.assertContains(root, 'href="/h/direct/')
+        for url in ("/admin", "/admin/"):  # mlango wa dashboard ya management
+            self.assertRedirects(self.get(url), "/portal/", fetch_redirect_response=False)
         self.assertRedirects(self.client.get("/portal/"), "/portal/login/?next=/portal/", fetch_redirect_response=False)
         self.assertContains(self.get("/h/direct"), "Zanzibar After Dark")  # ukurasa wa packages bila hoteli
         self.assertFalse(ScanEvent.objects.exists())
