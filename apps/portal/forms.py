@@ -18,7 +18,7 @@ class HotelForm(forms.ModelForm):
         widgets = {"notes": forms.Textarea(attrs={"rows": 3})}
 
 
-DETAIL_FIELDS = ["tagline", "story", "highlights", "itinerary", "included", "bring", "facts", "faq"]
+DETAIL_FIELDS = ["tagline", "story", "itinerary", "included", "bring", "facts", "faq"]
 DETAIL_WIDGETS = {"story": forms.Textarea(attrs={"rows": 7}),
                   **{f: forms.Textarea(attrs={"rows": 5}) for f in DETAIL_FIELDS[2:]}}
 

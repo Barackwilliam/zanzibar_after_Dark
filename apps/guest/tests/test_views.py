@@ -89,7 +89,7 @@ class GuestViewTests(TestCase):
             highlights="- Private dhow\nFresh fish", itinerary="Morning | Leave\nJust a note",
             facts="Duration | Full day\nbroken line", faq="Kids? | Yes, welcome", included="", bring="")
         r = self.get(f"/h/{self.hotel.qr_token}/zanzibar-excursions/safari-blue-paradise/")
-        for text in ["Our own words", "<p class=\"drop\">First paragraph.</p>", "Second paragraph.", "Private dhow",
+        for text in ["Our own words", "<p>First paragraph.</p>", "Second paragraph.",
                      "<b>Morning</b>", "Just a note", "<dd>Full day</dd>", "Kids?", "When do I pay?"]:
             self.assertContains(r, text, html=False)
         self.assertNotContains(r, "Menai Bay")

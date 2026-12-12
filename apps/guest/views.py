@@ -17,7 +17,7 @@ from .templatetags.guest_tags import money
 from .content import (DIRECT_REF, DIRECT_TOKEN, active_categories, booking_details, inline_css, price_table,
                       theme_for, whatsapp_url)
 from .routes import day_list, route_for
-from .stories import COMMON_FAQ, lines, story_for
+from .stories import COMMON_FAQ, story_for
 
 PAGE_CACHE_SECONDS = 600
 
@@ -56,7 +56,6 @@ def _render_page(request, hotel) -> str:
                 e.table = price_table(e)
                 if e.table:
                     e.category_slug = c.slug
-                    e.highlight_list = lines(e.highlights)[:3]
                     e.days = day_list(e)
                     e.route_map = route_for(e, e.days)
                     packages.append(e)
@@ -146,23 +145,11 @@ def _render_detail(hotel, category_slug, experience_slug) -> str:
 
     if experience:
         book_url = reverse("guest:book-experience", args=[token, category.slug, experience.slug])
-        siblings = category.active_experiences
-        pos = siblings.index(experience)
-        # Zinazofuata kwanza (mzunguko), ili kila ukurasa uonyeshe safari tofauti.
-        ordered = siblings[pos + 1:] + siblings[:pos]
-        related = [_card(e.name, detail_url(category, e), e.image_small, e.duration) for e in ordered[:4]]
         table = price_table(experience)
         experience.category_slug = category.slug
         experience.route_map = route_for(experience)
-        related_title = f"More {category.name.replace('Zanzibar ', '').lower()}"
     else:
         book_url = reverse("guest:book-category", args=[token, category.slug])
-        related = [
-            _card(c.name, detail_url(c), c.image_small,
-                  f"{len(c.active_experiences)} trips" if c.active_experiences else (c.headline or ""))
-            for c in categories if c.pk != category.pk
-        ][:4]
-        related_title = "Explore more"
         table = None
 
     story = story_for(item)
@@ -199,10 +186,8 @@ def _render_detail(hotel, category_slug, experience_slug) -> str:
             "book_url": book_url,
             "back_url": f"{landing}#{category.slug}",
             "landing_url": landing,
-            "trips": [_card(e.name, detail_url(category, e), e.image, trip_meta(e)) | {"summary": e.summary, "badge": e.badge}
+            "trips": [_card(e.name, detail_url(category, e), e.image_small, trip_meta(e)) | {"summary": e.summary, "badge": e.badge}
                       for e in category.active_experiences] if not experience else [],
-            "related": related,
-            "related_title": related_title,
             "inline_css": inline_css("css/guest-detail.css"),
         },
         request=None,
