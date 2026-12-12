@@ -169,128 +169,169 @@ def _spaced(draw, x, y, text, font, fill, spacing, anchor="l"):
     return width
 
 
-def poster(hotel, site, size=A4) -> Image.Image:
-    """Poster ya ukutani: picha ya Zanzibar, kichwa cha kifahari, QR kubwa na hatua 3. A6 ni ile ile kwa ukubwa mdogo."""
-    w, h = size
-    u = w / 1000  # kipimo: 1u = 1/1000 ya upana
-    card = Image.new("RGBA", (w, h), NAVY_RGB + (255,))
+BLUE_TOP = (6, 44, 140)
+BLUE_MID = (16, 96, 214)
+BAND = (8, 30, 104)
+YELLOW = (255, 205, 46)
+WHITE = (255, 255, 255)
 
-    # 1. Picha juu + giza linalofifia hadi navy
-    photo_h = round(h * .56)
+
+def _vgrad(w: int, h: int, color, stops) -> Image.Image:
+    """Gradient ya wima ya rangi moja: stops = [(nafasi 0..1, alpha 0..255)]."""
+    column = Image.new("L", (1, h))
+    for y in range(h):
+        t = y / max(h - 1, 1)
+        for (p0, a0), (p1, a1) in zip(stops, stops[1:]):
+            if p0 <= t <= p1:
+                column.putpixel((0, y), round(a0 + (a1 - a0) * (t - p0) / max(p1 - p0, 1e-6)))
+                break
+    overlay = Image.new("RGBA", (w, h), tuple(color) + (0,))
+    overlay.putalpha(column.resize((w, h)))
+    return overlay
+
+
+def _shadow_text(card, xy, text, font, fill, anchor, blur, alpha=150):
+    """Maandishi yenye kivuli laini (yasomeke juu ya picha)."""
+    layer = Image.new("RGBA", card.size, (0, 0, 0, 0))
+    ImageDraw.Draw(layer).text((xy[0], xy[1] + blur * .4), text, font=font, fill=(3, 18, 70, alpha), anchor=anchor)
+    card.alpha_composite(layer.filter(ImageFilter.GaussianBlur(blur)))
+    ImageDraw.Draw(card).text(xy, text, font=font, fill=fill, anchor=anchor)
+
+
+def _icon(draw, kind, cx, cy, r, width):
+    """Icons rahisi kwa Pillow (scan, chagua, WhatsApp) ndani ya duara."""
+    if kind == "scan":
+        a, b = r * .55, r * .22
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                x, y = cx + sx * a, cy + sy * a
+                draw.line((x, y, x - sx * b, y), fill=WHITE, width=width)
+                draw.line((x, y, x, y - sy * b), fill=WHITE, width=width)
+        draw.line((cx - a * .7, cy, cx + a * .7, cy), fill=WHITE, width=width)
+    elif kind == "choose":
+        pts = [(cx + r * .55, cy - r * .55), (cx - r * .55, cy - r * .05), (cx - r * .02, cy + r * .02), (cx + r * .05, cy + r * .55)]
+        draw.polygon(pts, outline=WHITE, width=width)
+    else:  # WhatsApp: kiputo cha mazungumzo + simu
+        q = r * .58
+        draw.ellipse((cx - q, cy - q, cx + q, cy + q), outline=WHITE, width=width)
+        draw.polygon([(cx - q * .78, cy + q * .45), (cx - q * 1.02, cy + q * 1.05), (cx - q * .35, cy + q * .85)], fill=WHITE)
+        p = q * .5
+        draw.arc((cx - p, cy - p, cx + p, cy + p), 100, 260, fill=WHITE, width=round(width * 1.4))
+        draw.ellipse((cx - p * 1.05, cy - p * 1.1, cx - p * .45, cy - p * .5), fill=WHITE)
+        draw.ellipse((cx + p * .05, cy + p * .45, cx + p * .65, cy + p * 1.05), fill=WHITE)
+
+
+def poster(hotel, site, size=A4) -> Image.Image:
+    """Poster ya ukutani (A4) / kadi ya meza (A6): bluu angavu ya bahari, logo + jina juu, "Discover Zanzibar & Beyond",
+    QR kubwa kwenye kadi nyeupe yenye mpaka wa njano, hatua 3 (Scan, Choose, Book) na upau wa navy chini wenye Ref ya hoteli."""
+    w, h = size
+    u = w / 1000  # kipimo: 1u = 1/1000 ya upana; A4/A6 = 1414u kwenda chini
+    card = Image.new("RGBA", (w, h), BLUE_MID + (255,))
+
+    # 1. Mandhari: picha ya Zanzibar chini, bluu angavu inayofifia juu
     hero = _hero(site, hotel)
     if hero:
-        card.paste(_cover(hero, w, photo_h), (0, 0))
-    else:
-        glow = Image.new("RGBA", (w, photo_h), (0, 0, 0, 0))
-        ImageDraw.Draw(glow).ellipse((-w * .3, -photo_h * .6, w * 1.3, photo_h * .9), fill=CYAN + (90,))
-        card.alpha_composite(glow.filter(ImageFilter.GaussianBlur(120 * u)))
-    card.alpha_composite(_gradient(w, photo_h, [(0, 150), (.16, 45), (.3, 120), (.55, 205), (.8, 245), (1, 255)]))
-
-    # Mng'ao laini wa cyan chini (nyuma ya QR)
+        card.paste(_cover(hero, w, h), (0, 0))
+        card.alpha_composite(Image.new("RGBA", (w, h), (0, 70, 200, 35)))
+    card.alpha_composite(_vgrad(w, h, BLUE_TOP, [(0, 255), (.26, 230), (.42, 110), (.58, 25), (.82, 70), (1, 210)]))
     glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).ellipse((w * .12, 560 * u, w * .88, 1080 * u), fill=CYAN + (55,))
-    card.alpha_composite(glow.filter(ImageFilter.GaussianBlur(90 * u)))
+    ImageDraw.Draw(glow).ellipse((w * .05, 380 * u, w * .95, 1150 * u), fill=(30, 120, 240, 60))
+    card.alpha_composite(glow.filter(ImageFilter.GaussianBlur(110 * u)))
     draw = ImageDraw.Draw(card)
 
-    # 2. Upau wa juu: logo + jina la brand | Ref
-    margin = 70 * u
+    # 2. Logo | ZANZIBAR / AFTER DARK
+    words = site.brand_name.upper().split()
+    top, bottom = (" ".join(words[:1]), " ".join(words[1:])) if len(words) > 1 else (site.brand_name.upper(), "")
+    tf, bf = _font(round(54 * u), 800), _font(round(31 * u), 600)
+    tw = max(draw.textlength(top, font=tf) + 4 * u * len(top), draw.textlength(bottom, font=bf) + 9 * u * len(bottom))
+    ls = round(108 * u)
+    group = ls + 60 * u + tw
+    gx, gy = (w - group) / 2, 52 * u
     logo = _logo()
-    ls = round(92 * u)
     if logo:
-        ring = Image.new("RGBA", (ls + 8, ls + 8), (0, 0, 0, 0))
-        ImageDraw.Draw(ring).ellipse((0, 0, ls + 7, ls + 7), fill=(255, 255, 255, 60))
-        card.alpha_composite(ring, (round(margin) - 4, round(margin) - 4))
-        card.alpha_composite(logo.resize((ls, ls), Image.Resampling.LANCZOS), (round(margin), round(margin)))
-    _spaced(draw, margin + ls + 26 * u, margin + ls / 2 + 9 * u, site.brand_name.upper(), _font(round(26 * u), 700), INK, 5 * u)
-    ref = f"REF {hotel.ref_code}"
-    rf = _font(round(22 * u), 700)
-    rw = _spaced(ImageDraw.Draw(Image.new("RGB", (1, 1))), 0, 0, ref, rf, INK, 3 * u)
-    pill = (w - margin - rw - 56 * u, margin + ls / 2 - 30 * u, w - margin, margin + ls / 2 + 30 * u)
-    overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    ImageDraw.Draw(overlay).rounded_rectangle(pill, radius=30 * u, fill=(6, 12, 29, 120), outline=(255, 255, 255, 90), width=max(2, round(2 * u)))
-    card.alpha_composite(overlay)
+        halo = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(halo).ellipse((gx - 8 * u, gy - 8 * u, gx + ls + 8 * u, gy + ls + 8 * u), fill=(255, 255, 255, 235))
+        card.alpha_composite(halo)
+        card.alpha_composite(logo.resize((ls, ls), Image.Resampling.LANCZOS), (round(gx), round(gy)))
     draw = ImageDraw.Draw(card)
-    _spaced(draw, pill[0] + 28 * u, margin + ls / 2 + 8 * u, ref, rf, INK, 3 * u)
+    dx = gx + ls + 30 * u
+    draw.line((dx, gy + 8 * u, dx, gy + ls - 8 * u), fill=WHITE, width=max(2, round(4 * u)))
+    _spaced(draw, dx + 30 * u, gy + ls * .52, top, tf, WHITE, 4 * u)
+    if bottom:
+        _spaced(draw, dx + 32 * u, gy + ls * .9, bottom, bf, WHITE, 9 * u)
 
-    # 3. Kichwa: "Discover Zanzibar | & beyond"
+    # 3. WELCOME TO THE SPICE ISLAND (na mistari ya njano)
+    y = 222 * u
+    kf = _font(round(26 * u), 700)
+    kw = _spaced(draw, w / 2, y, "WELCOME TO THE SPICE ISLAND", kf, WHITE, 8 * u, anchor="m")
+    lw = max(2, round(4 * u))
+    draw.line((60 * u, y - 10 * u, w / 2 - kw / 2 - 30 * u, y - 10 * u), fill=YELLOW, width=lw)
+    draw.line((w / 2 + kw / 2 + 30 * u, y - 10 * u, w - 60 * u, y - 10 * u), fill=YELLOW, width=lw)
+
+    # 4. Discover / Zanzibar / & Beyond (kutoka tagline "Discover Zanzibar | & beyond")
     first, _, second = (site.tagline or "Discover Zanzibar | & beyond").partition("|")
-    first, second = first.strip(), second.strip()
-    y = 300 * u
-    kicker = f"WELCOME, GUESTS OF {hotel.name.upper()}"
-    kf = _font(round(24 * u), 800)
-    while draw.textlength(kicker, font=kf) + 4 * u * len(kicker) > w - 2 * margin and kf.size > 12:
-        kf = _font(kf.size - 2, 800)
-    _spaced(draw, margin, y, kicker, kf, GOLD, 4 * u)
-    hf = _fit(draw, first, w - 2 * margin, round(124 * u), family="serif")
-    _text(draw, (margin - 6 * u, y + 30 * u), first, hf, (255, 255, 255), "lt")
+    parts = first.strip().split(" ", 1)
+    small, big = (parts[0], parts[1]) if len(parts) == 2 else ("", parts[0])
+    second = second.strip().title() or ""
+    y = 318 * u
+    if small:
+        _shadow_text(card, (w / 2, y), small, _font(round(66 * u), family="serif"), WHITE, "ms", 12 * u)
+        y += 104 * u
+    bigf = _fit(draw, big, w - 160 * u, round(124 * u), family="serif")
+    _shadow_text(card, (w / 2, y), big, bigf, WHITE, "ms", 18 * u)
     if second:
-        sf = _fit(draw, second, w - 2 * margin, round(124 * u), family="serif-italic")
-        _text(draw, (margin - 6 * u, y + 30 * u + hf.size * 1.02), second, sf, CYAN, "lt")
+        y += 82 * u
+        _shadow_text(card, (w / 2, y), second, _fit(draw, second, w - 200 * u, round(84 * u), family="serif-italic"), YELLOW, "ms", 14 * u)
 
-    # 4. Kadi nyeupe ya QR (kivuli + pete ya cyan)
-    qs = round(360 * u)
-    pad = round(30 * u)
-    box = qs + pad * 2
-    bx, by = (w - box) // 2, round(625 * u)
+    # 5. QR kwenye kadi nyeupe yenye mpaka wa njano
+    box = round(560 * u)
+    bx, by = round((w - box) / 2), round(548 * u)
     shadow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(shadow)
-    sd.rounded_rectangle((bx - 6 * u, by + 30 * u, bx + box + 6 * u, by + box + 60 * u), radius=60 * u, fill=(0, 0, 0, 170))
-    card.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(40 * u)))
-    ring = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    ImageDraw.Draw(ring).rounded_rectangle((bx - 16 * u, by - 16 * u, bx + box + 16 * u, by + box + 16 * u), radius=66 * u,
-                                           outline=CYAN + (255,), width=round(10 * u))
-    card.alpha_composite(ring.filter(ImageFilter.GaussianBlur(16 * u)))
+    ImageDraw.Draw(shadow).rounded_rectangle((bx, by + 26 * u, bx + box, by + box + 40 * u), radius=50 * u, fill=(2, 14, 60, 170))
+    card.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(34 * u)))
     draw = ImageDraw.Draw(card)
-    draw.rounded_rectangle((bx - 9 * u, by - 9 * u, bx + box + 9 * u, by + box + 9 * u), radius=60 * u, outline=CYAN + (255,), width=max(2, round(3 * u)))
-    draw.rounded_rectangle((bx, by, bx + box, by + box), radius=52 * u, fill=(255, 255, 255))
-    card.alpha_composite(qr_image(hotel, size=qs), (bx + pad, by + pad))
+    draw.rounded_rectangle((bx - 14 * u, by - 14 * u, bx + box + 14 * u, by + box + 14 * u), radius=56 * u, fill=YELLOW)
+    draw.rounded_rectangle((bx, by, bx + box, by + box), radius=44 * u, fill=WHITE)
+    qs = round(box - 36 * u)
+    card.alpha_composite(qr_image(hotel, size=qs), (bx + (box - qs) // 2, by + (box - qs) // 2))
     draw = ImageDraw.Draw(card)
 
-    # "SCAN ME" juu ya kadi
-    label = "SCAN TO EXPLORE & BOOK"
-    lf = _font(round(22 * u), 800)
-    lw = _spaced(ImageDraw.Draw(Image.new("RGB", (1, 1))), 0, 0, label, lf, INK, 3 * u)
-    pw, ph = lw + 70 * u, 58 * u
-    px, py = (w - pw) / 2, by - ph / 2 - 9 * u
-    draw.rounded_rectangle((px, py, px + pw, py + ph), radius=ph / 2, fill=CYAN)
-    _spaced(draw, w / 2, py + ph / 2 + 8 * u, label, lf, NAVY_RGB, 3 * u, anchor="m")
-
-    # 5. Hatua 3
-    y = by + box + 92 * u
-    steps = [("01", "Scan", "the code"), ("02", "Choose", "your experience"), ("03", "Book", "on WhatsApp")]
-    col = (w - 2 * margin) / 3
-    for i, (num, title, sub) in enumerate(steps):
-        cx = margin + col * i + col / 2
-        _text(draw, (cx, y), num, _font(round(58 * u), family="serif-italic"), GOLD, "ms")
-        _text(draw, (cx, y + 50 * u), title, _font(round(36 * u), 800), (255, 255, 255), "ms")
-        _text(draw, (cx, y + 88 * u), sub, _font(round(26 * u), 500), MUTE, "ms")
+    # 6. Hatua 3: duara la navy lenye pete ya njano + icon, kidonge cha njano, maelezo
+    steps = [("scan", "01. SCAN", "Scan the code"), ("choose", "02. CHOOSE", "Choose your experience"), ("whatsapp", "03. BOOK", "Book on WhatsApp")]
+    col = (w - 120 * u) / 3
+    cy, r = 1184 * u, 40 * u
+    pf, sf = _font(round(23 * u), 800), _font(round(21 * u), 600)
+    for i, (icon, label, sub) in enumerate(steps):
+        cx = 60 * u + col * i + col / 2
         if i:
-            x = margin + col * i
-            draw.line((x, y - 50 * u, x, y + 95 * u), fill=(255, 255, 255, 40), width=max(1, round(2 * u)))
+            x = 60 * u + col * i
+            draw.line((x, cy - 40 * u, x, cy + 112 * u), fill=YELLOW, width=max(2, round(4 * u)))
+        draw.ellipse((cx - r - 7 * u, cy - r - 7 * u, cx + r + 7 * u, cy + r + 7 * u), fill=YELLOW)
+        draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=BAND)
+        _icon(draw, icon, cx, cy, r, max(2, round(5.5 * u)))
+        pw = draw.textlength(label, font=pf) + 44 * u
+        py = cy + r + 20 * u
+        draw.rounded_rectangle((cx - pw / 2, py, cx + pw / 2, py + 40 * u), radius=20 * u, fill=YELLOW)
+        _text(draw, (cx, py + 28 * u), label, pf, BAND, "ms")
+        subf = _fit(draw, sub, col - 30 * u, sf.size, 600)
+        _shadow_text(card, (cx, py + 72 * u), sub, subf, WHITE, "ms", 8 * u, 200)
+        draw = ImageDraw.Draw(card)
+
+    # 7. Upau wa chini: wimbi la njano + navy, ujumbe na Ref ya hoteli
+    top_y = 1350 * u
+    wave = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    wd = ImageDraw.Draw(wave)
+    wd.ellipse((-w * .3, top_y - 10 * u, w * 1.3, top_y + 260 * u), fill=YELLOW + (255,))
+    wd.ellipse((-w * .3, top_y + 6 * u, w * 1.3, top_y + 290 * u), fill=BAND + (255,))
+    wd.rectangle((0, min(top_y + 50 * u, h - 1), w, h), fill=BAND + (255,))
+    card.alpha_composite(wave)
     draw = ImageDraw.Draw(card)
-
-    # 6. Huduma
-    from apps.guest.content import active_categories
-
-    names = [c.name.replace("Zanzibar ", "") for c in active_categories()][:8]
-    if names:
-        y += 138 * u
-        lines = [names[:4], names[4:]] if len(names) > 4 else [names]
-        sf = _font(round(25 * u), 600)
-        for line in lines:
-            if not line:
-                continue
-            text = "   ·   ".join(line)
-            sf_line = _fit(draw, text, w - 2 * margin, sf.size, 600)
-            _text(draw, (w / 2, y), text, sf_line, (200, 214, 228), "ms")
-            y += 40 * u
-
-    # 7. Chini: jina la hoteli | link
-    fy = h - 42 * u
-    draw.line((margin, fy - 36 * u, w - margin, fy - 36 * u), fill=CYAN + (255,), width=max(1, round(2 * u)))
-    _text(draw, (margin, fy), hotel.name, _fit(draw, hotel.name, w * .5, round(28 * u), 700), INK, "ls")
-    host = settings.PUBLIC_BASE_URL.split("//")[-1].rstrip("/")
-    _text(draw, (w - margin, fy), host, _fit(draw, host, w * .4, round(24 * u), 500), MUTE, "rs")
+    mf = _font(round(23 * u), 700)
+    mw = _spaced(draw, w / 2, h - 38 * u, "EXPERIENCE THE MAGIC OF ZANZIBAR", mf, WHITE, 7 * u, anchor="m")
+    draw.line((50 * u, h - 46 * u, w / 2 - mw / 2 - 26 * u, h - 46 * u), fill=YELLOW, width=lw)
+    draw.line((w / 2 + mw / 2 + 26 * u, h - 46 * u, w - 50 * u, h - 46 * u), fill=YELLOW, width=lw)
+    ref = f"{hotel.name} · Ref {hotel.ref_code}"
+    _text(draw, (w / 2, h - 12 * u), ref, _fit(draw, ref, w - 200 * u, round(17 * u), 600), (190, 205, 240), "ms")
     return card.convert("RGB")
 
 

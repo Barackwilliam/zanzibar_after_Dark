@@ -84,7 +84,14 @@ class DashboardView(StaffRequired, TemplateView):
                         key=lambda r: (-r["visitors"], -r["clicks"]))[:10]
         summary = stats.summary(period)
         before = stats.summary(stats.previous(period))
+        # Preview ya poster ya QR (hoteli iliyochaguliwa kwa ?qr=, au ya kwanza hai)
+        qr_hotels = list(Hotel.objects.filter(is_active=True).order_by("ref_code"))
+        qr_hotel = next((x for x in qr_hotels if str(x.pk) == self.request.GET.get("qr")), qr_hotels[0] if qr_hotels else None)
         return {
+            "qr_hotels": qr_hotels,
+            "qr_hotel": qr_hotel,
+            "qr_url": qr.hotel_url(qr_hotel) if qr_hotel else "",
+            "qr_temp_domain": "onrender.com" in qr.hotel_url(qr_hotel) or "localhost" in qr.hotel_url(qr_hotel) if qr_hotel else False,
             **super().get_context_data(**kwargs),
             "period": period,
             "ranges": stats.RANGES,

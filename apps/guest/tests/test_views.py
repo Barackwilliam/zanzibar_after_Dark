@@ -64,7 +64,7 @@ class GuestViewTests(TestCase):
     def test_experience_detail_page_is_rich_and_books_with_hotel_ref(self):
         token = self.hotel.qr_token
         response = self.get(f"/h/{token}/zanzibar-excursions/safari-blue-paradise/")
-        self.assertContains(response, "<h1>Safari Blue Paradise</h1>", html=False)
+        self.assertContains(response, "<h1 class=\"ptitle\">Safari Blue Paradise</h1>", html=False)
         self.assertContains(response, "Menai Bay")  # maelezo ya editorial
         self.assertContains(response, f'href="/go/{token}/zanzibar-excursions/safari-blue-paradise/"')
         self.assertContains(response, "Ref " + self.hotel.ref_code)

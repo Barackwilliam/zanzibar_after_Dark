@@ -134,4 +134,33 @@
     </div>
   </div>
 </section>
+
+{% if qr_hotel %}
+<section class="card qr-preview mt-4" id="qr">
+  <div class="qr-art">
+    <img src="{% url 'portal:hotel-qr' qr_hotel.pk 'poster-preview' %}?preview=1" alt="QR poster for {{ qr_hotel.name }}" width="620" height="877" loading="lazy">
+  </div>
+  <div class="min-w-0">
+    <h2 class="card-title">QR poster preview</h2>
+    <p class="mt-0.5 text-xs text-mute">Exactly what guests see on the wall. Every hotel gets its own QR and Ref.</p>
+    <form method="get" action="#qr" class="mt-4 flex gap-2">
+      <input type="hidden" name="range" value="{{ period.key }}">
+      <select name="qr" class="flex-1" aria-label="Hotel">{% for x in qr_hotels %}<option value="{{ x.pk }}"{% if x.pk == qr_hotel.pk %} selected{% endif %}>{{ x.ref_code }} · {{ x.name }}</option>{% endfor %}</select>
+      <button class="btn btn-ghost">Show</button>
+    </form>
+    <dl class="qr-facts">
+      <div><dt>Hotel</dt><dd>{{ qr_hotel.name }}</dd></div>
+      <div><dt>Ref on WhatsApp</dt><dd class="text-gold">{{ qr_hotel.ref_code }}</dd></div>
+      <div><dt>QR opens</dt><dd class="flex items-center gap-2"><span class="truncate">{{ qr_url }}</span><button type="button" class="btn btn-ghost btn-sm" data-copy="{{ qr_url }}">Copy</button></dd></div>
+    </dl>
+    {% if qr_temp_domain %}<div class="flash error mt-3" role="alert">This QR still points to a temporary address. Set PUBLIC_BASE_URL to your domain on the server before printing.</div>{% endif %}
+    <div class="mt-4 grid grid-cols-2 gap-2">
+      <a class="btn btn-primary" href="{% url 'portal:hotel-qr' qr_hotel.pk 'poster' %}">{% include "portal/includes/icon.html" with name="pdf" %}Poster A4 (PDF)</a>
+      <a class="btn btn-ghost" href="{% url 'portal:hotel-qr' qr_hotel.pk 'pdf' %}">{% include "portal/includes/icon.html" with name="pdf" %}Table card A6</a>
+      <a class="btn btn-ghost" href="{% url 'portal:hotel-qr' qr_hotel.pk 'poster-png' %}">{% include "portal/includes/icon.html" with name="download" %}Poster PNG</a>
+      <a class="btn btn-ghost" href="{% url 'portal:qr-pack' %}">{% include "portal/includes/icon.html" with name="qr" %}All hotels (ZIP)</a>
+    </div>
+  </div>
+</section>
+{% endif %}
 {% endblock %}

@@ -19,29 +19,19 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("{% static 'fonts/instrument-serif-latin-italic.woff2' %}") format("woff2")}{% endblock %}
 
 {% block body %}
+
+
+<div class="light">
 <header class="top">
   <a class="back" href="{{ back_url }}"><span class="flip">{% include "icons/arrow.svg" %}</span><span>All experiences</span></a>
   <a class="brand" href="{{ landing_url }}"><img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'brand/logo-128.webp' %}{% endif %}" width="34" height="34" alt="">{{ site.brand_name }}</a>
   <span class="ref">Ref {{ ref_code }}</span>
 </header>
-
-<section class="hero">
-  <div class="hero-in">
-    {% if experience %}<p class="eyebrow">{{ category.name }}</p>{% endif %}
-    <h1>{{ item.name }}</h1>
-    <p class="tagline">{{ story.tagline }}</p>
-    <ul class="meta">
-      {% if experience.duration %}<li>{% include "icons/clock.svg" %}{{ experience.duration }}</li>{% endif %}
-      {% if experience.badge %}<li class="gold">{{ experience.badge }}</li>{% endif %}
-      {% if table %}<li class="gold">From {{ table.from|money:table.currency }} pp</li>{% elif item.price_from %}<li class="gold">From {{ item.price_from|money:item.currency }}</li>{% endif %}
-    </ul>
-  </div>
-</section>
-
-<div class="light">
 <div class="wrap">
   <main class="main">
     <section class="intro" id="story" aria-label="About">
+      <h1 class="ptitle">{{ item.name }}</h1>
+      <p class="pmeta">{% if experience %}{{ category.name }}{% endif %}{% if experience.duration %} · {{ experience.duration }}{% endif %}{% if table %} · From {{ table.from|money:table.currency }} pp{% elif item.price_from %} · From {{ item.price_from|money:item.currency }}{% endif %}</p>
       <p class="lede">{{ story.lede }}</p>
       {% if story.story %}<details class="more-text"><summary>Read more</summary>{% for p in story.story %}<p>{{ p }}</p>{% endfor %}</details>{% endif %}
     </section>
