@@ -1,16 +1,16 @@
-{% load guest_tags %}{% comment %}Kadi ya huduma (mtindo sawa na kadi za packages). cat = kundi, exp = huduma au None (kundi lisilo na huduma ndogo).{% endcomment %}
+{% load guest_tags i18n %}{% comment %}Kadi ya huduma (mtindo sawa na kadi za packages). cat = kundi, exp = huduma au None (kundi lisilo na huduma ndogo).{% endcomment %}
 {% if exp %}{% url 'guest:detail-experience' token cat.slug exp.slug as more %}{% url 'guest:book-experience' token cat.slug exp.slug as go %}{% else %}{% url 'guest:detail-category' token cat.slug as more %}{% url 'guest:book-category' token cat.slug as go %}{% endif %}
 <article class="pkg svc"{% if anchor %} id="{{ anchor }}"{% endif %}>
   <a class="pkg-im dd-im" href="{{ more }}">
     {% if image %}<img src="{{ image.url }}" alt="" loading="lazy" decoding="async">{% endif %}
     {% if exp.badge %}<span class="ribbon">{{ exp.badge }}</span>{% endif %}
-    <span class="dd-cap"><small>{% if exp %}{{ cat.name|cut:"Zanzibar " }}{% if duration %} · {{ duration }}{% endif %}{% elif price %}From {{ price|money:currency }}{% else %}Price on request{% endif %}</small><h3>{{ title }}</h3></span>
+    <span class="dd-cap"><small>{% if exp %}{{ cat.name|cut:"Zanzibar " }}{% if duration %} · {{ duration }}{% endif %}{% elif price %}{% blocktranslate with price=price|money:currency %}From {{ price }}{% endblocktranslate %}{% else %}{% translate "Price on request" %}{% endif %}</small><h3>{{ title }}</h3></span>
   </a>
   <div class="pkg-tx">
     {% if text %}<p class="pkg-s">{{ text|truncatechars:150 }}</p>{% endif %}
     <div class="pkg-foot">
-      <p class="from">{% if price %}<small>From</small><b>{{ price|money:currency }}</b>{% else %}<small>Price</small><b class="ask">On request</b>{% endif %}</p>
-      <div class="acts"><a class="pkg-more ghost" href="{{ more }}">Details</a><a class="pkg-more" href="{{ go }}" rel="nofollow">{% include "icons/whatsapp.svg" %}Book</a></div>
+      <p class="from">{% if price %}<small>{% translate "From" %}</small><b>{{ price|money:currency }}</b>{% else %}<small>{% translate "Price" %}</small><b class="ask">{% translate "On request" %}</b>{% endif %}</p>
+      <div class="acts"><a class="pkg-more ghost" href="{{ more }}">{% translate "Details" %}</a><a class="pkg-more" href="{{ go }}" rel="nofollow">{% include "icons/whatsapp.svg" %}{% translate "Book" %}</a></div>
     </div>
   </div>
 </article>

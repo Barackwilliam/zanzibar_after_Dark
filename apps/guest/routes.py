@@ -12,6 +12,8 @@ import math
 import re
 from urllib.parse import urlencode
 
+from django.utils.translation import gettext as _, gettext_noop
+
 # Eneo la ramani (lon/lat) na ukubwa wa viewBox ya SVG.
 WEST, EAST, NORTH, SOUTH = 34.4, 37.0, -2.0, -4.2
 WIDTH, HEIGHT = 390, 460
@@ -21,16 +23,16 @@ PLACES = {
     "arusha": (36.68, -3.37, "Arusha", "Arusha, Tanzania"),
     "tarangire": (35.95, -3.90, "Tarangire", "Tarangire National Park, Tanzania"),
     "karatu": (35.67, -3.34, "Karatu", "Karatu, Tanzania"),
-    "ngorongoro": (35.58, -3.18, "Crater", "Ngorongoro Crater, Tanzania"),
+    "ngorongoro": (35.58, -3.18, gettext_noop("Crater"), "Ngorongoro Crater, Tanzania"),
     "serengeti": (34.82, -2.45, "Serengeti", "Seronera, Serengeti National Park, Tanzania"),
-    "maasai": (35.85, -3.36, "Maasai village", "Mto wa Mbu, Tanzania"),
+    "maasai": (35.85, -3.36, gettext_noop("Maasai village"), "Mto wa Mbu, Tanzania"),
     "manyara": (35.82, -3.52, "Manyara", "Lake Manyara National Park, Tanzania"),
     "mto wa mbu": (35.85, -3.36, "Mto wa Mbu", "Mto wa Mbu, Tanzania"),
 }
-PARKS = {"tarangire": "Tarangire", "serengeti": "Serengeti", "ngorongoro": "Ngorongoro", "manyara": "Lake Manyara"}
+PARKS = {"tarangire": "Tarangire", "serengeti": "Serengeti", "ngorongoro": "Ngorongoro", "manyara": gettext_noop("Lake Manyara")}
 # Majina ya maeneo makubwa (katikati ya maandishi, kwa vipimo vya viewBox ya msingi).
-REGIONS = [("Serengeti", 62, 40), ("Ngorongoro highlands", 196, 182), ("Lake Eyasi", 92, 378), ("Lake Manyara", 262, 318),
-           ("Lake Natron", 292, 50), ("Tarangire", 252, 436), ("Mt Meru", 352, 240), ("Kilimanjaro", 442, 262)]
+REGIONS = [("Serengeti", 62, 40), (gettext_noop("Ngorongoro highlands"), 196, 182), (gettext_noop("Lake Eyasi"), 92, 378), (gettext_noop("Lake Manyara"), 262, 318),
+           (gettext_noop("Lake Natron"), 292, 50), ("Tarangire", 252, 436), ("Mt Meru", 352, 240), ("Kilimanjaro", 442, 262)]
 KM_PER_UNIT_X = (EAST - WEST) * 111.32 * math.cos(math.radians(3.1)) / WIDTH
 # Upana wa makadirio wa fremu ya ramani (px) simu / kompyuta: gari la SVG linapimwa kwa hizi ili libaki ~ukubwa mmoja.
 FRAME_PX_PHONE, FRAME_PX_DESKTOP = 340, 800
@@ -54,7 +56,7 @@ def _key(name: str) -> str | None:
 
 
 def _xy(key: str) -> tuple[float, float]:
-    lon, lat, *_ = PLACES[key]
+    lon, lat, *_rest = PLACES[key]
     x = (lon - WEST) / (EAST - WEST) * WIDTH
     y = (NORTH - lat) / (NORTH - SOUTH) * HEIGHT
     return round(x, 1), round(y, 1)
@@ -62,8 +64,8 @@ def _xy(key: str) -> tuple[float, float]:
 
 def _km(a: str, b: str) -> float:
     """Umbali wa barabara wa makadirio: mstari ulionyooka x 1.3."""
-    lon1, lat1, *_ = PLACES[a]
-    lon2, lat2, *_ = PLACES[b]
+    lon1, lat1, *_rest = PLACES[a]
+    lon2, lat2, *_rest = PLACES[b]
     p1, p2 = math.radians(lat1), math.radians(lat2)
     dp, dl = p2 - p1, math.radians(lon2 - lon1)
     h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
@@ -99,7 +101,9 @@ def maps_url(keys: list[str]) -> str:
     return "https://www.google.com/maps/dir/?" + urlencode(params)
 
 
-NIGHT = re.compile(r"\s*Overnight (?:in|at) ([^.]+)\.?", re.I)
+# "Overnight in X." kwa kila lugha ya mgeni (ratiba zilizotafsiriwa zinatumia misemo hii)
+NIGHT = re.compile(r"\s*(?:Overnight (?:in|at)|Übernachtung (?:in|im|am|bei)|Pernottamento (?:a|in|al|nel|presso)|"
+                   r"Nuit (?:à|au|en|dans)|Noche en(?: el)?|Ночлег в|Ночёвка в|Ночевка в) ([^.]+)\.?", re.I)
 
 
 def day_list(experience) -> list[dict]:
@@ -114,8 +118,8 @@ def day_list(experience) -> list[dict]:
             continue
         night = NIGHT.search(what)
         rest = NIGHT.sub("", what).strip()
-        title, _, text = rest.partition(". ")
-        days.append({"label": label.strip() or f"Day {len(days) + 1}", "title": title.strip().rstrip("."),
+        title, _dot, text = rest.partition(". ")
+        days.append({"label": label.strip() or _("Day %(n)s") % {"n": len(days) + 1}, "title": title.strip().rstrip("."),
                      "text": text.strip(), "night": night.group(1).strip() if night else ""})
     return days
 
@@ -137,7 +141,7 @@ def route_for(experience, plan=None) -> dict | None:
         days.append({
             "n": number,
             "keys": keys,
-            "places": " → ".join(PLACES[k][2] for k in keys),
+            "places": " → ".join(_(PLACES[k][2]) for k in keys),
             "path": _segment([_xy(k) for k in keys]),
             "km": round(sum(_km(a, b) for a, b in zip(keys, keys[1:]))),
             "maps_url": maps_url(keys),
@@ -163,7 +167,7 @@ def route_for(experience, plan=None) -> dict | None:
                 anchor, lx, ly = "end", x - 12, y + 4
             else:
                 anchor, lx, ly = "start", x + 12, y + 4
-            stops.append({"x": x, "y": y, "label": PLACES[k][2], "n": len(stops) + 1,
+            stops.append({"x": x, "y": y, "label": _(PLACES[k][2]), "n": len(stops) + 1,
                           "anchor": anchor, "lx": round(lx, 1), "ly": round(ly, 1)})
     total = sum(d["km"] for d in days)
     # Ramani ndogo: mraba unaozunguka njia nzima (+ nafasi ya kitanzi cha siku nzima juu ya eneo moja).
@@ -184,12 +188,12 @@ def route_for(experience, plan=None) -> dict | None:
     for st in stops:
         st["px"], st["py"] = pct(st["x"], st["y"])
         st["side"] = {"start": "r", "end": "l", "middle": "b"}[st["anchor"]]
-        st["days"] = [d["n"] for d in days if any(PLACES[k][2] == st["label"] for k in d["keys"])]
+        st["days"] = [d["n"] for d in days if any(_(PLACES[k][2]) == st["label"] for k in d["keys"])]
     regions = []
     for name, x, y in REGIONS:
         px, py = pct(x, y)
         if 8 < px < 92 and 6 < py < 94:
-            regions.append({"name": name, "px": px, "py": py})
+            regions.append({"name": _(name), "px": px, "py": py})
     # Gridi ya lon/lat kila nusu digrii (mistari kwenye SVG, namba pembeni ya fremu).
     grid = []
     lon = math.ceil((WEST + bx / WIDTH * (EAST - WEST)) * 2) / 2
@@ -221,5 +225,5 @@ def route_for(experience, plan=None) -> dict | None:
         "regions": regions,
         "grid": grid,
         "nights": max(len(days) - 1, 0),
-        "parks": [PARKS[k] for k in dict.fromkeys(all_keys) if k in PARKS],
+        "parks": [_(PARKS[k]) for k in dict.fromkeys(all_keys) if k in PARKS],
     }

@@ -1,4 +1,4 @@
-{% comment %}Ratiba ya siku kwa kadi (Day by day). p = experience yenye days.{% endcomment %}
+{% load i18n %}{% comment %}Ratiba ya siku kwa kadi (Day by day). p = experience yenye days.{% endcomment %}
 <ol class="tl">
-  {% for d in p.days %}<li><span class="tl-d">D{{ forloop.counter }}</span><div><b>{{ d.title }}</b>{% if d.text %}<p>{{ d.text|truncatewords:16 }}</p>{% endif %}{% if d.night %}<small>Night: {{ d.night }}</small>{% endif %}</div></li>{% endfor %}
+  {% for d in p.days %}<li><span class="tl-d">D{{ forloop.counter }}</span><div><b>{{ d.title }}</b>{% if d.text %}<p>{{ d.text|truncatewords:16 }}</p>{% endif %}{% if d.night %}<small>{% blocktranslate with night=d.night %}Night: {{ night }}{% endblocktranslate %}</small>{% endif %}</div></li>{% endfor %}
 </ol>

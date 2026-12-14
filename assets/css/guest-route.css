@@ -4,6 +4,7 @@
  * Kuchagua siku = radio + :checked; sheria za kila siku zinatengenezwa na template (route.html). Inawekwa inline.
  */
 @import "tailwindcss/preflight" layer(base);
+@import "./_lang.css";
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
@@ -25,6 +26,8 @@
   .rp-back:hover { transform: translateX(-2px); }
   .rp-back .icon { width: 1.1rem; height: 1.1rem; }
   .rp-title { min-width: 0; }
+  .rp-top .lang { margin-left: auto; position: relative; }
+  .rp-top .lang-menu { right: 0; top: calc(100% + .45rem); }
   .rp-title small { display: flex; align-items: center; gap: .45rem; font-size: .62rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #9A7A35; }
   .rp-title i { width: .45rem; height: .45rem; border-radius: 50%; background: #C9A24E; box-shadow: 0 0 0 3px rgba(201,162,78,.25); animation: blink 1.6s ease-in-out infinite; }
   .rp-title h1 { margin-top: .1rem; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(1.5rem, 6.4vw, 2.2rem); line-height: 1.04; letter-spacing: -.005em; }

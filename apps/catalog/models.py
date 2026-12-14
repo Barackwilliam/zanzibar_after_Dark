@@ -21,6 +21,8 @@ class DetailPage(models.Model):
     faq = models.TextField("Questions (FAQ)", blank=True,
                            help_text="One question per line: <b>Question | Answer</b>. "
                            "\"How do I book?\" and \"When do I pay?\" are always added.")
+    # Tafsiri za mgeni: {"de": {"name": "...", "story": "..."}, "fr": {...}}. Sehemu tupu = Kiingereza kinaonyeshwa.
+    translations = models.JSONField(default=dict, blank=True)
 
     class Meta:
         abstract = True
@@ -50,6 +52,8 @@ class Category(DetailPage):
         return self.name
 
     def save(self, *args, **kwargs):
+        if getattr(self, "_localized", None):  # tafsiri ya mgeni isiandike juu ya Kiingereza
+            raise RuntimeError("Localized object must not be saved")
         if not self.slug:
             self.slug = slugify(self.name)[:90]
         optimize_image_fields(self, "image", "image_small")
@@ -88,6 +92,8 @@ class Experience(DetailPage):
         return self.name
 
     def save(self, *args, **kwargs):
+        if getattr(self, "_localized", None):  # tafsiri ya mgeni isiandike juu ya Kiingereza
+            raise RuntimeError("Localized object must not be saved")
         if not self.slug:
             self.slug = slugify(self.name)[:110]
         optimize_image_fields(self, "image", "image_small")
@@ -101,6 +107,7 @@ class PriceLevel(models.Model):
     name = models.CharField(max_length=60, unique=True)
     lodge = models.CharField("Lodge type", max_length=80, blank=True, help_text="Example: Comfort lodge")
     description = models.CharField(max_length=160, blank=True, help_text="Example: Real safari, best value")
+    translations = models.JSONField(default=dict, blank=True)
     sort_order = models.PositiveSmallIntegerField(default=0)
 
     class Meta:
@@ -110,6 +117,8 @@ class PriceLevel(models.Model):
         return self.name
 
     def save(self, *args, **kwargs):
+        if getattr(self, "_localized", None):  # tafsiri ya mgeni isiandike juu ya Kiingereza
+            raise RuntimeError("Localized object must not be saved")
         super().save(*args, **kwargs)
         bump_content_version()
 

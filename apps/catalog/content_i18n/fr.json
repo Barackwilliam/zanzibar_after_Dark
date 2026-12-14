@@ -1,0 +1,252 @@
+{
+ "category": {
+  "zanzibar-excursions": {
+   "name": "Excursions à Zanzibar",
+   "headline": "Des aventures inoubliables sur l'île",
+   "description": "Découvrez le meilleur de Zanzibar en une journée.",
+   "tagline": "Huit journées de merveilles, une seule île.",
+   "story": "Zanzibar récompense les curieux. En une seule semaine, vous pouvez nager avec des dauphins sauvages à l'aube, parcourir une ferme aux épices à midi et regarder le soleil se coucher derrière un boutre en bois le soir.\n\nChaque excursion est menée par des guides locaux qui ont grandi sur ces rivages. Ils connaissent les marées, les coins tranquilles et les histoires derrière chaque porte sculptée, pour que votre journée soit personnelle, jamais standardisée.",
+   "facts": "Excursions | 8 journées d'exception\nFormule | Privée ou partagée\nIdéal pour | Couples, familles, amis"
+  },
+  "safari": {
+   "name": "Safari",
+   "headline": "Safaris dans le Northern Circuit",
+   "description": "Serengeti, Ngorongoro et Tarangire. Des safaris 100 % privés avec une équipe locale, en 3 niveaux de confort, avec des prix clairs de 2 à 6 personnes.",
+   "tagline": "Serengeti, Ngorongoro et Tarangire, 100 % privés.",
+   "story": "Le Northern Circuit de Tanzanie est le safari dont on rêve : les plaines infinies du Serengeti, le cratère du Ngorongoro peuplé d'animaux et les immenses troupeaux d'éléphants de Tarangire.\n\nChaque safari est 100 % privé, organisé par notre propre équipe locale, avec les mêmes parcs, le même guide et le même 4x4 à chaque niveau. Seul le lodge change : vous choisissez le confort qui vous convient, Budget, Middle ou Luxury.",
+   "itinerary": "Choisissez | Choisissez un safari et le niveau de confort qui vous plaît.\nÉcrivez-nous | Envoyez sur WhatsApp le safari, le nombre de personnes, les dates et le niveau.\nConfirmez | Versez un acompte de 30 % pour confirmer votre safari.\nPartez | Le solde est dû 30 jours avant. Nous nous occupons de tout le reste.",
+   "included": "Jeep de safari 4x4\nChauffeur-guide\nHébergement\nTous les repas\nEau potable\nDroits d'entrée des parcs",
+   "bring": "Vêtements de couleur neutre\nJumelles et appareil photo\nUne couche chaude pour les petits matins\nPasseport pour le voyage vers Arusha",
+   "facts": "Haute saison | 1er juin – 31 oct. et 20 déc. – 10 janv. : plein tarif\nBasse saison | 1er mars – 31 mai : 20 % de réduction\nRéservation anticipée | Réservez 6 mois ou plus à l'avance et versez l'acompte de 30 % : 5 % de réduction en plus (haute saison uniquement, non cumulable avec la réduction de basse saison)",
+   "faq": "Comment confirmer mon safari ? | En versant un acompte de 30 %. Le solde (70 %) est dû 30 jours avant le safari ; si vous réservez moins de 30 jours avant, vous payez 100 % à la réservation. PayPal, Visa, Mastercard, Apple Pay et virement bancaire sont acceptés. Vous recevez votre confirmation sur WhatsApp et par e-mail sous 24 heures.\nEt si j'annule ? | 60 jours ou plus avant : remboursement de 90 % (10 % de frais de dossier et d'acompte du lodge conservés). De 30 à 59 jours : 50 %. De 15 à 29 jours : 25 %. 14 jours ou moins, ou absence : aucun remboursement.\nEt si vous annulez ? | Vous êtes remboursé à 100 % ou votre safari est reporté gratuitement à une autre date.\nLes safaris sont-ils privés ? | Oui. Chaque safari est 100 % privé, vous ne rejoignez jamais un autre groupe."
+  },
+  "mountain-climbing": {
+   "name": "Ascensions",
+   "description": "Gravissez le Kilimandjaro et le mont Meru avec des guides expérimentés. Équipement, repas et droits d'entrée des parcs organisés pour vous.",
+   "tagline": "Debout sur le toit de l'Afrique.",
+   "story": "Le Kilimandjaro s'élève à 5 895 mètres au-dessus des plaines : c'est la plus haute montagne d'Afrique et la plus haute montagne isolée du monde. Atteindre l'Uhuru Peak au lever du soleil est un moment que l'on n'oublie jamais.\n\nPour un défi plus court, le mont Meru, près d'Arusha, offre une superbe ascension de trois à quatre jours à travers la forêt et la faune. Nous travaillons avec des équipes de montagne expérimentées qui gèrent les guides, les porteurs, les repas, l'équipement et les droits d'entrée, pour que vous puissiez vous concentrer sur l'ascension.",
+   "itinerary": "Choisir un itinéraire | Nous vous aidons à choisir la montagne et l'itinéraire qui vous conviennent.\nArrivée | Trajet de Zanzibar à Moshi ou Arusha.\nAscension | Plusieurs jours sur la montagne avec votre équipe.\nSommet | Le lever du soleil au sommet, puis la descente et la fête.",
+   "included": "Guides de montagne agréés\nPorteurs et cuisinier\nRepas sur la montagne\nDroits d'entrée et de camping organisés",
+   "bring": "De bonnes chaussures de randonnée\nDes couches chaudes et une doudoune\nSac de couchage (location possible)\nAssurance voyage couvrant la haute altitude",
+   "facts": "Durée | 4 à 8 jours\nAltitude | Kilimandjaro 5 895 m\nIdéal pour | Les aventuriers",
+   "faq": "Faut-il de l'expérience en escalade ? | Aucune compétence technique n'est nécessaire, mais il faut être en assez bonne forme. Les itinéraires plus longs laissent au corps plus de temps pour s'adapter à l'altitude."
+  },
+  "bus-tickets": {
+   "name": "Billets de bus",
+   "description": "Voyagez facilement vers Dar es Salaam, Arusha et Moshi. Nous réservons votre billet de bus et le livrons dans votre chambre d'hôtel.",
+   "tagline": "La suite de votre voyage, réglée avant même de quitter votre chambre.",
+   "story": "Vous partez sur le continent après votre séjour ? Le voyage commence généralement par le ferry pour Dar es Salaam, puis un bus pour Arusha, Moshi ou votre prochaine destination.\n\nIndiquez-nous la date et la destination sur WhatsApp. Nous réservons votre place auprès d'une compagnie fiable et apportons le billet à votre hôtel : pas de file d'attente, pas de surprise le jour du départ.",
+   "itinerary": "Écrivez-nous | Envoyez la date, la destination et le nombre de passagers.\nConfirmation | Nous vous proposons les options et confirmons vos places.\nLivraison | Votre billet est livré à votre hôtel.\nVoyage | Des indications claires pour le ferry et la gare routière.",
+   "included": "Réservation auprès d'un opérateur fiable\nLivraison du billet à l'hôtel\nIndications de trajet",
+   "bring": "Passeport ou pièce d'identité\nBillet\nEn-cas et eau pour la route",
+   "facts": "Trajets | Dar, Arusha, Moshi\nLivraison | À votre hôtel\nIdéal pour | Les voyageurs qui continuent leur route",
+   "faq": "Pouvez-vous aussi réserver le ferry ? | Oui, nous pouvons organiser le ferry de Zanzibar à Dar es Salaam avec votre billet de bus."
+  },
+  "culture-tourism": {
+   "name": "Tourisme culturel",
+   "description": "Explorez Stone Town, les fermes aux épices et la forêt de Jozani. Découvrez la véritable histoire et la culture de Zanzibar avec un guide local.",
+   "tagline": "Le vrai Zanzibar, raconté par ceux qui le vivent.",
+   "story": "Au-delà des plages se trouve une île aux profondes traditions swahilies, faite d'épices, de musique, de foi et de mer. Le tourisme culturel vous fait rencontrer des guides locaux qui partagent l'histoire et la vie quotidienne de Zanzibar de l'intérieur.\n\nCombinez Stone Town, les fermes aux épices et la forêt de Jozani, ou demandez une visite de village, un cours de cuisine swahilie ou un moment avec des artisans locaux. Chaque expérience est construite autour de ce que vous voulez découvrir.",
+   "itinerary": "Parlez-nous de vous | Vos centres d'intérêt et le temps dont vous disposez.\nOrganisation | Nous concevons une journée autour de la culture, de la cuisine et de l'histoire.\nExploration | Passez la journée avec votre guide local.\nRetour | Retour à votre hôtel avec de nouvelles histoires à raconter.",
+   "included": "Guide local\nTransport pour la journée\nOrganisation sur WhatsApp",
+   "bring": "Chaussures confortables\nTenue correcte\nUn peu d'espèces pour les pourboires et les souvenirs",
+   "facts": "Durée | Demi-journée ou journée\nFormule | Sur mesure\nIdéal pour | Les voyageurs curieux",
+   "faq": "Peut-on visiter un village local ? | Oui, des visites respectueuses de villages peuvent être organisées avec un guide local."
+  },
+  "transfers": {
+   "name": "Transferts",
+   "description": "Transfert sûr et rapide de l'aéroport ou du port des ferries à votre hôtel. Notre chauffeur vous attendra à votre arrivée.",
+   "tagline": "Quelqu'un vous attend dès votre arrivée.",
+   "story": "Arriver sur une nouvelle île devrait être simple. Notre chauffeur vous accueille avec une pancarte à votre nom à l'Abeid Amani Karume International Airport ou au port des ferries de Stone Town et vous conduit directement à votre hôtel.\n\nLes voitures sont propres et climatisées, et les chauffeurs connaissent chaque recoin de l'île. Transferts de départ, trajets entre hôtels et chauffeurs privés à la journée s'organisent tout aussi simplement.",
+   "itinerary": "Envoyez les détails | L'heure de votre vol ou de votre ferry et le nombre de passagers.\nConfirmation | Nous confirmons votre chauffeur sur WhatsApp.\nArrivée | Votre chauffeur vous attend à l'arrivée.\nHôtel | Directement à votre hôtel, en toute sérénité.",
+   "included": "Véhicule privé avec chauffeur\nAccueil personnalisé\nAide avec les bagages",
+   "bring": "Les informations de votre vol ou ferry\nUn téléphone chargé avec WhatsApp",
+   "facts": "Disponible | Jour et nuit\nDepuis | Aéroport et port des ferries\nIdéal pour | Tous les voyageurs",
+   "faq": "Et si mon vol est en retard ? | Indiquez-nous votre numéro de vol : le chauffeur suivra votre heure d'arrivée réelle.\nCombien de temps dure le trajet ? | Cela dépend de la zone. Les hôtels des côtes nord et est sont généralement à environ une heure de l'aéroport."
+  },
+  "place-to-eat": {
+   "name": "Où manger",
+   "description": "Nous vous aidons à trouver les meilleurs restaurants de Zanzibar. Cuisine locale, fruits de mer et cuisine internationale près de votre hôtel.",
+   "tagline": "Des fruits de mer sur le sable, des épices dans chaque plat.",
+   "story": "La cuisine de Zanzibar raconte l'océan Indien : des saveurs swahilies, arabes et indiennes qui rencontrent les fruits de mer les plus frais. Pensez au curry de poulpe, au thazard grillé, au riz pilau parfumé aux épices et à la fameuse \"pizza de Zanzibar\" des stands de rue.\n\nDites-nous ce qui vous fait envie, un dîner romantique, une adresse locale ou le marché de nuit de Forodhani, et nous vous suggérerons des lieux près de votre hôtel en vous aidant à réserver.",
+   "itinerary": "Parlez-nous de vous | Vos goûts, votre budget et la soirée que vous imaginez.\nSuggestions | Une courte liste d'adresses qui vous correspondent.\nRéservation | Nous réservons la table et vous envoyons l'emplacement.\nRégalez-vous | Le transport peut être organisé si besoin.",
+   "included": "Recommandations personnalisées\nRéservation de table\nTransport sur demande",
+   "bring": "De l'appétit\nDes espèces pour les adresses locales",
+   "facts": "Style | Du local à la grande table\nQuand | Déjeuner et dîner\nIdéal pour | Les gourmands",
+   "faq": "Tenez-vous compte des régimes alimentaires ? | Oui. Parlez-nous de vos besoins végétariens, halal ou d'allergies et nous vous suggérerons les bonnes adresses."
+  },
+  "curio-shops": {
+   "name": "Boutiques d'artisanat",
+   "description": "Achetez de vrais cadeaux tanzaniens, des peintures, des sculptures sur bois et des épices. Nous apportons une sélection dans votre chambre et vous choisissez ce qui vous plaît.",
+   "tagline": "Rapportez un morceau de Zanzibar chez vous.",
+   "story": "Zanzibar regorge de belles choses faites à la main : peintures Tingatinga aux couleurs vives, coffrets et portes en bois sculpté, tissus kanga et kikoi, bijoux et sachets d'épices parfumées.\n\nFaire du shopping devrait être un plaisir, pas une négociation. Dites-nous ce que vous cherchez et nous pouvons apporter à votre hôtel une sélection d'artisanat local authentique, pour que vous choisissiez en toute tranquillité.",
+   "itinerary": "Parlez-nous de vous | Ce que vous aimeriez et votre budget.\nSélection | Nous préparons une sélection d'artisanat authentique.\nChoisissez | Parcourez la sélection à votre hôtel, sans pression.\nEmballage | Aide pour emballer vos cadeaux pour l'avion.",
+   "included": "Sélection personnalisée\nLivraison à votre hôtel",
+   "bring": "De la place dans votre valise",
+   "facts": "Livraison | À votre hôtel\nStyle | Artisanat local authentique\nIdéal pour | Cadeaux et souvenirs",
+   "faq": "Puis-je payer par carte ? | Les modes de paiement sont confirmés avec notre équipe sur WhatsApp avant la livraison."
+  }
+ },
+ "experience": {
+  "zanzibar-excursions/dolphin-adventure": {
+   "name": "Aventure avec les dauphins",
+   "summary": "Nagez aux côtés de dauphins sauvages dans les eaux turquoise de Kizimkazi.",
+   "duration": "Demi-journée",
+   "tagline": "Le lever du soleil, le grand large et un groupe de dauphins sauvages.",
+   "story": "Kizimkazi, sur la côte sud de Zanzibar, est l'un des rares endroits d'Afrique de l'Est où grands dauphins et dauphins à bosse vivent près du rivage toute l'année. Les bateaux partent tôt, quand la mer est lisse comme un miroir et que les dauphins sont les plus joueurs.\n\nVotre capitaine lit la mer et garde une distance respectueuse. Au bon moment, vous vous glissez dans l'eau avec masque et palmes et les regardez glisser sous vous. Ensuite, il reste du temps pour faire du snorkeling sur le récif et explorer le vieux village de pêcheurs, qui abrite l'une des plus anciennes mosquées d'Afrique de l'Est.",
+   "itinerary": "Tôt le matin | Prise en charge à votre hôtel et route vers le sud jusqu'à Kizimkazi.\nEn mer | Sortie en bateau à la recherche des groupes de dauphins, avec des arrêts baignade encadrés.\nSur le récif | Snorkeling sur les coraux voisins pendant que le bateau attend.\nRetour à terre | Noix de coco fraîche, promenade dans le village et retour à votre hôtel.",
+   "included": "Transport aller-retour depuis votre hôtel\nBateau et capitaine\nMasque, tuba et palmes\nGuide local\nEau potable",
+   "bring": "Maillot de bain et serviette\nCrème solaire respectueuse des récifs\nChapeau et lunettes de soleil\nPochette étanche pour téléphone",
+   "facts": "Durée | Demi-journée\nDépart | Tôt le matin\nIdéal pour | Nageurs et amoureux de la nature",
+   "faq": "Voit-on forcément des dauphins ? | Ce sont des animaux sauvages, donc personne ne peut le promettre, mais les observations à Kizimkazi sont très fréquentes, surtout tôt le matin.\nFaut-il être bon nageur ? | Non. Des gilets de sauvetage sont disponibles et vous pouvez observer depuis le bateau si vous préférez."
+  },
+  "zanzibar-excursions/prison-island-escape": {
+   "name": "Escapade à Prison Island",
+   "summary": "Rencontrez les tortues géantes d'Aldabra et faites du snorkeling sur le récif autour de l'historique Changuu.",
+   "duration": "Demi-journée",
+   "tagline": "Tortues géantes, récif turquoise et une histoire de l'ancien empire.",
+   "story": "À quelques minutes de bateau de Stone Town, Changuu, plus connue sous le nom de Prison Island, a été construite comme prison dans les années 1890 mais n'a jamais accueilli de détenu. Elle est ensuite devenue une station de quarantaine et c'est aujourd'hui un refuge calme et verdoyant.\n\nL'île abrite un sanctuaire de tortues géantes d'Aldabra, dont certaines ont plus d'un siècle. Après les avoir approchées, vous pouvez faire du snorkeling sur le récif limpide ou vous détendre sur sa petite plage avant de rentrer en ville.",
+   "itinerary": "Matin ou après-midi | Rendez-vous avec votre guide sur la plage de Stone Town et embarquement.\nÎle de Changuu | Visite du sanctuaire des tortues et des bâtiments historiques avec votre guide.\nSnorkeling | Baignade sur le récif ou détente sur la plage.\nRetour | Retour en bateau vers Stone Town, avec un arrêt possible sur un banc de sable.",
+   "included": "Transfert en bateau\nGuide local\nÉquipement de snorkeling\nEau potable",
+   "bring": "Maillot de bain\nCrème solaire et chapeau\nSandales confortables\nUn peu d'espèces pour l'entrée de l'île si elle n'est pas incluse",
+   "facts": "Durée | Demi-journée\nDépart | Stone Town\nIdéal pour | Familles et passionnés d'histoire",
+   "faq": "Est-ce adapté aux enfants ? | Oui, la traversée est courte et les enfants adorent les tortues.\nPeut-on la combiner avec Stone Town ? | Absolument. Beaucoup de voyageurs font Prison Island le matin et une balade dans Stone Town l'après-midi."
+  },
+  "zanzibar-excursions/safari-blue-paradise": {
+   "name": "Le paradis Safari Blue",
+   "summary": "Naviguez en boutre, faites du snorkeling dans les jardins de corail et régalez-vous de fruits de mer sur un banc de sable.",
+   "duration": "Journée entière",
+   "tagline": "Une journée entière de boutres, de jardins de corail et de fruits de mer sur le sable.",
+   "story": "Safari Blue est la journée en mer classique de Zanzibar. Des boutres traditionnels en bois partent de Fumba vers la Menai Bay Conservation Area, une aire marine protégée d'îles, de lagons et de récifs sur la côte sud-ouest.\n\nLa journée se déroule tranquillement : snorkeling au-dessus des jardins de corail, baignade dans un lagon de mangroves, un banc de sable qui apparaît à marée basse et un long déjeuner de fruits de mer sur une île paisible à l'ombre d'un baobab. Vous rentrez dans la lumière de fin d'après-midi, salé, doré par le soleil et très heureux.",
+   "itinerary": "Matin | Prise en charge à votre hôtel et route vers le village de Fumba.\nEn mer | Navigation en boutre jusqu'aux récifs et snorkeling dans les jardins de corail.\nMidi | Arrêt sur un banc de sable, puis festin de fruits de mer sur l'île de Kwale.\nAprès-midi | Baignade dans le lagon, découverte du baobab géant et retour à l'heure dorée.",
+   "included": "Transferts aller-retour depuis l'hôtel\nCroisière en boutre avec équipage\nÉquipement de snorkeling\nDéjeuner de fruits de mer et fruits\nBoissons fraîches et eau",
+   "bring": "Maillot de bain et serviette\nCrème solaire respectueuse des récifs\nChapeau et lunettes de soleil\nUne chemise légère pour le bateau",
+   "facts": "Durée | Journée entière\nDépart | Fumba, côte sud-ouest\nIdéal pour | Une journée parfaite en mer",
+   "faq": "Y a-t-il des repas végétariens ? | Oui. Dites-le-nous sur WhatsApp et nous prévoirons un déjeuner végétarien.\nEt si la mer est agitée ? | Les sorties dépendent de la météo. Si ce n'est pas sûr, nous déplaçons votre journée ou vous proposons une alternative."
+  },
+  "zanzibar-excursions/spice-island-secrets": {
+   "name": "Les secrets de l'île aux épices",
+   "summary": "Touchez, sentez et goûtez le clou de girofle, la cannelle et la vanille qui ont fait la renommée de Zanzibar.",
+   "duration": "Demi-journée",
+   "tagline": "Touchez, sentez et goûtez les épices qui ont fait la renommée de Zanzibar.",
+   "story": "Bien avant que ses plages ne la rendent célèbre, Zanzibar était l'île aux épices. Clou de girofle, muscade, cannelle et vanille y poussaient en telle abondance que le commerce de l'île s'étendait à tout l'océan Indien.\n\nDans une ferme aux épices en activité, votre guide cueille feuilles et graines directement sur les plantes et vous fait deviner ce que c'est. Vous écraserez de la citronnelle, pèlerez de l'écorce de cannelle, goûterez des fruits de saison et regarderez votre placard de cuisine d'un autre œil.",
+   "itinerary": "Prise en charge | Route depuis votre hôtel vers le cœur vert de l'île.\nVisite de la ferme | Visite guidée des jardins d'épices, avec dégustation en chemin.\nDégustation de fruits | Fruits de saison servis frais à la ferme.\nAchats | Visite facultative d'une boutique d'épices, puis retour à votre hôtel.",
+   "included": "Transport aller-retour\nGuide local de la ferme\nDégustation de fruits\nEau potable",
+   "bring": "Chaussures confortables\nAnti-moustique\nUn peu d'espèces pour les épices",
+   "facts": "Durée | Demi-journée\nOù | Centre de Zanzibar\nIdéal pour | Gourmands et familles",
+   "faq": "Peut-on la combiner avec Stone Town ? | Oui, les fermes aux épices sont proches de la ville et se combinent parfaitement avec une balade dans Stone Town."
+  },
+  "zanzibar-excursions/stone-town-time-travel": {
+   "name": "Voyage dans le temps à Stone Town",
+   "summary": "Flânez dans les ruelles, devant les portes sculptées et les palais d'une ville classée au patrimoine mondial de l'UNESCO.",
+   "duration": "3 heures",
+   "tagline": "Portes sculptées, ruelles étroites et mille ans de commerce.",
+   "story": "Stone Town est inscrite au patrimoine mondial de l'UNESCO et c'est l'âme de Zanzibar. Son dédale de ruelles mêle influences swahilies, arabes, perses, indiennes et européennes, inscrites dans chaque balcon et chaque porte cloutée de laiton.\n\nAvec un guide local, vous marchez de l'Old Fort à l'ancien marché aux esclaves, aujourd'hui un mémorial émouvant, à travers des bazars animés et des cours paisibles. Restez jusqu'au soir : les jardins de Forodhani s'emplissent alors de la fumée et des couleurs du célèbre marché de street food de l'île.",
+   "itinerary": "Rencontre avec le guide | Départ sur le front de mer près de l'Old Fort.\nLa vieille ville | Palais, mosquées, églises et les histoires derrière les portes.\nMémorial | Une visite respectueuse du site de l'ancien marché aux esclaves.\nLe marché | Traversée du bazar de Darajani, puis temps libre ou Forodhani au coucher du soleil.",
+   "included": "Guide local agréé\nVisite à pied de la vieille ville\nEau potable",
+   "bring": "Chaussures de marche confortables\nVêtements couvrant les épaules et les genoux\nUn peu d'espèces pour les entrées et les en-cas",
+   "facts": "Durée | Environ 3 heures\nOù | Stone Town\nIdéal pour | Histoire et photographie",
+   "faq": "Y a-t-il un code vestimentaire ? | Stone Town est une ville conservatrice, majoritairement musulmane. Couvrir les épaules et les genoux est respectueux et apprécié.\nPeut-on la faire l'après-midi ? | Oui. Un départ l'après-midi se termine parfaitement par le coucher du soleil aux jardins de Forodhani."
+  },
+  "zanzibar-excursions/sunset-cruise-magic": {
+   "name": "La magie de la croisière au coucher du soleil",
+   "summary": "Regardez le ciel se teinter d'or depuis un boutre traditionnel pendant que le soleil se couche sur l'océan.",
+   "duration": "2 heures",
+   "tagline": "Le ciel devient or, les voiles se gonflent, l'île s'apaise.",
+   "story": "Peu de choses sont aussi typiques de Zanzibar qu'un coucher de soleil sur un boutre. Le bateau traditionnel en bois glisse au large quand la chaleur de l'après-midi s'estompe, et toute la côte s'illumine d'une lumière ambrée.\n\nInstallez-vous avec une boisson fraîche et de quoi grignoter pendant que l'équipage hisse la voile. Ce sont les deux heures les plus simples et les plus romantiques de l'île, et les photos parlent d'elles-mêmes.",
+   "itinerary": "Fin d'après-midi | Rendez-vous avec l'équipage sur la plage et embarquement sur le boutre.\nNavigation | Croisière le long de la côte pendant que la lumière s'adoucit.\nCoucher du soleil | Regardez le soleil plonger dans l'océan Indien.\nRetour à terre | Retour juste après le crépuscule.",
+   "included": "Croisière en boutre avec équipage\nBoissons fraîches et eau\nPetits en-cas",
+   "bring": "Appareil photo\nUne veste légère pour la brise",
+   "facts": "Durée | Environ 2 heures\nDépart | Fin d'après-midi\nIdéal pour | Couples et célébrations",
+   "faq": "Peut-on réserver un boutre privé ? | Oui, des croisières privées pour une demande en mariage, un anniversaire ou une lune de miel s'organisent sur WhatsApp."
+  },
+  "zanzibar-excursions/jozani-monkey-forest": {
+   "name": "La forêt des singes de Jozani",
+   "summary": "Marchez parmi les rares colobes rouges que l'on ne trouve qu'à Zanzibar.",
+   "duration": "Demi-journée",
+   "tagline": "Dans la dernière grande forêt de l'île, royaume du colobe rouge.",
+   "story": "Le Jozani Chwaka Bay National Park protège la plus grande forêt naturelle restante de Zanzibar. C'est le royaume du colobe rouge de Zanzibar, un singe rare que l'on ne trouve nulle part ailleurs sur Terre.\n\nVotre ranger vous guide sur des sentiers ombragés où les colobes mangent et jouent à quelques mètres seulement, puis sur une passerelle en bois à travers la mangrove, où des crabes filent entre les racines à marée basse.",
+   "itinerary": "Prise en charge | Route vers la forêt de Jozani, dans le centre-sud de l'île.\nSentier forestier | Marche avec un ranger jusqu'aux familles de colobes.\nMangrove | Parcours sur la passerelle à travers la mangrove.\nRetour | Retour à votre hôtel ou continuation vers la côte sud.",
+   "included": "Transport aller-retour\nRanger du parc comme guide\nEau potable",
+   "bring": "Chaussures fermées\nAnti-moustique\nAppareil photo",
+   "facts": "Durée | Demi-journée\nOù | Jozani Chwaka Bay National Park\nIdéal pour | Faune et familles",
+   "faq": "La marche est-elle difficile ? | Non, les sentiers sont plats et faciles pour tous les âges."
+  },
+  "zanzibar-excursions/sandbank-heaven": {
+   "name": "Le paradis du banc de sable",
+   "summary": "Votre propre bande de sable blanc au milieu de l'océan Indien.",
+   "duration": "Demi-journée",
+   "tagline": "Un ruban de sable blanc qui n'apparaît qu'à marée basse.",
+   "story": "Juste au large de Stone Town, la mer se retire et dévoile une parfaite bande de sable blanc comme la poudre, entourée d'eau turquoise. Les habitants appellent l'un de ces bancs Nakupenda, qui signifie \"je t'aime\" en swahili.\n\nPassez quelques heures à nager, faire du snorkeling et vous allonger dans l'eau peu profonde, avec seulement le ciel autour de vous. De nombreuses sorties incluent des fruits frais ou un simple pique-nique de fruits de mer directement sur le sable.",
+   "itinerary": "Embarquement | Rendez-vous au bateau sur la plage près de Stone Town.\nLe banc de sable | Baignade, snorkeling et détente sur le sable.\nPique-nique | Fruits frais ou pique-nique de fruits de mer, selon la sortie.\nRetour | Retour en bateau avant la marée montante.",
+   "included": "Transfert en bateau\nÉquipement de snorkeling\nFruits et eau potable",
+   "bring": "Maillot de bain et serviette\nBeaucoup de crème solaire\nChapeau et lunettes de soleil",
+   "facts": "Durée | Demi-journée\nDépend de | La marée\nIdéal pour | Les amoureux de la plage",
+   "faq": "Y a-t-il de l'ombre ? | Le banc de sable est entièrement à découvert. Certaines sorties installent un petit abri, mais prévoyez chapeau et crème solaire."
+  },
+  "safari/tarangire-ngorongoro-maasai-village": {
+   "name": "Tarangire, Ngorongoro et village masaï",
+   "summary": "Des éléphants, le cratère des Big 5 et un authentique village masaï.",
+   "duration": "3 jours",
+   "tagline": "Éléphants, cratère des Big 5 et culture masaï.",
+   "itinerary": "Jour 1 | D'Arusha au Tarangire National Park. Prise en charge à Arusha et route vers Tarangire pour un safari d'une journée entière : éléphants, baobabs et lions. Nuit à Karatu.\nJour 2 | Cratère du Ngorongoro. Descente matinale dans le cratère pour un safari à la recherche des Big 5 : lion, éléphant, buffle, léopard et rhinocéros. Pique-nique dans le cratère. Nuit à Karatu.\nJour 3 | Du village masaï à Arusha. Visite d'un village masaï pour découvrir sa culture, ses danses et ses maisons traditionnelles. Retour à Arusha dans l'après-midi.",
+   "included": "Jeep de safari 4x4\nChauffeur-guide\nHébergement\nTous les repas\nEau potable\nDroits d'entrée des parcs",
+   "facts": "Durée | 3 jours\nParcs | Tarangire, Ngorongoro\nDépart et retour | Arusha"
+  },
+  "safari/serengeti-ngorongoro": {
+   "name": "Serengeti et Ngorongoro",
+   "summary": "Le célèbre Serengeti, la Grande Migration et le cratère classé par l'UNESCO.",
+   "duration": "3 jours",
+   "tagline": "Le célèbre Serengeti et le cratère classé par l'UNESCO.",
+   "itinerary": "Jour 1 | D'Arusha au Serengeti National Park. Route vers le Serengeti via le Ngorongoro, avec un safari en chemin. Arrivée le soir. Nuit au Serengeti.\nJour 2 | Serengeti, journée entière. Safari d'une journée entière à la recherche des lions, léopards, guépards, gnous et zèbres. Nuit au Serengeti.\nJour 3 | Du Ngorongoro à Arusha. Le matin, route vers le cratère du Ngorongoro et safari dans le cratère. Retour à Arusha dans l'après-midi.",
+   "included": "Jeep de safari 4x4\nChauffeur-guide\nHébergement\nTous les repas\nEau potable\nDroits d'entrée des parcs",
+   "facts": "Durée | 3 jours\nParcs | Serengeti, Ngorongoro\nDépart et retour | Arusha"
+  },
+  "safari/tarangire-serengeti-ngorongoro": {
+   "name": "Tarangire, Serengeti et Ngorongoro",
+   "summary": "Les 3 plus beaux parcs en un seul voyage : éléphants, lions et Big 5.",
+   "duration": "4 jours",
+   "tagline": "Trois grands parcs, un voyage inoubliable.",
+   "itinerary": "Jour 1 | D'Arusha à Tarangire. Safari. Nuit à Karatu.\nJour 2 | De Tarangire au Serengeti. Safari en chemin. Nuit au Serengeti.\nJour 3 | Serengeti, une journée entière d'exploration. Nuit au Serengeti.\nJour 4 | Du Ngorongoro à Arusha. Safari dans le cratère, puis retour à Arusha.",
+   "included": "Jeep de safari 4x4\nChauffeur-guide\nHébergement\nTous les repas\nEau potable\nDroits d'entrée des parcs",
+   "facts": "Durée | 4 jours\nParcs | Tarangire, Serengeti, Ngorongoro\nDépart et retour | Arusha"
+  },
+  "safari/classic-northern-circuit": {
+   "name": "Northern Circuit classique",
+   "summary": "Le circuit classique avec 2 journées entières dans le Serengeti, à un rythme détendu.",
+   "badge": "Meilleure vente",
+   "duration": "5 jours",
+   "tagline": "Le classique, avec deux journées entières dans le Serengeti.",
+   "itinerary": "Jour 1 | D'Arusha à Tarangire. Safari. Nuit à Karatu.\nJour 2 | De Tarangire au Serengeti. Route vers le Serengeti. Nuit au Serengeti.\nJour 3 | Serengeti, une journée entière de safari. Nuit au Serengeti.\nJour 4 | Du Serengeti au Ngorongoro. Safari le matin, puis route vers le Ngorongoro. Nuit à Karatu.\nJour 5 | Du Ngorongoro à Arusha. Safari dans le cratère, retour à Arusha.",
+   "included": "Jeep de safari 4x4\nChauffeur-guide\nHébergement\nTous les repas\nEau potable\nDroits d'entrée des parcs",
+   "facts": "Durée | 5 jours\nParcs | Tarangire, Serengeti, Ngorongoro\nDépart et retour | Arusha"
+  },
+  "safari/vip-northern-circuit-maasai-village": {
+   "name": "Northern Circuit VIP + village masaï",
+   "summary": "Tout le safari classique plus une visite culturelle chez les Masaï. Idéal pour les familles et les couples.",
+   "duration": "5 jours",
+   "tagline": "Le safari classique, avec la culture masaï en plus.",
+   "itinerary": "Jour 1 | D'Arusha à Tarangire. Safari. Nuit à Karatu.\nJour 2 | De Tarangire au Serengeti. Route vers le Serengeti. Nuit au Serengeti.\nJour 3 | Serengeti, une journée entière de safari. Nuit au Serengeti.\nJour 4 | Du Serengeti au Ngorongoro. Safari le matin, puis route vers le Ngorongoro. Nuit à Karatu.\nJour 5 | Ngorongoro, village masaï et Arusha. Cratère et village masaï, puis retour.",
+   "included": "Jeep de safari 4x4\nChauffeur-guide\nHébergement\nTous les repas\nEau potable\nDroits d'entrée des parcs",
+   "facts": "Durée | 5 jours\nParcs | Tarangire, Serengeti, Ngorongoro\nCulture | Village masaï\nDépart et retour | Arusha"
+  }
+ },
+ "pricelevel": {
+  "Budget": {
+   "lodge": "Lodge à environ 150 $ par personne et par nuit",
+   "description": "Un vrai safari, au meilleur prix"
+  },
+  "Middle": {
+   "lodge": "Lodge à environ 250 $ par personne et par nuit",
+   "description": "Le plus demandé, confort et bon rapport qualité-prix"
+  },
+  "Luxury": {
+   "lodge": "Lodge à environ 500 $ par personne et par nuit",
+   "description": "Service privé, lune de miel et VIP"
+  }
+ },
+ "sitesettings": {
+  "intro": "Excursions, safaris, transferts et le meilleur de Zanzibar, réservés en un seul message WhatsApp.",
+  "footer_note": "Des experts locaux de confiance à Zanzibar."
+ }
+}

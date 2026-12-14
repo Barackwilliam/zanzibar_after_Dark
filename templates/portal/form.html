@@ -12,8 +12,17 @@
   {% csrf_token %}
   {% for error in form.non_field_errors %}<div class="flash error">{{ error }}</div>{% endfor %}
   <div class="form-grid">
-    {% for field in form %}{% if field.field.section %}<div class="form-section"><h2>{{ field.field.section }}</h2>{% if field.field.section_help %}<p>{{ field.field.section_help }}</p>{% endif %}</div>{% endif %}{% include "portal/includes/field.html" with wide="name description intro notes summary tagline" %}{% endfor %}
+    {% for field in form %}{% if not field.field.lang %}{% if field.field.section %}<div class="form-section"><h2>{{ field.field.section }}</h2>{% if field.field.section_help %}<p>{{ field.field.section_help }}</p>{% endif %}</div>{% endif %}{% include "portal/includes/field.html" with wide="name description intro notes summary tagline" %}{% endif %}{% endfor %}
   </div>
+  {% if form.translation_groups %}
+  <div class="form-section tr-head"><h2>Translations</h2><p>Guests see their own language. Leave a box empty to show the English text instead.</p></div>
+  {% for g in form.translation_groups %}
+  <details class="tr-lang"{% for f in g.fields %}{% if f.errors %} open{% endif %}{% endfor %}>
+    <summary><span class="tr-code">{{ g.code|upper }}</span>{{ g.name }}<span class="tr-count{% if g.done == g.total %} full{% endif %}">{{ g.done }}/{{ g.total }}</span></summary>
+    <div class="form-grid">{% for field in g.fields %}{% include "portal/includes/field.html" %}{% endfor %}</div>
+  </details>
+  {% endfor %}
+  {% endif %}
   <div class="form-actions">
     <button class="btn btn-primary">Save</button>
     {% if back_url %}<a class="btn btn-ghost" href="{{ back_url }}">Cancel</a>{% endif %}

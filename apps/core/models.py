@@ -70,6 +70,7 @@ class SiteSettings(models.Model):
     default_theme = models.ForeignKey(Theme, on_delete=models.PROTECT, null=True, blank=True, related_name="+")
     logo = models.ImageField(upload_to="brand/", blank=True)
     footer_note = models.CharField(max_length=200, blank=True, default="Trusted local experts in Zanzibar.")
+    translations = models.JSONField(default=dict, blank=True)  # {"de": {"intro": ..., "footer_note": ...}}
     content_version = models.PositiveIntegerField(default=1, editable=False)
 
     class Meta:
@@ -86,6 +87,8 @@ class SiteSettings(models.Model):
             raise ValidationError("There is only one settings record.")
 
     def save(self, *args, **kwargs):
+        if getattr(self, "_localized", None):  # tafsiri ya mgeni isiandike juu ya Kiingereza
+            raise RuntimeError("Localized object must not be saved")
         self.pk = 1
         if self.logo and not getattr(self.logo, "_committed", True):
             optimize_image_fields(self, "logo")

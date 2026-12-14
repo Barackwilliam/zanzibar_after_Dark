@@ -2,6 +2,7 @@ from django import forms
 
 from apps.bookings.models import Booking
 from apps.catalog.models import Category, Experience, Price, PriceLevel
+from apps.catalog.translation import FIELDS as TR_FIELDS, LANGS
 from apps.core.models import SiteSettings, Theme
 from apps.hotels.models import Hotel
 
@@ -16,6 +17,51 @@ class HotelForm(forms.ModelForm):
         fields = ["name", "area", "commission_rate", "contact_name", "contact_phone",
                   "welcome_message", "theme", "is_active", "notes"]
         widgets = {"notes": forms.Textarea(attrs={"rows": 3})}
+
+
+class TranslationFormMixin:
+    """Sehemu za lugha (de/it/fr/es/ru) kwa fields za maandishi; zinahifadhiwa kwenye `translations` (JSON).
+
+    Kisanduku kitupu = mgeni anaona Kiingereza kwa sehemu hiyo.
+    """
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        model = self._meta.model
+        data = getattr(self.instance, "translations", None) or {}
+        self.tr_names = [f for f in TR_FIELDS[model._meta.model_name] if f in self.fields]
+        for code, _name in LANGS:
+            for name in self.tr_names:
+                source = self.fields[name]
+                long = isinstance(source.widget, forms.Textarea)
+                rows = source.widget.attrs.get("rows", 3) if long else None
+                field = forms.CharField(
+                    label=source.label, required=False,
+                    widget=(forms.Textarea(attrs={"rows": rows}) if long else
+                            forms.TextInput(attrs={"placeholder": str(getattr(self.instance, name, "") or "")[:120]})),
+                    initial=(data.get(code) or {}).get(name, ""))
+                field.lang = code
+                self.fields[f"tr_{code}_{name}"] = field
+
+    def translation_groups(self):
+        groups = []
+        for code, name in LANGS:
+            fields = [self[f"tr_{code}_{f}"] for f in self.tr_names]
+            done = sum(1 for b in fields if (b.value() or "").strip())
+            groups.append({"code": code, "name": name, "fields": fields, "done": done, "total": len(fields)})
+        return groups
+
+    def save(self, commit=True):
+        data = dict(self.instance.translations or {})
+        for code, _name in LANGS:
+            values = {f: (self.cleaned_data.get(f"tr_{code}_{f}") or "").strip() for f in self.tr_names}
+            values = {k: v.replace("\r\n", "\n") for k, v in values.items() if v}
+            if values:
+                data[code] = values
+            else:
+                data.pop(code, None)
+        self.instance.translations = data
+        return super().save(commit)
 
 
 DETAIL_FIELDS = ["tagline", "story", "itinerary", "included", "bring", "facts", "faq"]
@@ -33,7 +79,7 @@ class DetailPageFormMixin:
                                                "Empty sections are hidden from the page.")
 
 
-class CategoryForm(DetailPageFormMixin, forms.ModelForm):
+class CategoryForm(TranslationFormMixin, DetailPageFormMixin, forms.ModelForm):
     class Meta:
         model = Category
         fields = ["name", "headline", "description", "image", "image_credit", "price_from", "currency",
@@ -43,7 +89,7 @@ class CategoryForm(DetailPageFormMixin, forms.ModelForm):
                       "price_from": "Optional. Leave empty to hide the price."}
 
 
-class ExperienceForm(DetailPageFormMixin, forms.ModelForm):
+class ExperienceForm(TranslationFormMixin, DetailPageFormMixin, forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["route"].section = "Live route map"
@@ -58,7 +104,7 @@ class ExperienceForm(DetailPageFormMixin, forms.ModelForm):
                       "price_from": "Optional. Leave empty to hide the price."}
 
 
-class PriceLevelForm(forms.ModelForm):
+class PriceLevelForm(TranslationFormMixin, forms.ModelForm):
     class Meta:
         model = PriceLevel
         fields = ["name", "lodge", "description", "sort_order"]
@@ -133,7 +179,7 @@ class ThemeForm(forms.ModelForm):
         widgets = {f: ColorInput() for f in ["background", "surface", "accent", "accent_2", "text", "muted"]}
 
 
-class SiteSettingsForm(forms.ModelForm):
+class SiteSettingsForm(TranslationFormMixin, forms.ModelForm):
     class Meta:
         model = SiteSettings
         fields = ["brand_name", "tagline", "intro", "whatsapp_number", "default_theme", "logo", "footer_note"]

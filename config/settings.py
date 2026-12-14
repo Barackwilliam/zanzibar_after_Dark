@@ -135,7 +135,17 @@ LOGIN_REDIRECT_URL = "portal:dashboard"
 
 LANGUAGE_CODE = "en"
 TIME_ZONE = "Africa/Dar_es_Salaam"
-USE_I18N = False
+USE_I18N = True
+# Lugha za kurasa za wageni (portal inabaki Kiingereza: hakuna LocaleMiddleware, lugha inawekwa na views za guest tu).
+LANGUAGES = [
+    ("en", "English"),
+    ("de", "Deutsch"),
+    ("it", "Italiano"),
+    ("fr", "Français"),
+    ("es", "Español"),
+    ("ru", "Русский"),
+]
+LOCALE_PATHS = [BASE_DIR / "locale"]
 USE_TZ = True
 
 

@@ -1,0 +1,252 @@
+{
+ "category": {
+  "zanzibar-excursions": {
+   "name": "Excursiones en Zanzíbar",
+   "headline": "Aventuras inolvidables en la isla",
+   "description": "Descubre lo mejor de Zanzíbar en un día.",
+   "tagline": "Ocho días de maravillas, una isla.",
+   "story": "Zanzíbar premia a los curiosos. En una sola semana puedes nadar junto a delfines salvajes al amanecer, recorrer una granja de especias a mediodía y ver el sol ponerse tras un dhow de madera al atardecer.\n\nCada excursión la dirigen guías locales que crecieron en estas costas. Conocen las mareas, los rincones tranquilos y las historias detrás de cada puerta tallada, para que tu día se sienta personal, nunca de paquete.",
+   "facts": "Excursiones | 8 días únicos\nEstilo | Privado o compartido\nIdeal para | Parejas, familias, amigos"
+  },
+  "safari": {
+   "name": "Safari",
+   "headline": "Safaris por el Northern Circuit",
+   "description": "Serengeti, Ngorongoro y Tarangire. Safaris 100 % privados con un equipo local, en 3 niveles de confort, con precios claros para 2 a 6 personas.",
+   "tagline": "Serengeti, Ngorongoro y Tarangire, 100 % privados.",
+   "story": "El Northern Circuit de Tanzania es el safari con el que todos sueñan: las llanuras infinitas del Serengeti, el cráter del Ngorongoro lleno de fauna y las enormes manadas de elefantes de Tarangire.\n\nCada safari es 100 % privado y lo opera nuestro propio equipo local, con los mismos parques, el mismo guía y el mismo 4x4 en todos los niveles. Solo cambia el lodge, así que eliges el confort que prefieras: Budget, Middle o Luxury.",
+   "itinerary": "Elige | Escoge un safari y el nivel de confort que te guste.\nEscríbenos | Envía por WhatsApp el safari, el número de personas, las fechas y el nivel.\nConfirma | Paga un depósito del 30 % para confirmar tu safari.\nViaja | El resto se paga 30 días antes. Nosotros nos encargamos de todo lo demás.",
+   "included": "Jeep de safari 4x4\nConductor-guía\nAlojamiento\nTodas las comidas\nAgua potable\nEntradas a los parques",
+   "bring": "Ropa de colores neutros\nPrismáticos y cámara\nUna prenda de abrigo para las primeras horas de la mañana\nPasaporte para el viaje a Arusha",
+   "facts": "Temporada alta | 1 jun – 31 oct y 20 dic – 10 ene: precio completo\nTemporada baja | 1 mar – 31 may: 20 % de descuento\nReserva anticipada | Reserva con 6 meses o más de antelación y paga el depósito del 30 %: un 5 % de descuento extra (solo temporada alta, no acumulable con el descuento de temporada baja)",
+   "faq": "¿Cómo confirmo mi safari? | Pagando un depósito del 30 %. El resto (70 %) se paga 30 días antes del safari; si reservas con menos de 30 días de antelación, pagas el 100 % al reservar. Aceptamos PayPal, Visa, Mastercard, Apple Pay y transferencia bancaria. Recibes la confirmación por WhatsApp y correo electrónico en 24 horas.\n¿Y si cancelo? | Con 60 días o más de antelación: reembolso del 90 % (se retiene un 10 % por gastos de gestión y depósito del lodge). De 30 a 59 días: 50 %. De 15 a 29 días: 25 %. 14 días o menos, o no presentarse: sin reembolso.\n¿Y si cancelan ustedes? | Recibes el reembolso del 100 % o un cambio de fecha gratuito.\n¿Los safaris son privados? | Sí. Cada safari es 100 % privado, nunca te unes a otro grupo."
+  },
+  "mountain-climbing": {
+   "name": "Montañismo",
+   "description": "Sube al Kilimanjaro y al Monte Meru con guías expertos. Equipo, comida y entradas a los parques organizados para ti.",
+   "tagline": "De pie en el techo de África.",
+   "story": "El Kilimanjaro se eleva 5.895 metros sobre las llanuras: es la montaña más alta de África y la montaña aislada más alta del mundo. Llegar al Uhuru Peak al amanecer es un momento que se recuerda toda la vida.\n\nPara un reto más corto, el Monte Meru, cerca de Arusha, ofrece una preciosa ascensión de tres a cuatro días entre bosques y fauna. Trabajamos con equipos de montaña experimentados que se ocupan de guías, porteadores, comida, equipo y entradas, para que tú solo pienses en la subida.",
+   "itinerary": "Elige una ruta | Te ayudamos a elegir la montaña y la ruta que mejor te van.\nLlegada | Viaje de Zanzíbar a Moshi o Arusha.\nAscensión | Varios días en la montaña con tu equipo.\nCumbre | El amanecer en la cima, luego el descenso y la celebración.",
+   "included": "Guías de montaña con licencia\nPorteadores y cocinero\nComidas en la montaña\nEntradas al parque y acampada organizadas",
+   "bring": "Buenas botas de montaña\nCapas de abrigo y un plumífero\nSaco de dormir (se puede alquilar)\nSeguro de viaje que cubra gran altitud",
+   "facts": "Duración | De 4 a 8 días\nAltura | Kilimanjaro 5.895 m\nIdeal para | Aventureros",
+   "faq": "¿Necesito experiencia en escalada? | No hacen falta conocimientos técnicos, pero conviene estar en buena forma. Las rutas más largas dan al cuerpo más tiempo para adaptarse a la altitud."
+  },
+  "bus-tickets": {
+   "name": "Billetes de autobús",
+   "description": "Viaja fácilmente a Dar es Salaam, Arusha y Moshi. Reservamos tu billete de autobús y te lo llevamos a la habitación del hotel.",
+   "tagline": "Tu siguiente viaje, resuelto antes de salir de la habitación.",
+   "story": "¿Vas al continente después de tu estancia? El viaje suele empezar con el ferry a Dar es Salaam y luego un autobús a Arusha, Moshi o tu siguiente destino.\n\nDinos por WhatsApp la fecha y el destino. Reservamos tu asiento con una compañía de confianza y llevamos el billete a tu hotel: sin colas y sin sorpresas el día del viaje.",
+   "itinerary": "Escríbenos | Envía la fecha, el destino y el número de pasajeros.\nConfirmación | Te mostramos las opciones y confirmamos tus asientos.\nEntrega | Tu billete se entrega en tu hotel.\nViaje | Indicaciones claras para el ferry y la estación de autobuses.",
+   "included": "Reserva con un operador de confianza\nEntrega del billete en tu hotel\nIndicaciones para el viaje",
+   "bring": "Pasaporte o documento de identidad\nBillete\nAlgo de comer y agua para el camino",
+   "facts": "Rutas | Dar, Arusha, Moshi\nEntrega | En tu hotel\nIdeal para | Quienes siguen viaje",
+   "faq": "¿Podéis reservar también el ferry? | Sí, podemos organizar el ferry de Zanzíbar a Dar es Salaam junto con tu billete de autobús."
+  },
+  "culture-tourism": {
+   "name": "Turismo cultural",
+   "description": "Explora Stone Town, las granjas de especias y el bosque de Jozani. Conoce la verdadera historia y cultura de Zanzíbar con un guía local.",
+   "tagline": "El verdadero Zanzíbar, contado por quienes lo viven.",
+   "story": "Más allá de las playas hay una isla de profundas tradiciones suajilis, de especias, música, fe y mar. El turismo cultural te acompaña con guías locales que comparten la historia y la vida diaria de Zanzíbar desde dentro.\n\nCombina Stone Town, las granjas de especias y el bosque de Jozani, o pide una visita a un pueblo, una clase de cocina suajili o un rato con artesanos locales. Cada experiencia se adapta a lo que quieras descubrir.",
+   "itinerary": "Cuéntanos | Tus intereses y el tiempo que tienes.\nPlan | Diseñamos un día en torno a la cultura, la comida y la historia.\nExplora | Pasa el día con tu guía local.\nRegreso | De vuelta a tu hotel con nuevas historias que contar.",
+   "included": "Guía local\nTransporte para el día\nPlanificación por WhatsApp",
+   "bring": "Calzado cómodo\nRopa discreta\nAlgo de efectivo para propinas y recuerdos",
+   "facts": "Duración | Medio día o día completo\nEstilo | A medida\nIdeal para | Viajeros curiosos",
+   "faq": "¿Podemos visitar un pueblo local? | Sí, se pueden organizar visitas respetuosas a pueblos con un guía local."
+  },
+  "transfers": {
+   "name": "Traslados",
+   "description": "Traslado seguro y rápido del aeropuerto o del puerto del ferry a tu hotel. Nuestro conductor te estará esperando a tu llegada.",
+   "tagline": "Alguien te espera desde el momento en que llegas.",
+   "story": "Llegar a una isla nueva debería ser fácil. Nuestro conductor te recibe con un cartel con tu nombre en el Abeid Amani Karume International Airport o en el puerto del ferry de Stone Town y te lleva directamente a tu hotel.\n\nLos coches están limpios y climatizados, y los conductores conocen cada rincón de la isla. Los traslados de salida, entre hoteles y los conductores privados por días se organizan con la misma facilidad.",
+   "itinerary": "Envía los datos | La hora de tu vuelo o ferry y el número de pasajeros.\nConfirmación | Confirmamos tu conductor por WhatsApp.\nLlegada | Tu conductor te espera en llegadas.\nHotel | Directo a tu hotel, con tranquilidad.",
+   "included": "Vehículo privado con conductor\nRecibimiento a la llegada\nAyuda con el equipaje",
+   "bring": "Los datos de tu vuelo o ferry\nUn móvil cargado con WhatsApp",
+   "facts": "Disponible | Día y noche\nDesde | Aeropuerto y puerto del ferry\nIdeal para | Todos los huéspedes",
+   "faq": "¿Y si mi vuelo se retrasa? | Indícanos tu número de vuelo y el conductor seguirá tu hora real de llegada.\n¿Cuánto dura el trayecto? | Depende de la zona. Los hoteles de la costa norte y este suelen estar a una hora del aeropuerto."
+  },
+  "place-to-eat": {
+   "name": "Dónde comer",
+   "description": "Te ayudamos a encontrar los mejores restaurantes de Zanzíbar. Comida local, marisco y cocina internacional cerca de tu hotel.",
+   "tagline": "Marisco sobre la arena, especias en cada plato.",
+   "story": "La comida de Zanzíbar es una historia del océano Índico: sabores suajilis, árabes e indios que se encuentran con el marisco más fresco. Piensa en curry de pulpo, pez rey a la parrilla, arroz pilau perfumado con especias y la famosa \"pizza de Zanzíbar\" de los puestos callejeros.\n\nDinos qué te apetece, una cena romántica, un sitio local o el mercado nocturno de Forodhani, y te sugeriremos lugares cerca de tu hotel y te ayudaremos con la reserva.",
+   "itinerary": "Cuéntanos | Tus gustos, tu presupuesto y la noche que imaginas.\nSugerencias | Una lista corta de sitios que encajan contigo.\nReserva | Reservamos la mesa y te enviamos la ubicación.\nDisfruta | Si hace falta, organizamos el transporte.",
+   "included": "Recomendaciones personalizadas\nReserva de mesa\nTransporte bajo petición",
+   "bring": "Apetito\nEfectivo para los sitios locales",
+   "facts": "Estilo | De lo local a la alta cocina\nCuándo | Comida y cena\nIdeal para | Amantes de la buena mesa",
+   "faq": "¿Tenéis en cuenta las necesidades alimentarias? | Sí. Cuéntanos si necesitas opciones vegetarianas, halal o sin alérgenos y te sugeriremos los lugares adecuados."
+  },
+  "curio-shops": {
+   "name": "Tiendas de artesanía",
+   "description": "Compra auténticos regalos de Tanzania, cuadros, tallas de madera y especias. Llevamos muestras a tu habitación y eliges lo que te guste.",
+   "tagline": "Llévate un pedazo de Zanzíbar a casa.",
+   "story": "Zanzíbar está llena de cosas bonitas hechas a mano: coloridos cuadros Tingatinga, cajas y puertas de madera tallada, telas kanga y kikoi, joyas y bolsitas de especias aromáticas.\n\nIr de compras debería ser un placer, no un regateo. Dinos qué buscas y podemos llevar a tu hotel una selección de auténtica artesanía local para que elijas con toda comodidad.",
+   "itinerary": "Cuéntanos | Qué te gustaría y tu presupuesto.\nSelección | Preparamos una selección de auténtica artesanía.\nElige | Mira con calma en tu hotel, sin presiones.\nEmbalaje | Ayuda para embalar los regalos para el vuelo.",
+   "included": "Selección personalizada\nEntrega en tu hotel",
+   "bring": "Espacio en la maleta",
+   "facts": "Entrega | En tu hotel\nEstilo | Auténtica artesanía local\nIdeal para | Regalos y recuerdos",
+   "faq": "¿Puedo pagar con tarjeta? | Las formas de pago se confirman con nuestro equipo por WhatsApp antes de la entrega."
+  }
+ },
+ "experience": {
+  "zanzibar-excursions/dolphin-adventure": {
+   "name": "Aventura con delfines",
+   "summary": "Nada junto a delfines salvajes en las aguas turquesas de Kizimkazi.",
+   "duration": "Medio día",
+   "tagline": "Amanecer, mar abierto y un grupo de delfines salvajes.",
+   "story": "Kizimkazi, en la costa sur de Zanzíbar, es uno de los pocos lugares de África oriental donde los delfines mulares y los delfines jorobados viven cerca de la costa todo el año. Los barcos salen temprano, cuando el mar está como un espejo y los delfines están más juguetones.\n\nTu patrón lee el agua y mantiene una distancia respetuosa. En el momento justo te deslizas al agua con gafas y aletas y los ves pasar bajo ti. Después hay tiempo para hacer snorkel en el arrecife y recorrer el antiguo pueblo pesquero, hogar de una de las mezquitas más antiguas de África oriental.",
+   "itinerary": "Primera hora | Recogida en tu hotel y viaje al sur hasta Kizimkazi.\nEn el mar | Paseo en barco en busca de los grupos de delfines, con paradas guiadas para nadar.\nEn el arrecife | Snorkel en los corales cercanos mientras el barco espera.\nDe vuelta en tierra | Coco fresco, un paseo por el pueblo y regreso a tu hotel.",
+   "included": "Transporte de ida y vuelta desde tu hotel\nBarco y patrón\nGafas, tubo y aletas\nGuía local\nAgua potable",
+   "bring": "Bañador y toalla\nProtector solar respetuoso con los arrecifes\nSombrero y gafas de sol\nFunda impermeable para el móvil",
+   "facts": "Duración | Medio día\nSalida | Primera hora de la mañana\nIdeal para | Nadadores y amantes de la naturaleza",
+   "faq": "¿Está garantizado ver delfines? | Son animales salvajes, así que nadie puede prometerlo, pero en Kizimkazi los avistamientos son muy frecuentes, sobre todo a primera hora.\n¿Tengo que nadar bien? | No. Hay chalecos salvavidas y, si lo prefieres, puedes mirar desde el barco."
+  },
+  "zanzibar-excursions/prison-island-escape": {
+   "name": "Escapada a Prison Island",
+   "summary": "Conoce a las tortugas gigantes de Aldabra y haz snorkel en el arrecife que rodea la histórica Changuu.",
+   "duration": "Medio día",
+   "tagline": "Tortugas gigantes, arrecife turquesa y una historia del antiguo imperio.",
+   "story": "A un corto paseo en barco desde Stone Town, Changuu, más conocida como Prison Island, se construyó como cárcel en la década de 1890, pero nunca tuvo un preso. Después fue estación de cuarentena y hoy es un refugio verde y tranquilo.\n\nLa isla alberga un santuario de tortugas gigantes de Aldabra, algunas con más de un siglo de vida. Tras conocerlas de cerca puedes hacer snorkel en el arrecife cristalino o relajarte en su pequeña playa antes de volver a la ciudad.",
+   "itinerary": "Mañana o tarde | Encuentro con tu guía en la playa de Stone Town y embarque.\nIsla de Changuu | Visita al santuario de tortugas y a los edificios históricos con tu guía.\nSnorkel | Nada en el arrecife o relájate en la playa.\nRegreso | Vuelta en barco a Stone Town, con parada opcional en un banco de arena.",
+   "included": "Traslado en barco\nGuía local\nEquipo de snorkel\nAgua potable",
+   "bring": "Bañador\nProtector solar y sombrero\nSandalias cómodas\nAlgo de efectivo para la entrada a la isla si no está incluida",
+   "facts": "Duración | Medio día\nDesde | Stone Town\nIdeal para | Familias y amantes de la historia",
+   "faq": "¿Es adecuada para niños? | Sí, el trayecto en barco es corto y a los niños les encantan las tortugas.\n¿Puedo combinarla con Stone Town? | Por supuesto. Muchos huéspedes visitan Prison Island por la mañana y pasean por Stone Town por la tarde."
+  },
+  "zanzibar-excursions/safari-blue-paradise": {
+   "name": "Paraíso Safari Blue",
+   "summary": "Navega en dhow, haz snorkel en jardines de coral y disfruta de marisco fresco en un banco de arena.",
+   "duration": "Día completo",
+   "tagline": "Un día entero de dhows, jardines de coral y marisco sobre la arena.",
+   "story": "Safari Blue es el clásico día de mar en Zanzíbar. Los tradicionales dhows de madera zarpan de Fumba hacia la Menai Bay Conservation Area, una zona marina protegida de islas, lagunas y arrecifes en la costa suroeste.\n\nEl día transcurre sin prisas: snorkel sobre jardines de coral, un baño en una laguna de manglares, un banco de arena que aparece con la marea baja y una larga comida de marisco en una isla tranquila a la sombra de un baobab. Vuelves navegando con la luz del final de la tarde, con sal en la piel, tostado por el sol y muy feliz.",
+   "itinerary": "Mañana | Recogida en tu hotel y viaje al pueblo de Fumba.\nEn el mar | Navegación en dhow hasta los arrecifes y snorkel en los jardines de coral.\nMediodía | Parada en un banco de arena y después un festín de marisco en la isla de Kwale.\nTarde | Baño en la laguna, visita al baobab gigante y regreso a la hora dorada.",
+   "included": "Traslados de ida y vuelta desde el hotel\nCrucero en dhow con tripulación\nEquipo de snorkel\nComida de marisco y fruta\nRefrescos y agua",
+   "bring": "Bañador y toalla\nProtector solar respetuoso con los arrecifes\nSombrero y gafas de sol\nUna camisa ligera para el barco",
+   "facts": "Duración | Día completo\nDesde | Fumba, costa suroeste\nIdeal para | Un día perfecto en el mar",
+   "faq": "¿Hay comida para vegetarianos? | Sí. Avísanos por WhatsApp y organizaremos una comida vegetariana.\n¿Y si el mar está agitado? | Las salidas dependen del tiempo. Si no es seguro, cambiamos tu día o te ofrecemos una alternativa."
+  },
+  "zanzibar-excursions/spice-island-secrets": {
+   "name": "Secretos de la isla de las especias",
+   "summary": "Toca, huele y prueba el clavo, la canela y la vainilla que hicieron famosa a Zanzíbar.",
+   "duration": "Medio día",
+   "tagline": "Toca, huele y prueba las especias que hicieron famosa a Zanzíbar.",
+   "story": "Mucho antes de que sus playas la hicieran famosa, Zanzíbar era la isla de las especias. El clavo, la nuez moscada, la canela y la vainilla crecían aquí en tal abundancia que el comercio de la isla llegaba a todo el océano Índico.\n\nEn una granja de especias en funcionamiento, tu guía arranca hojas y semillas directamente de las plantas y te deja adivinar qué son. Machacarás hierba limón, pelarás corteza de canela, probarás fruta de temporada y mirarás tu despensa con otros ojos.",
+   "itinerary": "Recogida | Viaje desde tu hotel hasta el corazón verde de la isla.\nPaseo por la granja | Visita guiada por los jardines de especias, probando por el camino.\nDegustación de fruta | Fruta de temporada servida fresca en la granja.\nCompras | Visita opcional a una tienda de especias y regreso a tu hotel.",
+   "included": "Transporte de ida y vuelta\nGuía local de la granja\nDegustación de fruta\nAgua potable",
+   "bring": "Calzado cómodo\nRepelente de insectos\nAlgo de efectivo para especias",
+   "facts": "Duración | Medio día\nDónde | Centro de Zanzíbar\nIdeal para | Amantes de la comida y familias",
+   "faq": "¿Puedo combinarla con Stone Town? | Sí, las granjas de especias están cerca de la ciudad y combinan perfectamente con un paseo por Stone Town."
+  },
+  "zanzibar-excursions/stone-town-time-travel": {
+   "name": "Viaje en el tiempo por Stone Town",
+   "summary": "Pasea por los callejones, las puertas talladas y los palacios de una ciudad Patrimonio de la Humanidad de la UNESCO.",
+   "duration": "3 horas",
+   "tagline": "Puertas talladas, callejones estrechos y mil años de comercio.",
+   "story": "Stone Town es Patrimonio de la Humanidad de la UNESCO y el alma de Zanzíbar. Su laberinto de calles estrechas mezcla influencias suajilis, árabes, persas, indias y europeas, escritas en cada balcón y en cada puerta tachonada de latón.\n\nCon un guía local caminas desde el Old Fort hasta el antiguo mercado de esclavos, hoy un conmovedor memorial, entre bazares animados y patios silenciosos. Quédate hasta la noche y los Jardines de Forodhani se llenan del humo y el color del famoso mercado de comida callejera de la isla.",
+   "itinerary": "Encuentro con el guía | Salida en el paseo marítimo junto al Old Fort.\nLa ciudad vieja | Palacios, mezquitas, iglesias y las historias detrás de las puertas.\nMemorial | Una visita respetuosa al lugar del antiguo mercado de esclavos.\nEl mercado | Paseo por el bazar de Darajani y luego tiempo libre o Forodhani al atardecer.",
+   "included": "Guía local con licencia\nRecorrido a pie por la ciudad vieja\nAgua potable",
+   "bring": "Calzado cómodo para caminar\nRopa que cubra hombros y rodillas\nAlgo de efectivo para entradas y tentempiés",
+   "facts": "Duración | Unas 3 horas\nDónde | Stone Town\nIdeal para | Historia y fotografía",
+   "faq": "¿Hay código de vestimenta? | Stone Town es una ciudad conservadora y mayoritariamente musulmana. Cubrir hombros y rodillas es respetuoso y se agradece.\n¿Podemos hacerla por la tarde? | Sí. Empezar por la tarde termina perfectamente con el atardecer en los Jardines de Forodhani."
+  },
+  "zanzibar-excursions/sunset-cruise-magic": {
+   "name": "La magia del crucero al atardecer",
+   "summary": "Mira cómo el cielo se vuelve dorado desde un dhow tradicional mientras el sol se pone sobre el océano.",
+   "duration": "2 horas",
+   "tagline": "El cielo se vuelve dorado, las velas se hinchan, la isla se queda en calma.",
+   "story": "Pocas cosas son tan de Zanzíbar como un atardecer en un dhow. El tradicional barco de madera se desliza mar adentro cuando el calor de la tarde se apaga y toda la costa brilla con luz ámbar.\n\nAcomódate con una bebida fría y algo para picar mientras la tripulación iza la vela. Son las dos horas más sencillas y románticas de la isla, y las fotos hablan por sí solas.",
+   "itinerary": "Última hora de la tarde | Encuentro con la tripulación en la playa y embarque en el dhow.\nNavegación | Crucero a lo largo de la costa mientras la luz se suaviza.\nAtardecer | Mira cómo el sol se hunde en el océano Índico.\nDe vuelta en tierra | Regreso justo después del anochecer.",
+   "included": "Crucero en dhow con tripulación\nRefrescos y agua\nAperitivos ligeros",
+   "bring": "Cámara\nUna chaqueta ligera para la brisa",
+   "facts": "Duración | Unas 2 horas\nSalida | Última hora de la tarde\nIdeal para | Parejas y celebraciones",
+   "faq": "¿Podemos reservar un dhow privado? | Sí, los cruceros privados para pedidas de mano, cumpleaños y lunas de miel se organizan por WhatsApp."
+  },
+  "zanzibar-excursions/jozani-monkey-forest": {
+   "name": "Bosque de los monos de Jozani",
+   "summary": "Camina entre los raros colobos rojos que solo viven en Zanzíbar.",
+   "duration": "Medio día",
+   "tagline": "En el último gran bosque de la isla, hogar del colobo rojo.",
+   "story": "El Jozani Chwaka Bay National Park protege el mayor bosque natural que queda en Zanzíbar. Es el hogar del colobo rojo de Zanzíbar, un mono raro que no vive en ningún otro lugar de la Tierra.\n\nTu guarda te lleva por senderos sombreados donde los colobos comen y juegan a pocos metros, y después por una pasarela de madera entre los manglares, donde con la marea baja los cangrejos corretean entre las raíces.",
+   "itinerary": "Recogida | Viaje al bosque de Jozani, en el centro-sur de la isla.\nSendero del bosque | Paseo con un guarda hasta las familias de colobos.\nManglares | Recorrido por la pasarela a través del manglar.\nRegreso | Vuelta a tu hotel o continuación hacia la costa sur.",
+   "included": "Transporte de ida y vuelta\nGuarda del parque como guía\nAgua potable",
+   "bring": "Calzado cerrado\nRepelente de insectos\nCámara",
+   "facts": "Duración | Medio día\nDónde | Jozani Chwaka Bay National Park\nIdeal para | Fauna y familias",
+   "faq": "¿Es difícil la caminata? | No, los senderos son llanos y fáciles para todas las edades."
+  },
+  "zanzibar-excursions/sandbank-heaven": {
+   "name": "El paraíso del banco de arena",
+   "summary": "Tu propia franja de arena blanca en medio del océano Índico.",
+   "duration": "Medio día",
+   "tagline": "Una cinta de arena blanca que solo aparece con la marea baja.",
+   "story": "Justo frente a Stone Town, el mar se retira y deja al descubierto una franja perfecta de arena blanca como el talco, rodeada de agua turquesa. La gente del lugar llama a uno de estos bancos Nakupenda, que en suajili significa \"te quiero\".\n\nPasa unas horas nadando, haciendo snorkel y tumbado en el agua poco profunda, sin nada más que cielo a tu alrededor. Muchas salidas incluyen fruta fresca o un sencillo pícnic de marisco sobre la arena.",
+   "itinerary": "Embarque | Encuentro con el barco en la playa cerca de Stone Town.\nEl banco de arena | Nada, haz snorkel y relájate en la arena.\nPícnic | Fruta fresca o un pícnic de marisco, según la salida.\nRegreso | Vuelta en barco antes de que suba la marea.",
+   "included": "Traslado en barco\nEquipo de snorkel\nFruta y agua potable",
+   "bring": "Bañador y toalla\nMucho protector solar\nSombrero y gafas de sol",
+   "facts": "Duración | Medio día\nDepende de | La marea\nIdeal para | Amantes de la playa",
+   "faq": "¿Hay sombra? | El banco de arena está totalmente al descubierto. En algunas salidas se monta una pequeña sombra, pero lleva sombrero y protector solar."
+  },
+  "safari/tarangire-ngorongoro-maasai-village": {
+   "name": "Tarangire, Ngorongoro y aldea masái",
+   "summary": "Elefantes, el cráter de los Big 5 y una auténtica aldea masái.",
+   "duration": "3 días",
+   "tagline": "Elefantes, el cráter de los Big 5 y la cultura masái.",
+   "itinerary": "Día 1 | De Arusha al Tarangire National Park. Recogida en Arusha y viaje a Tarangire para un safari de día completo: elefantes, baobabs y leones. Noche en Karatu.\nDía 2 | Cráter del Ngorongoro. Descenso temprano al cráter para un safari en busca de los Big 5: león, elefante, búfalo, leopardo y rinoceronte. Pícnic en el cráter. Noche en Karatu.\nDía 3 | De la aldea masái a Arusha. Visita a una aldea masái para conocer su cultura, sus danzas y sus casas tradicionales. Regreso a Arusha por la tarde.",
+   "included": "Jeep de safari 4x4\nConductor-guía\nAlojamiento\nTodas las comidas\nAgua potable\nEntradas a los parques",
+   "facts": "Duración | 3 días\nParques | Tarangire, Ngorongoro\nInicio y fin | Arusha"
+  },
+  "safari/serengeti-ngorongoro": {
+   "name": "Serengeti y Ngorongoro",
+   "summary": "El famoso Serengeti, la Gran Migración y el cráter de la UNESCO.",
+   "duration": "3 días",
+   "tagline": "El famoso Serengeti y el cráter de la UNESCO.",
+   "itinerary": "Día 1 | De Arusha al Serengeti National Park. Viaje al Serengeti pasando por el Ngorongoro, con safari por el camino. Llegada por la noche. Noche en el Serengeti.\nDía 2 | Serengeti, día completo. Safari de día completo en busca de leones, leopardos, guepardos, ñus y cebras. Noche en el Serengeti.\nDía 3 | Del Ngorongoro a Arusha. Por la mañana, viaje al cráter del Ngorongoro y safari dentro del cráter. Regreso a Arusha por la tarde.",
+   "included": "Jeep de safari 4x4\nConductor-guía\nAlojamiento\nTodas las comidas\nAgua potable\nEntradas a los parques",
+   "facts": "Duración | 3 días\nParques | Serengeti, Ngorongoro\nInicio y fin | Arusha"
+  },
+  "safari/tarangire-serengeti-ngorongoro": {
+   "name": "Tarangire, Serengeti y Ngorongoro",
+   "summary": "Los 3 mejores parques en un solo viaje: elefantes, leones y los Big 5.",
+   "duration": "4 días",
+   "tagline": "Tres grandes parques, un viaje inolvidable.",
+   "itinerary": "Día 1 | De Arusha a Tarangire. Safari. Noche en Karatu.\nDía 2 | De Tarangire al Serengeti. Safari por el camino. Noche en el Serengeti.\nDía 3 | Serengeti, un día completo de exploración. Noche en el Serengeti.\nDía 4 | Del Ngorongoro a Arusha. Safari en el cráter y regreso a Arusha.",
+   "included": "Jeep de safari 4x4\nConductor-guía\nAlojamiento\nTodas las comidas\nAgua potable\nEntradas a los parques",
+   "facts": "Duración | 4 días\nParques | Tarangire, Serengeti, Ngorongoro\nInicio y fin | Arusha"
+  },
+  "safari/classic-northern-circuit": {
+   "name": "Northern Circuit clásico",
+   "summary": "El circuito clásico con 2 días completos en el Serengeti, a un ritmo tranquilo.",
+   "badge": "El más vendido",
+   "duration": "5 días",
+   "tagline": "El clásico, con dos días completos en el Serengeti.",
+   "itinerary": "Día 1 | De Arusha a Tarangire. Safari. Noche en Karatu.\nDía 2 | De Tarangire al Serengeti. Viaje al Serengeti. Noche en el Serengeti.\nDía 3 | Serengeti, un día completo de safari. Noche en el Serengeti.\nDía 4 | Del Serengeti al Ngorongoro. Safari por la mañana y luego hacia el Ngorongoro. Noche en Karatu.\nDía 5 | Del Ngorongoro a Arusha. Safari en el cráter y regreso a Arusha.",
+   "included": "Jeep de safari 4x4\nConductor-guía\nAlojamiento\nTodas las comidas\nAgua potable\nEntradas a los parques",
+   "facts": "Duración | 5 días\nParques | Tarangire, Serengeti, Ngorongoro\nInicio y fin | Arusha"
+  },
+  "safari/vip-northern-circuit-maasai-village": {
+   "name": "Northern Circuit VIP + aldea masái",
+   "summary": "Todo el safari clásico más una visita cultural masái. Ideal para familias y parejas.",
+   "duration": "5 días",
+   "tagline": "El safari clásico, más la cultura masái.",
+   "itinerary": "Día 1 | De Arusha a Tarangire. Safari. Noche en Karatu.\nDía 2 | De Tarangire al Serengeti. Viaje al Serengeti. Noche en el Serengeti.\nDía 3 | Serengeti, un día completo de safari. Noche en el Serengeti.\nDía 4 | Del Serengeti al Ngorongoro. Safari por la mañana y luego hacia el Ngorongoro. Noche en Karatu.\nDía 5 | Ngorongoro, aldea masái y Arusha. Cráter y aldea masái, y luego regreso.",
+   "included": "Jeep de safari 4x4\nConductor-guía\nAlojamiento\nTodas las comidas\nAgua potable\nEntradas a los parques",
+   "facts": "Duración | 5 días\nParques | Tarangire, Serengeti, Ngorongoro\nCultura | Aldea masái\nInicio y fin | Arusha"
+  }
+ },
+ "pricelevel": {
+  "Budget": {
+   "lodge": "Lodge de unos 150 $ por persona y noche",
+   "description": "Safari auténtico, la mejor relación calidad-precio"
+  },
+  "Middle": {
+   "lodge": "Lodge de unos 250 $ por persona y noche",
+   "description": "El más elegido, comodidad y buen precio"
+  },
+  "Luxury": {
+   "lodge": "Lodge de unos 500 $ por persona y noche",
+   "description": "Servicio privado, luna de miel y VIP"
+  }
+ },
+ "sitesettings": {
+  "intro": "Excursiones, safaris, traslados y lo mejor de Zanzíbar, reservados con un solo mensaje de WhatsApp.",
+  "footer_note": "Expertos locales de confianza en Zanzíbar."
+ }
+}

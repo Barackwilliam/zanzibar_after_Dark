@@ -186,6 +186,17 @@
   .price-grid .err { @apply mt-1 text-xs text-bad; }
   .form-section h2 { @apply text-lg font-bold tracking-tight; }
   .form-section p { @apply mt-1 text-sm text-mute; }
+  .tr-head { @apply mt-6; }
+  .tr-lang { @apply mt-3 rounded-2xl border border-line bg-night/30; }
+  .tr-lang > summary { @apply flex cursor-pointer list-none items-center gap-3 px-4 py-3 text-sm font-semibold; }
+  .tr-lang > summary::-webkit-details-marker { display: none; }
+  .tr-lang > summary::after { content: ""; @apply ml-2 size-2 rotate-45 border-r-2 border-b-2 border-current opacity-60 transition-transform; }
+  .tr-lang[open] > summary::after { @apply -rotate-135; }
+  .tr-code { @apply grid h-7 w-9 place-items-center rounded-lg bg-cyan/15 text-xs font-bold text-cyan; }
+  .tr-count { @apply ml-auto rounded-full bg-white/5 px-2.5 py-0.5 text-xs font-medium text-mute; }
+  .tr-count.full { @apply bg-good/15 text-good; }
+  .tr-lang > .form-grid { @apply border-t border-line px-4 pt-4 pb-5; }
+  .tr-lang .field { grid-column: 1 / -1; }
   .filebox { overflow-wrap: anywhere; }
   .field.wide { @apply sm:col-span-2; }
   .field label { @apply text-sm font-semibold; }

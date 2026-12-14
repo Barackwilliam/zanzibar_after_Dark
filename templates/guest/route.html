@@ -1,13 +1,13 @@
 {% extends "guest/base.html" %}
-{% load static guest_tags %}
+{% load static guest_tags i18n %}
 {% comment %}
 "Live route": ramani ya safari ndani ya fremu (kama atlas). Hakuna JS: kuchagua siku ni radio + CSS (:checked),
 njia inajichora kwa CSS na gari linaendesha kwa SVG <animateMotion>. Alama na majina ni HTML kwa asilimia ya fremu
 (ukubwa sawa simu na kompyuta); --u = vipimo vya SVG kwa px 1 (simu / kompyuta). Google Maps inafunguka kwa kubonyeza tu.
 {% endcomment %}
 
-{% block title %}Route · {{ experience.name }} · {{ site.brand_name }}{% endblock %}
-{% block description %}{{ experience.name }}: the route day by day.{% endblock %}
+{% block title %}{% translate "Route" %} · {{ experience.name }} · {{ site.brand_name }}{% endblock %}
+{% block description %}{{ experience.name }}: {% translate "the route day by day." %}{% endblock %}
 {% block theme_color %}#F4EEDF{% endblock %}
 {% block preload %}<link rel="preload" href="{% static 'fonts/plus-jakarta-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{% static 'fonts/instrument-serif-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
@@ -23,14 +23,14 @@ njia inajichora kwa CSS na gari linaendesha kwa SVG <animateMotion>. Alama na ma
   {% for d in route.days %}<input class="sr" type="radio" name="day" id="d{{ d.n }}"{% if forloop.first %} checked{% endif %}>{% endfor %}
 
   <header class="rp-top">
-    <a class="rp-back" href="{% url 'guest:detail-experience' token category.slug experience.slug %}" aria-label="Back to {{ experience.name }}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-    <div class="rp-title"><small><i></i>Live route</small><h1>{{ experience.name }}</h1></div>
+    <a class="rp-back" href="{% url 'guest:detail-experience' token category.slug experience.slug %}" aria-label="{% blocktranslate with name=experience.name %}Back to {{ name }}{% endblocktranslate %}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div class="rp-title"><small><i></i>{% translate "Live route" %}</small><h1>{{ experience.name }}</h1></div>{% include "guest/includes/lang.html" %}
   </header>
 
   <div class="rp-map">
     <figure class="frame">
       <div class="map" style="--jm:{{ route.frame.jeep_phone }};--jd:{{ route.frame.jeep_desktop }}">
-        <svg viewBox="{{ route.frame.box }}" role="img" aria-label="Map of the route: {% for s in route.stops %}{{ s.label }}{% if not forloop.last %}, {% endif %}{% endfor %}">
+        <svg viewBox="{{ route.frame.box }}" role="img" aria-label="{% translate 'Map of the route' %}: {% for s in route.stops %}{{ s.label }}{% if not forloop.last %}, {% endif %}{% endfor %}">
           {% include "guest/includes/tz_relief.html" %}
           {% for g in route.grid %}{% if g.axis == "x" %}<line class="grat" x1="{{ g.v }}" y1="{{ route.frame.y }}" x2="{{ g.v }}" y2="{{ route.frame.y2 }}"/>{% else %}<line class="grat" x1="{{ route.frame.x }}" y1="{{ g.v }}" x2="{{ route.frame.x2 }}" y2="{{ g.v }}"/>{% endif %}{% endfor %}
           <path class="trip" d="{{ route.path }}"/>
@@ -45,37 +45,37 @@ njia inajichora kwa CSS na gari linaendesha kwa SVG <animateMotion>. Alama na ma
         <svg class="compass" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5" fill="#fff" fill-opacity=".92" stroke="#0B1426" stroke-opacity=".15"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="#C9A24E" stroke-width=".8"/><path d="M24 12l3.6 12h-7.2z" fill="#0B1426"/><path d="M24 36l-3.6-12h7.2z" fill="#C9A24E"/><text x="24" y="9.6" text-anchor="middle">N</text></svg>
         <div class="scale"><span class="bar" style="width:{{ route.frame.scale_pct }}cqw"></span><span class="nums"><span>0</span><span>{{ route.frame.scale_km }} km</span></span></div>
       </div>
-      <figcaption class="cartouche"><small>Tanzania · Northern Circuit</small><b>{{ route.days|length }} day{{ route.days|length|pluralize }} · ~{{ route.km }} km</b></figcaption>
+      <figcaption class="cartouche"><small>{% translate "Tanzania · Northern Circuit" %}</small><b>{% blocktranslate count n=route.days|length %}{{ n }} day{% plural %}{{ n }} days{% endblocktranslate %} · ~{{ route.km }} km</b></figcaption>
     </figure>
   </div>
 
-  <section class="rp-side" aria-label="Route day by day">
+  <section class="rp-side" aria-label="{% translate 'Route day by day' %}">
     <dl class="rp-stats">
-      <div><dt>Days</dt><dd>{{ route.days|length }}</dd></div>
-      <div><dt>Nights</dt><dd>{{ route.nights }}</dd></div>
-      <div><dt>Driving</dt><dd>~{{ route.km }}<small> km</small></dd></div>
-      <div><dt>Parks</dt><dd>{{ route.parks|length }}</dd></div>
+      <div><dt>{% translate "Days" %}</dt><dd>{{ route.days|length }}</dd></div>
+      <div><dt>{% translate "Nights" %}</dt><dd>{{ route.nights }}</dd></div>
+      <div><dt>{% translate "Driving" %}</dt><dd>~{{ route.km }}<small> km</small></dd></div>
+      <div><dt>{% translate "Parks" %}</dt><dd>{{ route.parks|length }}</dd></div>
     </dl>
-    <p class="rp-h">Day by day</p>
-    <div class="rp-tabs" role="group" aria-label="Choose a day">
-      {% for d in route.days %}<label for="d{{ d.n }}"><small>Day {{ d.n }}</small><span>{{ d.places }}</span></label>{% endfor %}
+    <p class="rp-h">{% translate "Day by day" %}</p>
+    <div class="rp-tabs" role="group" aria-label="{% translate 'Choose a day' %}">
+      {% for d in route.days %}<label for="d{{ d.n }}"><small>{% blocktranslate with n=d.n %}Day {{ n }}{% endblocktranslate %}</small><span>{{ d.places }}</span></label>{% endfor %}
     </div>
     {% for d in route.days %}
     <article class="rp-day p{{ d.n }}">
-      <p class="rp-kick">Day {{ d.n }} of {{ route.days|length }}</p>
+      <p class="rp-kick">{% blocktranslate with n=d.n total=route.days|length %}Day {{ n }} of {{ total }}{% endblocktranslate %}</p>
       <h2>{% if d.title %}{{ d.title }}{% else %}{{ d.places }}{% endif %}</h2>
       {% if d.text %}<p class="rp-text">{{ d.text }}</p>{% endif %}
       <ul class="rp-meta">
-        <li>{% if d.km %}~{{ d.km }} km driving{% else %}Game drives all day{% endif %}</li>
-        {% if d.night %}<li>Night: {{ d.night }}</li>{% endif %}
-        <li><a href="{{ d.maps_url }}" target="_blank" rel="noopener">{% include "icons/pin.svg" %}Day {{ d.n }} in Google Maps</a></li>
+        <li>{% if d.km %}{% blocktranslate with km=d.km %}~{{ km }} km driving{% endblocktranslate %}{% else %}{% translate "Game drives all day" %}{% endif %}</li>
+        {% if d.night %}<li>{% blocktranslate with night=d.night %}Night: {{ night }}{% endblocktranslate %}</li>{% endif %}
+        <li><a href="{{ d.maps_url }}" target="_blank" rel="noopener">{% include "icons/pin.svg" %}{% blocktranslate with n=d.n %}Day {{ n }} in Google Maps{% endblocktranslate %}</a></li>
       </ul>
     </article>
     {% endfor %}
-    <p class="rp-note">The route is an overview: distances and times are approximate, and your guide adapts each day to the wildlife and the roads. Terrain: Mapzen Terrain Tiles (AWS Open Data, SRTM/NASA).</p>
+    <p class="rp-note">{% translate "The route is an overview: distances and times are approximate, and your guide adapts each day to the wildlife and the roads." %} Terrain: Mapzen Terrain Tiles (AWS Open Data, SRTM/NASA).</p>
     <div class="rp-actions">
-      <a class="rp-gm" href="{{ route.maps_url }}" target="_blank" rel="noopener">{% include "icons/pin.svg" %}Full trip</a>
-      <a class="rp-book" href="{% url 'guest:detail-experience' token category.slug experience.slug %}#book">Prices &amp; booking {% include "icons/arrow.svg" %}</a>
+      <a class="rp-gm" href="{{ route.maps_url }}" target="_blank" rel="noopener">{% include "icons/pin.svg" %}{% translate "Full trip" %}</a>
+      <a class="rp-book" href="{% url 'guest:detail-experience' token category.slug experience.slug %}#book">{% translate "Prices & booking" %} {% include "icons/arrow.svg" %}</a>
     </div>
   </section>
 </main>

@@ -62,6 +62,8 @@ apps/bookings/   # Booking iliyothibitishwa + gawio (asilimia inanakiliwa wakati
 apps/guest/      # kurasa za wageni: / = ukurasa wa services (umma), /admin = redirect kwenda /portal/ (dashboard), /h/<token> (scan; /h/direct = bila hoteli), /h/<token>/<kundi>/[<huduma>/] (maelezo), /go/<token>/<kundi>/<huduma>/ (click -> WhatsApp)
 apps/guest/routes.py  # live route: maeneo (lon/lat), njia ya kila siku, km za makadirio, link za Google Maps
 apps/guest/stories.py # maudhui ya MWANZO ya kurasa za huduma (seed/migration), kusoma fields (story_for)
+apps/guest/i18n.py    # lugha ya mgeni (?lang > cookie zad_lang > simu > en) + switcher; apps/catalog/translation.py = localize + tafsiri za mwanzo (content_i18n/<lang>.json)
+locale/          # .po/.mo za maneno ya mfumo (de/it/fr/es/ru); .mo ziko kwenye git
 apps/catalog/management/commands/seed_demo.py  # maudhui ya mwanzo (huduma 8 za mteja) + hoteli 3 za mfano
 apps/catalog/demo_images/  # picha za mfano (Unsplash, leseni huru) mpaka mteja atume zake
 apps/portal/     # portal ya mteja (/portal/): views.py, forms.py, stats.py (takwimu), charts.py, qr.py (QR, poster ya ukutani A4 + kadi ya meza A6), exports.py (Excel), pdf.py (ripoti PDF bila library), auth.py (login yenye lockout)
@@ -91,6 +93,7 @@ npm install && npm run build    # baada ya kubadilisha templates/CSS (Tailwind)
 .venv/bin/python manage.py runserver
 .venv/bin/python manage.py test
 .venv/bin/python manage.py collectstatic --noinput   # production
+# maneno mapya ya mgeni: makemessages -l de -l it -l fr -l es -l ru (ignore .venv, node_modules, portal), jaza .po, kisha compilemessages (gettext ya dev tu)
 .venv/bin/gunicorn config.wsgi -w 3                  # production
 ```
 Dev inatumia Postgres ya local (sio SQLite) ili ilingane na Supabase.
@@ -141,6 +144,7 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - Files za QR (poster A4/A6, PNG, preview) zinatengenezwa mara moja tu na kuhifadhiwa kwenye storage (`qr-cache/`, Supabase kwenye production) kwa alama (fingerprint: jina/link/tagline/theme + `qr.DESIGN_VERSION`); ukibadilisha design ya poster ongeza `DESIGN_VERSION`. Kwa sababu Render free ni polepole na ZIP ya hoteli zote ilizidi muda wa server (500). "All QR codes" ni ukurasa wa maandalizi (`/portal/hotels/qr-pack/`) unaotayarisha hoteli moja moja (`qr-warm/`) kwa progress, kisha unapakua ZIP. gunicorn `--timeout 90`.
 - Portal: kila link/fomu inaonyesha "inapakia" papo hapo (upau juu + spinner kwenye kitufe) na kubonyeza mara ya pili kunazuiwa (static/js/portal.js), kwa sababu watu walibonyeza mara nyingi.
 - Portal ni ya Kiingereza (UI, help texts, messages); comments za code zinaweza kuwa Kiswahili.
+- Kurasa za mgeni zina lugha 6 (EN, DE, IT, FR, ES, RU), portal haitafsiriwi. Lugha: `?lang=` > cookie > Accept-Language ya simu > en; switcher ni `<details>` bila JS; URL za QR hazibadiliki; `?lang` haihesabu scan mpya; cache ya HTML ni kwa kila lugha. Maneno ya mfumo = Django gettext (.po/.mo, hakuna dependency mpya). Maudhui = `translations` JSON (Category, Experience, PriceLevel, SiteSettings), mteja anayahariri kwenye sehemu "Translations" ya kila fomu; kisanduku kitupu = Kiingereza. Object iliyotafsiriwa haihifadhiwi kamwe (`_localized`). Tafsiri za mwanzo ni zangu (migration 0008 + seed, zinajaza tu Kiingereza ambacho mteja hajakibadilisha) na mteja azipitie. Ratiba iliyotafsiriwa lazima itumie maneno ya `NIGHT` (Übernachtung in / Pernottamento a / Nuit à / Noche en / Ночлег в). Ujumbe wa WhatsApp unabaki Kiingereza (timu inausoma) + `🌐 Language: Deutsch`. Kwa sababu wageni wengi ni wa Ulaya na mmiliki aliomba lugha hizi.
 - Muonekano wa portal: dark premium (Plus Jakarta Sans), kadi zenye mpaka wa gradient, sidebar yenye makundi; simu = upau wa juu wenye menu + upau wa chini unaoelea, majedwali (`.table.stack` + `data-label`) yanakuwa kadi. Inputs ni 16px kwenye simu ili iOS isi-zoom. Login = picha ya machweo ya safari skrini nzima (brand/login.webp; simu: login-m.webp wima), simu = fomu kama sheet inayopanda kutoka chini, kompyuta = kadi ya kioo yenye mpaka wa gradient + kadi ya QR inayoskani; hatua 3 za mfumo (hakuna data halisi kwenye ukurasa wa umma), kuona password na onyo la Caps Lock. Dashboard ni ya lugha rahisi: sentensi ya muhtasari, vitufe 4 vya haraka, KPIs zenye ↑/↓ dhidi ya kipindi kilichopita na sparkline, chart, safari ya mgeni (funnel), hoteli bora, shughuli za karibuni, huduma zinazoombwa, mauzo na gawio.
 - Ripoti ya PDF imeandikwa kwa mkono (apps/portal/pdf.py, fonts za ndani za PDF, logo kama JPEG) badala ya kuongeza dependency; ripoti ya mwezi + taarifa ya kila hoteli (`?hotel=`).
 - Charts ni SVG za server + JS ndogo ya hover; palette ya series (#10AFD6 wageni, #D4842A clicks) imepita validator ya dataviz (dark).
@@ -164,24 +168,17 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 ## 📐 Conventions
 - Naming: snake_case (Python), PascalCase kwa models, kebab-case kwa URLs/slugs.
 - Mtindo wa code: server-rendered kwanza; JS kidogo iwezekanavyo kwenye ukurasa wa mgeni.
-- Lugha ya UI: Kiingereza kwa ukurasa wa mgeni; portal ya admin Kiingereza.
+- Lugha ya UI: kurasa za mgeni lugha 6 (chanzo ni Kiingereza); portal ya admin Kiingereza.
 - Rangi (kutoka logo): navy iliyokolea (~#0B1426) + cyan (~#22C4F0). Ukurasa wa mgeni: hero ya picha (giza), maudhui chini yake mepesi (`.light`: pembe ya ndovu #F7F2E7 + navy, accent zinakolezwa kwa `--accent-dk`), kwa sababu mmiliki alisema giza limepitiliza. Portal inabaki dark.
 - Git workflow: kazi kwenye branch ya `claude/...`, kisha PR kwenda main.
 - Epuka: picha zisizo na leseni, data binafsi kwenye repo, JS frameworks nzito kwenye ukurasa wa mgeni.
 
 ## ✅ Hali ilivyo sasa
 Imekamilika:
-- `/` = homepage ya services, `/admin` = dashboard; ujumbe mpya wa WhatsApp; ukurasa wa QR wa simu kama app; login na dashboard mpya (simu + kompyuta, screenshots); tests zinapita.
-- Ukurasa wa QR wa kadi tu (simu + kompyuta) na live route ya atlas yenye fremu (simu + kompyuta); imekaguliwa kwa screenshots, tests 55 zinapita.
-- Day by day + live route kwa safari 5 (simu, kompyuta, ukurasa wa maelezo, ukurasa wa ramani; imekaguliwa kwa screenshots). Masharti mapya ya brochure (misimu, malipo, cancellation) yameingia.
-- Packages za safari (5, ngazi 3, bei 75 kutoka brochure) juu ya landing; ukurasa wa package wenye majedwali ya bei, masharti (deposit 30%, cancellation) na fomu ya WhatsApp; gridi ya bei kwenye portal. Imekaguliwa kwa screenshots (simu + kompyuta).
-- Maandalizi ya Render free: render.yaml, settings za Render, IP kutoka True-Client-IP, /healthz bila HTTPS redirect, `ensure_admin` + `seed_demo --once` (zote na tests); imejaribiwa kwa gunicorn production mode. docs/DEPLOY.md sehemu R (VPS ni mbadala).
-- Portal kamili (design mpya ya premium, simu kwanza): dashboard (salamu, vitufe vya haraka, KPIs, chart, hoteli bora, huduma zinazoombwa), hoteli + QR (SVG/PNG, poster A4 + kadi A6 kwa PDF, ZIP ya zote), huduma, muonekano (themes + preview), bookings + gawio, ripoti ya mwezi (PDF + Excel), taarifa ya PDF ya kila hoteli, Excel ya shughuli ghafi, kubadilisha password. Kurasa zote 11 zimekaguliwa kwenye iPhone (hakuna kupanuka nje ya skrini). Tests 55 kwa jumla.
-- Kurasa za maelezo za huduma zote 16 (simu + kompyuta, zimekaguliwa kwa screenshots, hakuna kupanuka nje ya skrini).
-- Models + migrations (core, hotels, catalog, analytics, bookings), tests za codes, gawio, picha na kinga ya RLS (imejaribiwa kwa roles za anon/authenticated).
-- Scaffold ya Django: settings kutoka env, Supabase DB (pamoja na pooler) na Storage, WhiteNoise, security headers, `/healthz` + tests. Imethibitishwa: tests, `check --deploy`, gunicorn.
-
-- Portal ya haraka: QR files zinahifadhiwa (ZIP ya pili ~1s), ukurasa wa maandalizi wa ZIP, loading kwenye kila kitufe; tests 56.
+- Mfumo wote: scaffold (settings kutoka env, Supabase DB + Storage, WhiteNoise, security, /healthz), models + migrations + kinga ya RLS, maandalizi ya Render free (render.yaml, True-Client-IP, `ensure_admin`, `seed_demo --once`; imejaribiwa kwa gunicorn).
+- Kurasa za mgeni: `/` = services, ukurasa wa QR wa kadi tu, packages 5 (bei 75, ngazi 3, Day by day, live route ya atlas), kurasa 16 za maelezo; simu + kompyuta zimekaguliwa kwa screenshots.
+- Portal kamili (premium, simu kwanza): dashboard, hoteli + QR (poster A4/A6, ZIP kwa maandalizi + cache), huduma + gridi ya bei, muonekano, bookings + gawio, ripoti PDF/Excel, loading kwenye kila kitufe; `/admin` = dashboard.
+- Lugha 6 kwa kurasa za mgeni (maneno ya mfumo + maudhui yote + sehemu za tafsiri kwenye portal); imekaguliwa 320/390 kwa kila lugha. Tests 69 zinapita.
 
 Inaendelea:
 - Hakuna.
@@ -194,10 +191,10 @@ Inaendelea:
    Baada ya deploy: thibitisha True-Client-IP inafika (wageni wawili tofauti = hash mbili).
 2. Kuweka `PUBLIC_BASE_URL=https://zanzibarafterdark.com` kwenye Render (Environment), bila hiyo QR zinatumia link ya onrender.com; kisha kupakua QR upya KABLA ya kuchapisha.
 3. Kilimanjaro: njia 4 (Marangu 5, Machame 6, Lemosho 7, Rongai 7) zenye ratiba, tips/crew, malipo kwa hatua 3 ($300 deposit) na ramani ya mlima (camps + urefu; mmiliki amekubali). Bei za Kili hazijatumwa (mfano mmoja tu: Lemosho watu 2 $1,905): zinahitajika kutoka kwa mteja.
-   Flow V3 ya mteja (programs 8 juu, ukurasa wa excursions 20, fomu yenye hoteli/chumba, lugha 5, USD/EUR, malipo ya kadi, CRM) haijaamuliwa: muulize mmiliki kipi kifanyike.
+   Flow V3 ya mteja (programs 8 juu, ukurasa wa excursions 20, fomu yenye hoteli/chumba, USD/EUR, malipo ya kadi, CRM) haijaamuliwa: muulize mmiliki kipi kifanyike.
 4. Kutoka kwa mteja: picha halisi za safari 5 (za sasa ni za muda), athibitishe bei/ratiba kwenye portal; orodha ya hoteli 20 (jina, eneo, asilimia ya gawio), picha halisi zilizobaki (kama files, upande mrefu >=1600px; za sasa nyingi ni 570-900px tu, hasa Prison Island), bei (hiari) na maoni halisi ya wateja.
-5. Mteja apitie maneno ya kurasa za huduma kwenye portal (Services > huduma > Guest detail page), hasa "Usually included".
+5. Mteja apitie maneno ya kurasa za huduma kwenye portal (Services > huduma > Guest detail page), hasa "Usually included", na tafsiri (sehemu "Translations"; mzungumzaji wa kila lugha akiwezekana).
 6. Kupunguza uzito wa simu: picha ndogo (thumbnail ~200px) kwa duara/orodha; inahitaji field mpya kwenye Category (ruhusa ya schema kwanza).
 7. Hiari (haijaamuliwa kama ni ya ziada): link ya siri ya ripoti kwa kila hoteli.
 
-Ilisasishwa mwisho: 2026-12-12 (QR cache + loading)
+Ilisasishwa mwisho: 2026-12-14 (lugha 6)

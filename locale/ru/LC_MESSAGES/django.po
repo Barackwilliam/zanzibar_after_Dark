@@ -1,0 +1,527 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Zanzibar After Dark\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 05:38+0300\n"
+"PO-Revision-Date: 2026-12-14 00:00+0300\n"
+"Last-Translator: Zanzibar After Dark\n"
+"Language-Team: ru\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: apps/guest/routes.py:26
+msgid "Crater"
+msgstr "Кратер"
+
+#: apps/guest/routes.py:28
+msgid "Maasai village"
+msgstr "Деревня масаев"
+
+#: apps/guest/routes.py:32 apps/guest/routes.py:34
+msgid "Lake Manyara"
+msgstr "Озеро Маньяра"
+
+#: apps/guest/routes.py:34
+msgid "Ngorongoro highlands"
+msgstr "Нагорье Нгоронгоро"
+
+#: apps/guest/routes.py:34
+msgid "Lake Eyasi"
+msgstr "Озеро Эяси"
+
+#: apps/guest/routes.py:35
+msgid "Lake Natron"
+msgstr "Озеро Натрон"
+
+#: apps/guest/routes.py:122 templates/guest/route.html:61
+#, python-format
+msgid "Day %(n)s"
+msgstr "День %(n)s"
+
+#: apps/guest/stories.py:478
+msgid "Planned by our local team, just for you."
+msgstr "Спланировано нашей местной командой специально для вас."
+
+#: apps/guest/stories.py:480
+msgid ""
+"Tell us what you have in mind and our local team will plan every detail, "
+"from timing and transport to the right guide for you."
+msgstr ""
+"Расскажите, чего вы хотите, и наша местная команда продумает каждую деталь: "
+"время, трансфер и подходящего гида."
+
+#: apps/guest/stories.py:483
+msgid "Local Zanzibar team"
+msgstr "Местная команда на Занзибаре"
+
+#: apps/guest/stories.py:483
+msgid "Planned around your dates"
+msgstr "Под ваши даты"
+
+#: apps/guest/stories.py:483
+msgid "Easy booking on WhatsApp"
+msgstr "Простое бронирование в WhatsApp"
+
+#: apps/guest/stories.py:485
+msgid "Message us"
+msgstr "Напишите нам"
+
+#: apps/guest/stories.py:485
+msgid "Share your dates and group size on WhatsApp."
+msgstr "Сообщите в WhatsApp даты и количество человек."
+
+#: apps/guest/stories.py:486
+msgid "Plan"
+msgstr "План"
+
+#: apps/guest/stories.py:486
+msgid "We suggest the best options for you."
+msgstr "Мы предложим лучшие варианты."
+
+#: apps/guest/stories.py:487
+msgid "Confirm"
+msgstr "Подтверждение"
+
+#: apps/guest/stories.py:487
+msgid "Agree the details and the price."
+msgstr "Согласуем детали и цену."
+
+#: apps/guest/stories.py:488
+msgid "Enjoy"
+msgstr "Наслаждайтесь"
+
+#: apps/guest/stories.py:488
+msgid "We take care of the rest."
+msgstr "Остальное мы берём на себя."
+
+#: apps/guest/stories.py:498
+msgid "How do I book?"
+msgstr "Как забронировать?"
+
+#: apps/guest/stories.py:498
+msgid ""
+"Tap Book on WhatsApp. Your message arrives with your hotel's reference and "
+"our team replies to confirm the details."
+msgstr ""
+"Нажмите «Забронировать в WhatsApp». Сообщение придёт с кодом вашего отеля, и"
+" наша команда ответит, чтобы подтвердить детали."
+
+#: apps/guest/stories.py:499
+msgid "When do I pay?"
+msgstr "Когда платить?"
+
+#: apps/guest/stories.py:499
+msgid ""
+"Prices and payment are confirmed with our team on WhatsApp before anything "
+"is booked."
+msgstr ""
+"Цены и оплата подтверждаются с нашей командой в WhatsApp до бронирования."
+
+#: apps/guest/views.py:189
+#, python-format
+msgid "from %(price)s"
+msgstr "от %(price)s"
+
+#: templates/guest/detail.html:26
+msgid "All experiences"
+msgstr "Все впечатления"
+
+#: templates/guest/detail.html:32
+msgid "About"
+msgstr "Описание"
+
+#: templates/guest/detail.html:34
+#, python-format
+msgid "From %(price)s pp"
+msgstr "От %(price)s с человека"
+
+#: templates/guest/detail.html:34 templates/guest/detail.html:150
+#: templates/guest/includes/service_card.html:8
+#, python-format
+msgid "From %(price)s"
+msgstr "От %(price)s"
+
+#: templates/guest/detail.html:36
+msgid "Read more"
+msgstr "Читать далее"
+
+#: templates/guest/detail.html:48
+msgid "Choose a trip"
+msgstr "Выберите поездку"
+
+#: templates/guest/detail.html:57 templates/guest/detail.html:107
+#: templates/guest/includes/service_card.html:14
+msgid "Details"
+msgstr "Подробнее"
+
+#: templates/guest/detail.html:67 templates/guest/route.html:59
+msgid "Day by day"
+msgstr "По дням"
+
+#: templates/guest/detail.html:67
+msgid "The day"
+msgstr "Программа дня"
+
+#: templates/guest/detail.html:67
+msgid "How it works"
+msgstr "Как это работает"
+
+#: templates/guest/detail.html:77
+msgid "Prices"
+msgstr "Цены"
+
+#: templates/guest/detail.html:77 templates/guest/detail.html:127
+#: templates/guest/detail.html:130 templates/guest/detail.html:150
+#: templates/guest/scan.html:58
+msgid "per person"
+msgstr "с человека"
+
+#: templates/guest/detail.html:80
+msgid "High season"
+msgstr "Высокий сезон"
+
+#: templates/guest/detail.html:81 templates/guest/detail.html:89
+#: templates/guest/includes/book_form.html:11
+msgid "People"
+msgstr "Человек"
+
+#: templates/guest/detail.html:82 templates/guest/detail.html:90
+#, python-format
+msgid "%(n)s pax"
+msgid_plural "%(n)s pax"
+msgstr[0] "%(n)s чел."
+msgstr[1] "%(n)s чел."
+msgstr[2] "%(n)s чел."
+msgstr[3] "%(n)s чел."
+
+#: templates/guest/detail.html:88
+msgid "Low season"
+msgstr "Низкий сезон"
+
+#: templates/guest/detail.html:95
+msgid "Payment & cancellation"
+msgstr "Оплата и отмена"
+
+#: templates/guest/detail.html:96
+msgid ""
+"Same parks, same guide and same 4x4 at every level: only the lodge changes."
+msgstr ""
+"Те же парки, тот же гид и тот же внедорожник на любом уровне: меняется "
+"только лодж."
+
+#: templates/guest/detail.html:100 templates/guest/detail.html:136
+#: templates/guest/includes/book_form.html:15 templates/guest/scan.html:32
+msgid "Book on WhatsApp"
+msgstr "Забронировать в WhatsApp"
+
+#: templates/guest/detail.html:109
+msgid "Included"
+msgstr "Включено"
+
+#: templates/guest/detail.html:109
+msgid "Usually included"
+msgstr "Обычно включено"
+
+#: templates/guest/detail.html:111
+msgid "Final inclusions are confirmed with you on WhatsApp."
+msgstr "Точный состав услуг мы подтвердим в WhatsApp."
+
+#: templates/guest/detail.html:114
+msgid "What to bring"
+msgstr "Что взять с собой"
+
+#: templates/guest/detail.html:122 templates/guest/detail.html:151
+#: templates/guest/includes/service_card.html:14
+msgid "Book"
+msgstr "Забронировать"
+
+#: templates/guest/detail.html:124
+msgid "Reserve"
+msgstr "Бронирование"
+
+#: templates/guest/detail.html:127 templates/guest/detail.html:130
+#: templates/guest/includes/service_card.html:13 templates/guest/scan.html:58
+msgid "From"
+msgstr "От"
+
+#: templates/guest/detail.html:127
+msgid "see all prices"
+msgstr "все цены"
+
+#: templates/guest/detail.html:130
+#: templates/guest/includes/service_card.html:13
+msgid "Price"
+msgstr "Цена"
+
+#: templates/guest/detail.html:130
+msgid "Tailored to you"
+msgstr "Индивидуально"
+
+#: templates/guest/detail.html:132
+msgid "Tap the button below"
+msgstr "Нажмите кнопку ниже"
+
+#: templates/guest/detail.html:133
+msgid "Send the ready-made message"
+msgstr "Отправьте готовое сообщение"
+
+#: templates/guest/detail.html:134
+msgid "We confirm time, pick-up and price"
+msgstr "Мы подтвердим время, трансфер и цену"
+
+#: templates/guest/detail.html:137
+msgid "No payment on this page"
+msgstr "Без оплаты на этой странице"
+
+#: templates/guest/detail.html:150
+msgid "Reply on WhatsApp"
+msgstr "Ответ в WhatsApp"
+
+#: templates/guest/includes/book_form.html:5
+msgid "Your name"
+msgstr "Ваше имя"
+
+#: templates/guest/includes/book_form.html:5
+#: templates/guest/includes/book_form.html:6
+msgid "optional"
+msgstr "необязательно"
+
+#: templates/guest/includes/book_form.html:5
+msgid "e.g. Anna Smith"
+msgstr "напр. Анна Иванова"
+
+#: templates/guest/includes/book_form.html:6
+msgid "Room"
+msgstr "Номер"
+
+#: templates/guest/includes/book_form.html:6
+msgid "e.g. 214"
+msgstr "напр. 214"
+
+#: templates/guest/includes/book_form.html:8
+msgid "Level"
+msgstr "Уровень"
+
+#: templates/guest/includes/book_form.html:12
+#, python-format
+msgid "%(n)s person"
+msgid_plural "%(n)s people"
+msgstr[0] "%(n)s человек"
+msgstr[1] "%(n)s человека"
+msgstr[2] "%(n)s человек"
+msgstr[3] "%(n)s человека"
+
+#: templates/guest/includes/book_form.html:13
+msgid "Start date"
+msgstr "Дата начала"
+
+#: templates/guest/includes/book_form.html:16
+#, python-format
+msgid "No payment here · 30%% deposit confirms"
+msgstr "Здесь без оплаты · бронь подтверждает предоплата 30%%"
+
+#: templates/guest/includes/day_list.html:4 templates/guest/route.html:70
+#, python-format
+msgid "Night: %(night)s"
+msgstr "Ночлег: %(night)s"
+
+#: templates/guest/includes/lang.html:4
+msgid "Language"
+msgstr "Язык"
+
+#: templates/guest/includes/route_card.html:6
+msgid "The route"
+msgstr "Маршрут"
+
+#: templates/guest/includes/route_card.html:7 templates/guest/route.html:27
+msgid "Live route"
+msgstr "Живой маршрут"
+
+#: templates/guest/includes/service_card.html:8
+msgid "Price on request"
+msgstr "Цена по запросу"
+
+#: templates/guest/includes/service_card.html:13
+msgid "On request"
+msgstr "По запросу"
+
+#: templates/guest/route.html:9
+msgid "Route"
+msgstr "Маршрут"
+
+#: templates/guest/route.html:10
+msgid "the route day by day."
+msgstr "маршрут по дням."
+
+#: templates/guest/route.html:26
+#, python-format
+msgid "Back to %(name)s"
+msgstr "Назад: %(name)s"
+
+#: templates/guest/route.html:33
+msgid "Map of the route"
+msgstr "Карта маршрута"
+
+#: templates/guest/route.html:48
+msgid "Tanzania · Northern Circuit"
+msgstr "Танзания · Северный круг"
+
+#: templates/guest/route.html:48
+#, python-format
+msgid "%(n)s day"
+msgid_plural "%(n)s days"
+msgstr[0] "%(n)s день"
+msgstr[1] "%(n)s дня"
+msgstr[2] "%(n)s дней"
+msgstr[3] "%(n)s дня"
+
+#: templates/guest/route.html:52
+msgid "Route day by day"
+msgstr "Маршрут по дням"
+
+#: templates/guest/route.html:54
+msgid "Days"
+msgstr "Дней"
+
+#: templates/guest/route.html:55
+msgid "Nights"
+msgstr "Ночей"
+
+#: templates/guest/route.html:56
+msgid "Driving"
+msgstr "В пути"
+
+#: templates/guest/route.html:57
+msgid "Parks"
+msgstr "Парков"
+
+#: templates/guest/route.html:60
+msgid "Choose a day"
+msgstr "Выберите день"
+
+#: templates/guest/route.html:65
+#, python-format
+msgid "Day %(n)s of %(total)s"
+msgstr "День %(n)s из %(total)s"
+
+#: templates/guest/route.html:69
+#, python-format
+msgid "~%(km)s km driving"
+msgstr "~%(km)s км в пути"
+
+#: templates/guest/route.html:69
+msgid "Game drives all day"
+msgstr "Сафари весь день"
+
+#: templates/guest/route.html:71
+#, python-format
+msgid "Day %(n)s in Google Maps"
+msgstr "День %(n)s в Google Картах"
+
+#: templates/guest/route.html:75
+msgid ""
+"The route is an overview: distances and times are approximate, and your "
+"guide adapts each day to the wildlife and the roads."
+msgstr ""
+"Маршрут ориентировочный: расстояния и время примерные, а гид каждый день "
+"подстраивается под животных и дороги."
+
+#: templates/guest/route.html:77
+msgid "Full trip"
+msgstr "Весь маршрут"
+
+#: templates/guest/route.html:78 templates/guest/scan.html:59
+msgid "Prices & booking"
+msgstr "Цены и бронирование"
+
+#: templates/guest/scan.html:22
+msgid "Welcome, guest of"
+msgstr "Добро пожаловать, гость отеля"
+
+#: templates/guest/scan.html:22
+msgid "Welcome to"
+msgstr "Добро пожаловать в"
+
+#: templates/guest/scan.html:24
+msgid "Chat with us on WhatsApp"
+msgstr "Напишите нам в WhatsApp"
+
+#: templates/guest/scan.html:27
+msgid "Welcome"
+msgstr "Добро пожаловать"
+
+#: templates/guest/scan.html:29
+msgid "Your safari &amp; island <em>concierge</em>"
+msgstr "Ваш <em>консьерж</em> для сафари и острова"
+
+#: templates/guest/scan.html:31
+msgid "Choose a card"
+msgstr "Выберите карточку"
+
+#: templates/guest/scan.html:33
+msgid "We confirm"
+msgstr "Мы подтвердим"
+
+#: templates/guest/scan.html:37
+msgid "Services"
+msgstr "Услуги"
+
+#: templates/guest/scan.html:38 templates/guest/scan.html:45
+msgid "Safari packages"
+msgstr "Сафари-туры"
+
+#: templates/guest/scan.html:45
+#, python-format
+msgid "%(n)s safari · per person"
+msgid_plural "%(n)s safaris · per person"
+msgstr[0] "%(n)s сафари · цена с человека"
+msgstr[1] "%(n)s сафари · цена с человека"
+msgstr[2] "%(n)s сафари · цена с человека"
+msgstr[3] "%(n)s сафари · цена с человека"
+
+#: templates/guest/scan.html:45 templates/guest/scan.html:70
+msgid "swipe →"
+msgstr "листайте →"
+
+#: templates/guest/scan.html:52
+msgid "Safari"
+msgstr "Сафари"
+
+#: templates/guest/scan.html:52
+msgid "Private 4x4"
+msgstr "Частный внедорожник"
+
+#: templates/guest/scan.html:70
+#, python-format
+msgid "%(n)s experience"
+msgid_plural "%(n)s experiences"
+msgstr[0] "%(n)s впечатление"
+msgstr[1] "%(n)s впечатления"
+msgstr[2] "%(n)s впечатлений"
+msgstr[3] "%(n)s впечатления"
+
+#: templates/guest/scan.html:79
+msgid "More services"
+msgstr "Другие услуги"
+
+#: templates/guest/scan.html:79
+#, python-format
+msgid "%(n)s service"
+msgid_plural "%(n)s services"
+msgstr[0] "%(n)s услуга"
+msgstr[1] "%(n)s услуги"
+msgstr[2] "%(n)s услуг"
+msgstr[3] "%(n)s услуги"
+
+#: templates/guest/scan.html:89
+msgid "Questions? Chat with us"
+msgstr "Вопросы? Напишите нам"

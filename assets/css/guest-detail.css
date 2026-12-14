@@ -4,6 +4,7 @@
  */
 @import "tailwindcss/preflight" layer(base);
 @import "./_route-map.css";
+@import "./_lang.css";
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
@@ -37,7 +38,8 @@
   .flip { display: inline-flex; transform: rotate(180deg); }
   .brand { display: none; align-items: center; gap: .6rem; margin: 0 auto; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
   .brand img { border-radius: 50%; box-shadow: 0 0 22px rgba(var(--accent-rgb), .5); }
-  .ref { margin-left: auto; font-size: .68rem; font-weight: 700; letter-spacing: .08em; color: var(--accent); background: rgba(var(--accent-rgb), .12);
+  .top-r { margin-left: auto; display: flex; align-items: center; gap: .4rem; }
+  .ref { font-size: .68rem; font-weight: 700; letter-spacing: .08em; color: var(--accent); background: rgba(var(--accent-rgb), .12);
     border: 1px solid rgba(var(--accent-rgb), .3); padding: .45rem .8rem; border-radius: 99px; white-space: nowrap; }
 
   /* Hero */
@@ -123,7 +125,8 @@
   .bform select, .bform input { width: 100%; min-width: 0; padding: .85rem 1rem; border-radius: .9rem; font: inherit; font-size: 16px; color: var(--head);
     background: color-mix(in srgb, var(--bg) 70%, transparent); border: 1px solid var(--line); color-scheme: var(--scheme); }
   .bform select:focus, .bform input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .18); }
-  .bform-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .bform-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem; }
+  .bform-row > * { min-width: 0; }
   .bform .btn-wa { width: 100%; margin-top: .3rem; border: 0; cursor: pointer; font-family: inherit; }
   .book-inline { padding: 1.6rem 1.3rem; border-radius: 1.5rem; background: linear-gradient(160deg, color-mix(in srgb, var(--surface) 88%, #fff 12%), var(--surface) 55%); border: 1px solid rgba(var(--accent-rgb), .25); }
   .book-inline h2 { font-size: clamp(1.9rem, 6.5vw, 2.6rem); }
@@ -195,7 +198,7 @@
     .facts div + div { padding-left: 1.2rem; border-top: 0; border-left: 1px solid var(--line); }
     .facts dd { text-align: left; }
     .brand { display: inline-flex; }
-    .ref { margin-left: 0; }
+    .top-r { margin-left: 0; }
   }
 
   /* Kompyuta: kadi ya booking inanata pembeni */

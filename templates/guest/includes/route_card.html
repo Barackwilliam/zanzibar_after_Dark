@@ -1,8 +1,8 @@
-{% comment %}Kizuizi cha "The route" ndani ya kadi ya package / ukurasa wa maelezo. p = experience yenye route_map.{% endcomment %}
+{% load i18n %}{% comment %}Kizuizi cha "The route" ndani ya kadi ya package / ukurasa wa maelezo. p = experience yenye route_map.{% endcomment %}
 <div class="rmap">
   {% include "guest/includes/route_mini.html" with r=p.route_map %}
   <div class="rmap-tx">
-    <div><small>The route</small><b>~{{ p.route_map.km }} km{% if p.duration %} · {{ p.duration }}{% endif %}</b><span>{{ p.route_map.parks|join:", " }}</span></div>
-    <a class="rmap-btn" href="{% url 'guest:route' token p.category_slug p.slug %}">{% include "icons/map.svg" %}Live route</a>
+    <div><small>{% translate "The route" %}</small><b>~{{ p.route_map.km }} km{% if p.duration %} · {{ p.duration }}{% endif %}</b><span>{{ p.route_map.parks|join:", " }}</span></div>
+    <a class="rmap-btn" href="{% url 'guest:route' token p.category_slug p.slug %}">{% include "icons/map.svg" %}{% translate "Live route" %}</a>
   </div>
 </div>

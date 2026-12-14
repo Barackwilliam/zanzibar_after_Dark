@@ -4,11 +4,14 @@ from django.http import Http404, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.template.loader import render_to_string
 from django.urls import reverse
+from django.utils import translation
+from django.utils.translation import gettext as _
 from django.views.decorators.gzip import gzip_page
 from django.views.decorators.http import require_GET
 
 from apps.analytics.tracking import record_click, record_scan
 from apps.catalog.models import Category
+from apps.catalog.translation import localize
 from apps.core.models import SiteSettings
 from apps.hotels.models import Hotel
 
@@ -16,6 +19,7 @@ from .templatetags.guest_tags import money
 
 from .content import (DIRECT_REF, DIRECT_TOKEN, active_categories, booking_details, inline_css, price_table,
                       theme_for, whatsapp_url)
+from .i18n import finish, pick_language, switcher
 from .routes import day_list, route_for
 from .stories import COMMON_FAQ, story_for
 
@@ -32,13 +36,14 @@ def _hotel_or_none(token: str):
     return hotel if hotel.is_active else None
 
 
-def _render_page(request, hotel) -> str:
-    site = SiteSettings.load()
+def _render_page(request, hotel, lang="en") -> str:
+    site = localize(SiteSettings.load(), lang)
     theme = theme_for(hotel, site)
     key = ":".join(
         str(part)
         for part in (
             "guest-page",
+            lang,
             site.content_version,
             hotel.pk if hotel else DIRECT_TOKEN,
             hotel.updated_at.timestamp() if hotel else 0,
@@ -48,7 +53,7 @@ def _render_page(request, hotel) -> str:
     )
     html = None if settings.DEBUG else cache.get(key)
     if html is None:
-        categories = list(active_categories())
+        categories = active_categories(lang)
         # Packages = huduma zenye bei (mfano safari 5). Zinakaa juu; kundi lao halirudiwi chini.
         packages = []
         for c in categories:
@@ -65,6 +70,8 @@ def _render_page(request, hotel) -> str:
         html = render_to_string(
             "guest/scan.html",
             {
+                "lang": lang,
+                "langs": switcher(lang),
                 "site": site,
                 "hotel": hotel,
                 "theme": theme,
@@ -98,7 +105,10 @@ def _page_response(html: str, index: bool) -> HttpResponse:
 def landing(request):
     """Mzizi wa domain = ukurasa wa services (ule wa QR bila hoteli, Ref WEB); hauhesabu scan.
     Management inaingia kupitia /admin (inaelekeza kwenye /portal/)."""
-    return _page_response(_render_page(request, None), index=True)
+    lang = pick_language(request)
+    with translation.override(lang):
+        html = _render_page(request, None, lang)
+    return finish(request, _page_response(html, index=True), lang)
 
 
 @require_GET
@@ -111,23 +121,26 @@ def admin_entry(request):
 @require_GET
 def hotel_page(request, token):
     hotel = _hotel_or_none(token)
-    if hotel:
+    if hotel and not request.GET.get("lang"):  # kubadilisha lugha sio scan mpya
         record_scan(request, hotel)
-    return _page_response(_render_page(request, hotel), index=False)
+    lang = pick_language(request)
+    with translation.override(lang):
+        html = _render_page(request, hotel, lang)
+    return finish(request, _page_response(html, index=False), lang)
 
 
 def _card(name, url, image, meta=""):
     return {"name": name, "url": url, "image": image, "meta": meta}
 
 
-def _render_detail(hotel, category_slug, experience_slug) -> str:
-    site = SiteSettings.load()
+def _render_detail(hotel, category_slug, experience_slug, lang="en") -> str:
+    site = localize(SiteSettings.load(), lang)
     theme = theme_for(hotel, site)
     token = hotel.qr_token if hotel else DIRECT_TOKEN
     key = ":".join(
         str(part)
         for part in (
-            "guest-detail", site.content_version, hotel.pk if hotel else DIRECT_TOKEN,
+            "guest-detail", lang, site.content_version, hotel.pk if hotel else DIRECT_TOKEN,
             hotel.updated_at.timestamp() if hotel else 0, theme.pk,
             theme.updated_at.timestamp() if theme.pk else 0, category_slug, experience_slug or "",
         )
@@ -136,7 +149,7 @@ def _render_detail(hotel, category_slug, experience_slug) -> str:
     if html is not None:
         return html
 
-    categories = list(active_categories())
+    categories = active_categories(lang)
     category = next((c for c in categories if c.slug == category_slug), None)
     if category is None:
         raise Http404("Huduma haipo")
@@ -173,13 +186,15 @@ def _render_detail(hotel, category_slug, experience_slug) -> str:
         t = price_table(e)
         parts = [e.duration] if e.duration else []
         if t:
-            parts.append(f"from {money(t['from'], t['currency'])}")
+            parts.append(_("from %(price)s") % {"price": money(t["from"], t["currency"])})
         return " · ".join(parts)
 
     landing = reverse("guest:hotel", args=[token])  # ukurasa wa packages wa QR hii (au /h/direct)
     html = render_to_string(
         "guest/detail.html",
         {
+            "lang": lang,
+            "langs": switcher(lang),
             "site": site,
             "hotel": hotel,
             "theme": theme,
@@ -204,21 +219,21 @@ def _render_detail(hotel, category_slug, experience_slug) -> str:
     return html
 
 
-def _render_route(hotel, category_slug, experience_slug) -> str:
-    site = SiteSettings.load()
+def _render_route(hotel, category_slug, experience_slug, lang="en") -> str:
+    site = localize(SiteSettings.load(), lang)
     token = hotel.qr_token if hotel else DIRECT_TOKEN
-    key = ":".join(str(p) for p in ("guest-route", site.content_version, token, category_slug, experience_slug))
+    key = ":".join(str(p) for p in ("guest-route", lang, site.content_version, token, category_slug, experience_slug))
     html = None if settings.DEBUG else cache.get(key)
     if html is not None:
         return html
-    category = next((c for c in active_categories() if c.slug == category_slug), None)
+    category = next((c for c in active_categories(lang) if c.slug == category_slug), None)
     experience = next((e for e in category.active_experiences if e.slug == experience_slug), None) if category else None
     route = route_for(experience) if experience else None
     if route is None:
         raise Http404("Njia haijawekwa")
     html = render_to_string(
         "guest/route.html",
-        {"site": site, "hotel": hotel, "theme": theme_for(hotel, site), "token": token, "category": category,
+        {"lang": lang, "langs": switcher(lang), "site": site, "hotel": hotel, "theme": theme_for(hotel, site), "token": token, "category": category,
          "experience": experience, "route": route, "inline_css": inline_css("css/guest-route.css")},
         request=None,
     )
@@ -230,10 +245,12 @@ def _render_route(hotel, category_slug, experience_slug) -> str:
 @require_GET
 def route(request, token, category_slug, experience_slug):
     """Ramani ya safari siku kwa siku ("live route"). Haihesabu scan."""
-    response = HttpResponse(_render_route(_hotel_or_none(token), category_slug, experience_slug))
+    lang = pick_language(request)
+    with translation.override(lang):
+        response = HttpResponse(_render_route(_hotel_or_none(token), category_slug, experience_slug, lang))
     response["Cache-Control"] = "private, no-cache"
     response["X-Robots-Tag"] = "noindex, nofollow"
-    return response
+    return finish(request, response, lang)
 
 
 @gzip_page
@@ -241,10 +258,12 @@ def route(request, token, category_slug, experience_slug):
 def detail(request, token, category_slug, experience_slug=None):
     """Ukurasa wa kifahari wa huduma moja (au kundi). Hauhesabu scan: scan ni kufungua QR tu."""
     hotel = _hotel_or_none(token)
-    response = HttpResponse(_render_detail(hotel, category_slug, experience_slug))
+    lang = pick_language(request)
+    with translation.override(lang):
+        response = HttpResponse(_render_detail(hotel, category_slug, experience_slug, lang))
     response["Cache-Control"] = "private, no-cache"
     response["X-Robots-Tag"] = "noindex, nofollow"  # /h/ ni ya wageni wa hoteli tu
-    return response
+    return finish(request, response, lang)
 
 
 @require_GET
@@ -266,7 +285,7 @@ def book(request, token, category_slug=None, experience_slug=None):
 
     record_click(request, hotel, category, experience, label or "General enquiry")
     details = booking_details(request.GET, experience)
-    response = HttpResponseRedirect(whatsapp_url(site, hotel, category, experience, details))
+    response = HttpResponseRedirect(whatsapp_url(site, hotel, category, experience, details, pick_language(request)))
     response["Cache-Control"] = "no-store"
     response["X-Robots-Tag"] = "noindex, nofollow"
     return response

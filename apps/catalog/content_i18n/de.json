@@ -1,0 +1,252 @@
+{
+ "category": {
+  "zanzibar-excursions": {
+   "name": "Sansibar-Ausflüge",
+   "headline": "Unvergessliche Inselabenteuer",
+   "description": "Entdecken Sie das Beste von Sansibar an einem Tag.",
+   "tagline": "Acht Tage voller Wunder, eine Insel.",
+   "story": "Sansibar belohnt die Neugierigen. In einer einzigen Woche können Sie bei Sonnenaufgang mit wilden Delfinen schwimmen, mittags über eine Gewürzfarm spazieren und abends die Sonne hinter einer hölzernen Dhau versinken sehen.\n\nJeder Ausflug wird von einheimischen Guides geführt, die an diesen Küsten aufgewachsen sind. Sie kennen die Gezeiten, die stillen Ecken und die Geschichten hinter jeder geschnitzten Tür, damit sich Ihr Tag persönlich anfühlt und nie wie von der Stange.",
+   "facts": "Ausflüge | 8 besondere Tage\nStil | Privat oder in der Gruppe\nIdeal für | Paare, Familien, Freunde"
+  },
+  "safari": {
+   "name": "Safari",
+   "headline": "Safaris im Northern Circuit",
+   "description": "Serengeti, Ngorongoro und Tarangire. 100 % private Safaris mit einem lokalen Team, in 3 Komfortstufen, mit klaren Preisen für 2 bis 6 Personen.",
+   "tagline": "Serengeti, Ngorongoro und Tarangire, 100 % privat.",
+   "story": "Der Northern Circuit Tansanias ist die Safari, von der man träumt: die endlosen Ebenen der Serengeti, der tierreiche Ngorongoro-Krater und die riesigen Elefantenherden von Tarangire.\n\nJede Safari ist 100 % privat und wird von unserem eigenen lokalen Team durchgeführt, mit denselben Parks, demselben Guide und demselben 4x4 in jeder Stufe. Nur die Lodge ändert sich, Sie wählen also den Komfort, der zu Ihnen passt: Budget, Middle oder Luxury.",
+   "itinerary": "Auswählen | Wählen Sie eine Safari und die gewünschte Komfortstufe.\nNachricht | Senden Sie Safari, Personenzahl, Daten und Stufe per WhatsApp.\nBestätigen | Leisten Sie eine Anzahlung von 30 %, um Ihre Safari zu bestätigen.\nLos geht's | Der Restbetrag ist 30 Tage vorher fällig. Um alles andere kümmern wir uns.",
+   "included": "4x4-Safarijeep\nFahrer-Guide\nUnterkunft\nAlle Mahlzeiten\nTrinkwasser\nParkgebühren",
+   "bring": "Kleidung in neutralen Farben\nFernglas und Kamera\nEine warme Schicht für die frühen Morgenstunden\nReisepass für die Reise nach Arusha",
+   "facts": "Hochsaison | 1. Juni – 31. Okt. und 20. Dez. – 10. Jan.: voller Preis\nNebensaison | 1. März – 31. Mai: 20 % Rabatt\nFrühbucher | Mindestens 6 Monate im Voraus buchen und 30 % anzahlen: zusätzlich 5 % Rabatt (nur Hochsaison, nicht mit dem Nebensaisonrabatt kombinierbar)",
+   "faq": "Wie bestätige ich meine Safari? | Mit einer Anzahlung von 30 %. Der Restbetrag (70 %) ist 30 Tage vor der Safari fällig; bei Buchung weniger als 30 Tage vorher zahlen Sie 100 % bei der Buchung. Akzeptiert werden PayPal, Visa, Mastercard, Apple Pay und Banküberweisung. Ihre Bestätigung erhalten Sie innerhalb von 24 Stunden per WhatsApp und E-Mail.\nWas, wenn ich storniere? | 60 Tage oder mehr vorher: 90 % Erstattung (10 % Verwaltungs- und Lodge-Anzahlung werden einbehalten). 30 bis 59 Tage: 50 %. 15 bis 29 Tage: 25 %. 14 Tage oder weniger oder Nichterscheinen: keine Erstattung.\nWas, wenn Sie stornieren? | Sie erhalten 100 % zurück oder eine kostenlose Verschiebung auf ein anderes Datum.\nSind die Safaris privat? | Ja. Jede Safari ist 100 % privat, Sie werden nie einer anderen Gruppe zugeteilt."
+  },
+  "mountain-climbing": {
+   "name": "Bergsteigen",
+   "description": "Besteigen Sie den Kilimandscharo und den Mount Meru mit erfahrenen Guides. Ausrüstung, Verpflegung und Parkgebühren werden für Sie organisiert.",
+   "tagline": "Stehen Sie auf dem Dach Afrikas.",
+   "story": "Der Kilimandscharo erhebt sich 5.895 Meter über die Ebenen, der höchste Berg Afrikas und der höchste freistehende Berg der Welt. Den Uhuru Peak bei Sonnenaufgang zu erreichen, ist ein Moment, den man nie vergisst.\n\nFür eine kürzere Herausforderung bietet der Mount Meru bei Arusha eine wunderschöne drei- bis viertägige Besteigung durch Wald und Tierwelt. Wir arbeiten mit erfahrenen Bergteams, die Guides, Träger, Verpflegung, Ausrüstung und Parkgebühren übernehmen, damit Sie sich ganz auf den Aufstieg konzentrieren können.",
+   "itinerary": "Route wählen | Wir helfen Ihnen, den passenden Berg und die passende Route zu finden.\nAnreise | Reise von Sansibar nach Moshi oder Arusha.\nAufstieg | Mehrere Tage am Berg mit Ihrem Team.\nGipfel | Sonnenaufgang auf dem Gipfel, dann Abstieg und Feiern.",
+   "included": "Lizenzierte Bergführer\nTräger und Koch\nMahlzeiten am Berg\nPark- und Campinggebühren organisiert",
+   "bring": "Gute Wanderschuhe\nWarme Schichten und eine Daunenjacke\nSchlafsack (kann gemietet werden)\nReiseversicherung, die große Höhen abdeckt",
+   "facts": "Dauer | 4 bis 8 Tage\nHöhe | Kilimandscharo 5.895 m\nIdeal für | Abenteurer",
+   "faq": "Brauche ich Klettererfahrung? | Technische Kenntnisse sind nicht nötig, aber Sie sollten einigermaßen fit sein. Längere Routen geben dem Körper mehr Zeit, sich an die Höhe zu gewöhnen."
+  },
+  "bus-tickets": {
+   "name": "Bustickets",
+   "description": "Reisen Sie bequem nach Dar es Salaam, Arusha und Moshi. Wir buchen Ihr Busticket und bringen es auf Ihr Hotelzimmer.",
+   "tagline": "Ihre Weiterreise, geregelt, bevor Sie Ihr Zimmer verlassen.",
+   "story": "Nach Ihrem Aufenthalt geht es aufs Festland? Die Reise beginnt meist mit der Fähre nach Dar es Salaam, dann geht es mit dem Bus nach Arusha, Moshi oder wohin Sie als Nächstes möchten.\n\nNennen Sie uns per WhatsApp Datum und Ziel. Wir buchen Ihren Platz bei einem zuverlässigen Unternehmen und bringen das Ticket in Ihr Hotel, ohne Warteschlangen und ohne Überraschungen am Reisetag.",
+   "itinerary": "Schreiben Sie uns | Senden Sie Datum, Ziel und Anzahl der Reisenden.\nBestätigung | Wir nennen die Optionen und bestätigen Ihre Plätze.\nLieferung | Ihr Ticket wird in Ihr Hotel geliefert.\nReise | Klare Wegbeschreibung zur Fähre und zum Busbahnhof.",
+   "included": "Buchung bei einem zuverlässigen Anbieter\nTicketlieferung ins Hotel\nWegbeschreibung",
+   "bring": "Reisepass oder Ausweis\nTicket\nSnacks und Wasser für unterwegs",
+   "facts": "Strecken | Dar, Arusha, Moshi\nLieferung | In Ihr Hotel\nIdeal für | Weiterreisende",
+   "faq": "Können Sie auch die Fähre buchen? | Ja, wir organisieren die Fähre von Sansibar nach Dar es Salaam zusammen mit Ihrem Busticket."
+  },
+  "culture-tourism": {
+   "name": "Kulturtourismus",
+   "description": "Entdecken Sie Stone Town, Gewürzfarmen und den Jozani-Wald. Erleben Sie die echte Geschichte und Kultur Sansibars mit einem einheimischen Guide.",
+   "tagline": "Das echte Sansibar, erzählt von den Menschen, die hier leben.",
+   "story": "Jenseits der Strände liegt eine Insel tiefer Swahili-Traditionen, voller Gewürze, Musik, Glauben und Meer. Beim Kulturtourismus sind Sie mit einheimischen Guides unterwegs, die Ihnen Geschichte und Alltag Sansibars von innen zeigen.\n\nKombinieren Sie Stone Town, die Gewürzfarmen und den Jozani-Wald, oder fragen Sie nach einem Dorfbesuch, einem Swahili-Kochkurs oder einem Treffen mit Kunsthandwerkern. Jedes Erlebnis wird nach Ihren Wünschen gestaltet.",
+   "itinerary": "Erzählen Sie uns | Ihre Interessen und wie viel Zeit Sie haben.\nPlanung | Wir gestalten einen Tag rund um Kultur, Essen und Geschichte.\nEntdecken | Verbringen Sie den Tag mit Ihrem einheimischen Guide.\nRückkehr | Zurück ins Hotel, mit neuen Geschichten im Gepäck.",
+   "included": "Einheimischer Guide\nTransport für den Tag\nPlanung per WhatsApp",
+   "bring": "Bequeme Schuhe\nZurückhaltende Kleidung\nEtwas Bargeld für Trinkgeld und Souvenirs",
+   "facts": "Dauer | Halber oder ganzer Tag\nStil | Maßgeschneidert\nIdeal für | Neugierige Reisende",
+   "faq": "Können wir ein Dorf besuchen? | Ja, respektvolle Dorfbesuche mit einem einheimischen Guide lassen sich organisieren."
+  },
+  "transfers": {
+   "name": "Transfers",
+   "description": "Sicherer und schneller Transfer vom Flughafen oder Fährhafen zu Ihrem Hotel. Unser Fahrer erwartet Sie bei Ihrer Ankunft.",
+   "tagline": "Jemand wartet auf Sie, sobald Sie ankommen.",
+   "story": "Die Ankunft auf einer neuen Insel sollte leicht sein. Unser Fahrer empfängt Sie mit Namensschild am Abeid Amani Karume International Airport oder am Fährhafen von Stone Town und bringt Sie direkt in Ihr Hotel.\n\nDie Autos sind sauber und klimatisiert, und die Fahrer kennen jeden Winkel der Insel. Abreisetransfers, Fahrten zwischen Hotels und private Tagesfahrer sind genauso einfach zu organisieren.",
+   "itinerary": "Details senden | Ihre Flug- oder Fährzeit und die Anzahl der Reisenden.\nBestätigung | Wir bestätigen Ihren Fahrer per WhatsApp.\nAnkunft | Ihr Fahrer erwartet Sie in der Ankunftshalle.\nHotel | Entspannt direkt in Ihr Hotel.",
+   "included": "Privates Fahrzeug mit Fahrer\nEmpfang mit Namensschild\nHilfe mit dem Gepäck",
+   "bring": "Ihre Flug- oder Fährdaten\nEin geladenes Handy mit WhatsApp",
+   "facts": "Verfügbar | Tag und Nacht\nAb | Flughafen und Fährhafen\nIdeal für | Jeden Gast",
+   "faq": "Was, wenn mein Flug Verspätung hat? | Nennen Sie uns Ihre Flugnummer, der Fahrer richtet sich nach Ihrer tatsächlichen Ankunftszeit.\nWie lange dauert die Fahrt? | Das hängt von der Gegend ab. Hotels an der Nord- und Ostküste liegen meist etwa eine Stunde vom Flughafen entfernt."
+  },
+  "place-to-eat": {
+   "name": "Essen gehen",
+   "description": "Wir helfen Ihnen, die besten Restaurants Sansibars zu finden. Lokale Küche, Meeresfrüchte und internationale Küche in der Nähe Ihres Hotels.",
+   "tagline": "Meeresfrüchte im Sand, Gewürze in jedem Gericht.",
+   "story": "Die Küche Sansibars erzählt vom Indischen Ozean: Swahili-, arabische und indische Aromen treffen auf frischeste Meeresfrüchte. Denken Sie an Oktopus-Curry, gegrillten Königsfisch, würzigen Pilau-Reis und die berühmte \"Sansibar-Pizza\" von den Straßenständen.\n\nSagen Sie uns, worauf Sie Lust haben, ein romantisches Abendessen, ein einheimisches Lokal oder den Nachtmarkt in Forodhani, und wir empfehlen Orte in der Nähe Ihres Hotels und helfen bei der Reservierung.",
+   "itinerary": "Erzählen Sie uns | Ihren Geschmack, Ihr Budget und den Abend, den Sie sich vorstellen.\nVorschläge | Eine kurze Liste passender Lokale.\nReservierung | Wir reservieren den Tisch und senden den Standort.\nGenießen | Transport kann bei Bedarf organisiert werden.",
+   "included": "Persönliche Empfehlungen\nTischreservierung\nTransport auf Wunsch",
+   "bring": "Appetit\nBargeld für einheimische Lokale",
+   "facts": "Stil | Von einheimisch bis gehoben\nWann | Mittag- und Abendessen\nIdeal für | Feinschmecker",
+   "faq": "Berücksichtigen Sie Ernährungswünsche? | Ja. Nennen Sie uns vegetarische, Halal- oder Allergiewünsche, und wir empfehlen die richtigen Lokale."
+  },
+  "curio-shops": {
+   "name": "Souvenirläden",
+   "description": "Kaufen Sie echte tansanische Geschenke, Gemälde, Holzschnitzereien und Gewürze. Wir bringen eine Auswahl auf Ihr Zimmer und Sie wählen in Ruhe aus.",
+   "tagline": "Nehmen Sie ein Stück Sansibar mit nach Hause.",
+   "story": "Sansibar ist voller schöner handgemachter Dinge: farbenfrohe Tingatinga-Bilder, geschnitzte Holzkisten und Türen, Kanga- und Kikoi-Stoffe, Schmuck und Säckchen mit duftenden Gewürzen.\n\nEinkaufen soll Freude machen, kein Feilschen sein. Sagen Sie uns, was Sie suchen, und wir bringen eine Auswahl echter lokaler Handwerkskunst in Ihr Hotel, damit Sie in Ruhe wählen können.",
+   "itinerary": "Erzählen Sie uns | Was Sie sich wünschen und Ihr Budget.\nAuswahl | Wir stellen eine Auswahl echter Handwerkskunst zusammen.\nAussuchen | Stöbern Sie in Ihrem Hotel, ganz ohne Druck.\nEinpacken | Hilfe beim Verpacken der Geschenke für den Flug.",
+   "included": "Persönliche Auswahl\nLieferung in Ihr Hotel",
+   "bring": "Platz im Koffer",
+   "facts": "Lieferung | In Ihr Hotel\nStil | Echte lokale Handwerkskunst\nIdeal für | Geschenke und Souvenirs",
+   "faq": "Kann ich mit Karte zahlen? | Die Zahlungsmöglichkeiten werden vor der Lieferung mit unserem Team per WhatsApp abgestimmt."
+  }
+ },
+ "experience": {
+  "zanzibar-excursions/dolphin-adventure": {
+   "name": "Delfin-Abenteuer",
+   "summary": "Schwimmen Sie mit wilden Delfinen im türkisfarbenen Wasser vor Kizimkazi.",
+   "duration": "Halber Tag",
+   "tagline": "Sonnenaufgang, offenes Meer und eine Schule wilder Delfine.",
+   "story": "Kizimkazi an der Südküste Sansibars ist einer der wenigen Orte in Ostafrika, an denen Große Tümmler und Buckeldelfine das ganze Jahr über nahe der Küste leben. Die Boote fahren früh hinaus, wenn das Meer spiegelglatt ist und die Delfine am verspieltesten sind.\n\nIhr Skipper liest das Wasser und hält respektvollen Abstand. Im richtigen Moment gleiten Sie mit Maske und Flossen ins Wasser und sehen die Delfine unter sich hindurchziehen. Danach bleibt Zeit zum Schnorcheln am Riff und für einen Rundgang durch das alte Fischerdorf mit einer der ältesten Moscheen Ostafrikas.",
+   "itinerary": "Früher Morgen | Abholung im Hotel und Fahrt in den Süden nach Kizimkazi.\nAuf dem Wasser | Bootsfahrt auf der Suche nach den Delfinschulen, mit begleiteten Schwimmstopps.\nRiffzeit | Schnorcheln an den nahen Korallen, während das Boot wartet.\nZurück an Land | Frische Kokosnuss, ein Gang durchs Dorf und Rückfahrt ins Hotel.",
+   "included": "Hin- und Rücktransport ab Hotel\nBoot und Skipper\nMaske, Schnorchel und Flossen\nEinheimischer Guide\nTrinkwasser",
+   "bring": "Badesachen und Handtuch\nRiffschonende Sonnencreme\nHut und Sonnenbrille\nWasserdichte Handyhülle",
+   "facts": "Dauer | Halber Tag\nBeginn | Früher Morgen\nIdeal für | Schwimmer und Naturfreunde",
+   "faq": "Sind Delfinsichtungen garantiert? | Es sind wilde Tiere, deshalb kann es niemand versprechen, aber Sichtungen in Kizimkazi sind sehr häufig, besonders am frühen Morgen.\nMuss ich ein guter Schwimmer sein? | Nein. Schwimmwesten sind vorhanden, und Sie können auch vom Boot aus zusehen."
+  },
+  "zanzibar-excursions/prison-island-escape": {
+   "name": "Ausflug nach Prison Island",
+   "summary": "Begegnen Sie den Aldabra-Riesenschildkröten und schnorcheln Sie am Riff rund um das historische Changuu.",
+   "duration": "Halber Tag",
+   "tagline": "Riesenschildkröten, türkisfarbenes Riff und eine Geschichte aus alter Zeit.",
+   "story": "Eine kurze Bootsfahrt von Stone Town entfernt liegt Changuu, besser bekannt als Prison Island. Das Gefängnis wurde in den 1890er-Jahren gebaut, nahm aber nie einen Häftling auf. Später diente die Insel als Quarantänestation, heute ist sie ein ruhiger, grüner Rückzugsort.\n\nAuf der Insel lebt eine Schutzkolonie von Aldabra-Riesenschildkröten, manche über hundert Jahre alt. Nach der Begegnung aus nächster Nähe können Sie am klaren Riff schnorcheln oder am kleinen Strand entspannen, bevor es zurück in die Stadt geht.",
+   "itinerary": "Vormittag oder Nachmittag | Treffen mit Ihrem Guide am Strand von Stone Town und Einstieg ins Boot.\nChanguu Island | Rundgang durch das Schildkrötengehege und die historischen Gebäude mit Ihrem Guide.\nSchnorcheln | Schwimmen am Riff oder Entspannen am Strand.\nRückkehr | Bootsfahrt zurück nach Stone Town, auf Wunsch mit Halt an einer Sandbank.",
+   "included": "Bootstransfer\nEinheimischer Guide\nSchnorchelausrüstung\nTrinkwasser",
+   "bring": "Badesachen\nSonnencreme und Hut\nBequeme Sandalen\nEtwas Bargeld für den Inseleintritt, falls nicht inbegriffen",
+   "facts": "Dauer | Halber Tag\nAb | Stone Town\nIdeal für | Familien und Geschichtsfans",
+   "faq": "Ist der Ausflug für Kinder geeignet? | Ja, die Bootsfahrt ist kurz und Kinder lieben die Schildkröten.\nKann ich es mit Stone Town kombinieren? | Auf jeden Fall. Viele Gäste besuchen Prison Island am Vormittag und machen am Nachmittag einen Stadtrundgang durch Stone Town."
+  },
+  "zanzibar-excursions/safari-blue-paradise": {
+   "name": "Safari Blue Paradies",
+   "summary": "Segeln Sie mit der Dhau, schnorcheln Sie in Korallengärten und genießen Sie frische Meeresfrüchte auf einer Sandbank.",
+   "duration": "Ganzer Tag",
+   "tagline": "Ein ganzer Tag mit Dhaus, Korallengärten und Meeresfrüchten im Sand.",
+   "story": "Safari Blue ist Sansibars klassischer Tag auf dem Meer. Traditionelle hölzerne Dhaus segeln von Fumba in das Menai Bay Conservation Area, ein Meeresschutzgebiet mit Inseln, Lagunen und Riffen an der Südwestküste.\n\nDer Tag vergeht ganz gemächlich: Schnorcheln über Korallengärten, Schwimmen in einer Mangrovenlagune, eine Sandbank, die bei Ebbe auftaucht, und ein langes Mittagessen mit Meeresfrüchten auf einer stillen Insel im Schatten eines Baobabs. Im Licht des späten Nachmittags segeln Sie zurück, salzig, sonnengeküsst und sehr glücklich.",
+   "itinerary": "Vormittag | Abholung im Hotel und Fahrt ins Dorf Fumba.\nAuf See | Mit der Dhau zu den Riffen segeln und in den Korallengärten schnorcheln.\nMittag | Halt an einer Sandbank, dann ein Meeresfrüchte-Festmahl auf Kwale Island.\nNachmittag | Schwimmen in der Lagune, den riesigen Baobab sehen und zur goldenen Stunde zurücksegeln.",
+   "included": "Hotel-Transfers hin und zurück\nDhau-Fahrt mit Crew\nSchnorchelausrüstung\nMittagessen mit Meeresfrüchten und Obst\nSoftdrinks und Wasser",
+   "bring": "Badesachen und Handtuch\nRiffschonende Sonnencreme\nHut und Sonnenbrille\nEin leichtes Hemd für das Boot",
+   "facts": "Dauer | Ganzer Tag\nAb | Fumba, Südwestküste\nIdeal für | Einen perfekten Tag auf dem Meer",
+   "faq": "Gibt es Essen für Vegetarier? | Ja. Sagen Sie uns per WhatsApp Bescheid, und wir organisieren ein vegetarisches Mittagessen.\nWas, wenn das Meer rau ist? | Die Ausflüge hängen vom Wetter ab. Ist es unsicher, verschieben wir Ihren Tag oder bieten eine Alternative an."
+  },
+  "zanzibar-excursions/spice-island-secrets": {
+   "name": "Geheimnisse der Gewürzinsel",
+   "summary": "Fühlen, riechen und schmecken Sie Nelken, Zimt und Vanille, die Sansibar berühmt gemacht haben.",
+   "duration": "Halber Tag",
+   "tagline": "Fühlen, riechen und schmecken Sie die Gewürze, die Sansibar berühmt gemacht haben.",
+   "story": "Lange bevor die Strände Sansibar berühmt machten, war es die Gewürzinsel. Nelken, Muskat, Zimt und Vanille wuchsen hier so üppig, dass der Handel der Insel über den ganzen Indischen Ozean reichte.\n\nAuf einer aktiven Gewürzfarm pflückt Ihr Guide Blätter und Samen direkt von den Pflanzen und lässt Sie raten, was es ist. Sie zerreiben Zitronengras, schälen Zimtrinde, probieren Früchte der Saison und sehen Ihren Küchenschrank danach mit anderen Augen.",
+   "itinerary": "Abholung | Fahrt vom Hotel ins grüne Herz der Insel.\nFarmrundgang | Geführte Tour durch die Gewürzgärten, mit Kostproben unterwegs.\nObstverkostung | Früchte der Saison, frisch auf der Farm serviert.\nEinkaufen | Auf Wunsch Besuch eines Gewürzladens, dann Rückfahrt ins Hotel.",
+   "included": "Hin- und Rücktransport\nEinheimischer Farmguide\nObstverkostung\nTrinkwasser",
+   "bring": "Bequeme Schuhe\nInsektenschutz\nEtwas Bargeld für Gewürze",
+   "facts": "Dauer | Halber Tag\nWo | Zentral-Sansibar\nIdeal für | Feinschmecker und Familien",
+   "faq": "Kann ich es mit Stone Town kombinieren? | Ja, die Gewürzfarmen liegen nah an der Stadt und passen perfekt zu einem Rundgang durch Stone Town."
+  },
+  "zanzibar-excursions/stone-town-time-travel": {
+   "name": "Zeitreise durch Stone Town",
+   "summary": "Schlendern Sie durch die Gassen, an geschnitzten Türen und Palästen einer UNESCO-Welterbestadt vorbei.",
+   "duration": "3 Stunden",
+   "tagline": "Geschnitzte Türen, enge Gassen und tausend Jahre Handel.",
+   "story": "Stone Town ist UNESCO-Welterbe und die Seele Sansibars. Im Labyrinth der engen Straßen verbinden sich Swahili-, arabische, persische, indische und europäische Einflüsse, ablesbar an jedem Balkon und jeder messingbeschlagenen Tür.\n\nMit einem einheimischen Guide gehen Sie vom Old Fort zum ehemaligen Sklavenmarkt, heute eine bewegende Gedenkstätte, durch geschäftige Basare und stille Innenhöfe. Bleiben Sie bis zum Abend, dann füllen sich die Forodhani-Gärten mit dem Rauch und den Farben des berühmten Streetfood-Markts der Insel.",
+   "itinerary": "Treffen mit dem Guide | Start an der Uferpromenade beim Old Fort.\nDie Altstadt | Paläste, Moscheen, Kirchen und die Geschichten hinter den Türen.\nGedenkstätte | Ein respektvoller Besuch am Ort des ehemaligen Sklavenmarkts.\nDer Markt | Durch den Darajani-Basar, dann freie Zeit oder Forodhani bei Sonnenuntergang.",
+   "included": "Lizenzierter einheimischer Guide\nStadtrundgang durch die Altstadt\nTrinkwasser",
+   "bring": "Bequeme Laufschuhe\nKleidung, die Schultern und Knie bedeckt\nEtwas Bargeld für Eintritte und Snacks",
+   "facts": "Dauer | Etwa 3 Stunden\nWo | Stone Town\nIdeal für | Geschichte und Fotografie",
+   "faq": "Gibt es eine Kleiderordnung? | Stone Town ist eine konservative, überwiegend muslimische Stadt. Bedeckte Schultern und Knie sind respektvoll und werden geschätzt.\nGeht es auch am Nachmittag? | Ja. Ein Start am Nachmittag endet perfekt mit dem Sonnenuntergang in den Forodhani-Gärten."
+  },
+  "zanzibar-excursions/sunset-cruise-magic": {
+   "name": "Zauber der Sonnenuntergangsfahrt",
+   "summary": "Sehen Sie von einer traditionellen Dhau zu, wie sich der Himmel golden färbt und die Sonne im Meer versinkt.",
+   "duration": "2 Stunden",
+   "tagline": "Der Himmel wird golden, die Segel füllen sich, die Insel wird still.",
+   "story": "Kaum etwas ist so typisch für Sansibar wie ein Sonnenuntergang auf einer Dhau. Das traditionelle Holzboot gleitet hinaus, wenn die Nachmittagshitze nachlässt, und die ganze Küste leuchtet in bernsteinfarbenem Licht.\n\nMachen Sie es sich mit einem kalten Getränk und einem Snack bequem, während die Crew das Segel setzt. Es sind die entspanntesten, romantischsten zwei Stunden auf der Insel, und die Fotos sprechen für sich.",
+   "itinerary": "Später Nachmittag | Treffen mit der Crew am Strand und Einstieg in die Dhau.\nSegeln | Fahrt entlang der Küste, während das Licht weicher wird.\nSonnenuntergang | Sehen Sie die Sonne im Indischen Ozean versinken.\nZurück an Land | Rückkehr kurz nach der Dämmerung.",
+   "included": "Dhau-Fahrt mit Crew\nSoftdrinks und Wasser\nKleine Snacks",
+   "bring": "Kamera\nEine leichte Jacke für die Brise",
+   "facts": "Dauer | Etwa 2 Stunden\nBeginn | Später Nachmittag\nIdeal für | Paare und Feiern",
+   "faq": "Können wir eine private Dhau buchen? | Ja, private Fahrten für Heiratsanträge, Geburtstage und Flitterwochen lassen sich per WhatsApp organisieren."
+  },
+  "zanzibar-excursions/jozani-monkey-forest": {
+   "name": "Affenwald Jozani",
+   "summary": "Wandern Sie zwischen den seltenen Roten Stummelaffen, die es nur auf Sansibar gibt.",
+   "duration": "Halber Tag",
+   "tagline": "In den letzten großen Wald der Insel, Heimat des Roten Stummelaffen.",
+   "story": "Der Jozani Chwaka Bay National Park schützt den größten verbliebenen Naturwald Sansibars. Er ist die Heimat des Sansibar-Stummelaffen, eines seltenen Affen, den es nirgendwo sonst auf der Welt gibt.\n\nIhr Ranger führt Sie über schattige Pfade, auf denen die Stummelaffen nur wenige Meter entfernt fressen und spielen, und dann über einen Holzsteg durch die Mangroven, wo bei Ebbe Krabben zwischen den Wurzeln huschen.",
+   "itinerary": "Abholung | Fahrt zum Jozani-Wald im Süden der Inselmitte.\nWaldpfad | Ranger-geführte Wanderung zu den Stummelaffen-Familien.\nMangroven | Über den Holzsteg durch den Mangrovensumpf.\nRückkehr | Zurück ins Hotel oder weiter zur Südküste.",
+   "included": "Hin- und Rücktransport\nParkranger als Guide\nTrinkwasser",
+   "bring": "Geschlossene Schuhe\nInsektenschutz\nKamera",
+   "facts": "Dauer | Halber Tag\nWo | Jozani Chwaka Bay National Park\nIdeal für | Tierfreunde und Familien",
+   "faq": "Ist die Wanderung anstrengend? | Nein, die Wege sind flach und für jedes Alter leicht."
+  },
+  "zanzibar-excursions/sandbank-heaven": {
+   "name": "Sandbank-Paradies",
+   "summary": "Ihr eigener Streifen weißen Sandes mitten im Indischen Ozean.",
+   "duration": "Halber Tag",
+   "tagline": "Ein weißes Sandband, das nur bei Ebbe auftaucht.",
+   "story": "Direkt vor Stone Town zieht sich das Meer zurück und gibt einen perfekten Streifen puderweißen Sandes frei, umgeben von türkisfarbenem Wasser. Die Einheimischen nennen eine dieser Sandbänke Nakupenda, was auf Swahili \"Ich liebe dich\" bedeutet.\n\nVerbringen Sie ein paar Stunden mit Schwimmen, Schnorcheln und Liegen im flachen Wasser, nur vom Himmel umgeben. Bei vielen Ausflügen gibt es frisches Obst oder ein einfaches Meeresfrüchte-Picknick direkt im Sand.",
+   "itinerary": "Einstieg | Treffen am Boot am Strand bei Stone Town.\nDie Sandbank | Schwimmen, Schnorcheln und Entspannen im Sand.\nPicknick | Frisches Obst oder ein Meeresfrüchte-Picknick, je nach Ausflug.\nRückkehr | Mit dem Boot zurück, bevor die Flut kommt.",
+   "included": "Bootstransfer\nSchnorchelausrüstung\nObst und Trinkwasser",
+   "bring": "Badesachen und Handtuch\nReichlich Sonnencreme\nHut und Sonnenbrille",
+   "facts": "Dauer | Halber Tag\nAbhängig von | Den Gezeiten\nIdeal für | Strandliebhaber",
+   "faq": "Gibt es Schatten? | Die Sandbank liegt völlig offen. Bei manchen Ausflügen wird ein kleiner Sonnenschutz aufgebaut, bringen Sie aber Hut und Sonnencreme mit."
+  },
+  "safari/tarangire-ngorongoro-maasai-village": {
+   "name": "Tarangire, Ngorongoro & Massai-Dorf",
+   "summary": "Elefanten, der Big-5-Krater und ein authentisches Massai-Dorf.",
+   "duration": "3 Tage",
+   "tagline": "Elefanten, der Big-5-Krater und Massai-Kultur.",
+   "itinerary": "Tag 1 | Arusha nach Tarangire National Park. Abholung in Arusha und Fahrt nach Tarangire zu einer ganztägigen Pirschfahrt: Elefanten, Baobabs und Löwen. Übernachtung in Karatu.\nTag 2 | Ngorongoro-Krater. Früher Abstieg in den Krater zur Big-5-Pirschfahrt: Löwe, Elefant, Büffel, Leopard und Nashorn. Picknick im Krater. Übernachtung in Karatu.\nTag 3 | Massai-Dorf nach Arusha. Besuch eines Massai-Dorfes mit Kultur, Tänzen und traditionellen Häusern. Am Nachmittag Rückfahrt nach Arusha.",
+   "included": "4x4-Safarijeep\nFahrer-Guide\nUnterkunft\nAlle Mahlzeiten\nTrinkwasser\nParkgebühren",
+   "facts": "Dauer | 3 Tage\nParks | Tarangire, Ngorongoro\nStart und Ende | Arusha"
+  },
+  "safari/serengeti-ngorongoro": {
+   "name": "Serengeti & Ngorongoro",
+   "summary": "Die weltberühmte Serengeti, die Große Migration und der UNESCO-Krater.",
+   "duration": "3 Tage",
+   "tagline": "Die weltberühmte Serengeti und der UNESCO-Krater.",
+   "itinerary": "Tag 1 | Arusha nach Serengeti National Park. Fahrt über Ngorongoro in die Serengeti, mit Pirschfahrt unterwegs. Ankunft am Abend. Übernachtung in Serengeti.\nTag 2 | Ganzer Tag Serengeti. Ganztägige Pirschfahrt auf der Suche nach Löwen, Leoparden, Geparden, Gnus und Zebras. Übernachtung in Serengeti.\nTag 3 | Ngorongoro nach Arusha. Morgens Fahrt zum Ngorongoro-Krater und Pirschfahrt im Krater. Am Nachmittag Rückfahrt nach Arusha.",
+   "included": "4x4-Safarijeep\nFahrer-Guide\nUnterkunft\nAlle Mahlzeiten\nTrinkwasser\nParkgebühren",
+   "facts": "Dauer | 3 Tage\nParks | Serengeti, Ngorongoro\nStart und Ende | Arusha"
+  },
+  "safari/tarangire-serengeti-ngorongoro": {
+   "name": "Tarangire, Serengeti & Ngorongoro",
+   "summary": "Die 3 besten Parks auf einer Reise: Elefanten, Löwen und die Big 5.",
+   "duration": "4 Tage",
+   "tagline": "Drei große Parks, eine unvergessliche Reise.",
+   "itinerary": "Tag 1 | Arusha nach Tarangire. Pirschfahrt. Übernachtung in Karatu.\nTag 2 | Tarangire in die Serengeti. Pirschfahrt unterwegs. Übernachtung in Serengeti.\nTag 3 | Serengeti, ein ganzer Tag auf Entdeckung. Übernachtung in Serengeti.\nTag 4 | Ngorongoro nach Arusha. Pirschfahrt im Krater, dann zurück nach Arusha.",
+   "included": "4x4-Safarijeep\nFahrer-Guide\nUnterkunft\nAlle Mahlzeiten\nTrinkwasser\nParkgebühren",
+   "facts": "Dauer | 4 Tage\nParks | Tarangire, Serengeti, Ngorongoro\nStart und Ende | Arusha"
+  },
+  "safari/classic-northern-circuit": {
+   "name": "Klassischer Northern Circuit",
+   "summary": "Die klassische Rundreise mit 2 ganzen Tagen in der Serengeti, in entspanntem Tempo.",
+   "badge": "Bestseller",
+   "duration": "5 Tage",
+   "tagline": "Der Klassiker, mit zwei ganzen Tagen in der Serengeti.",
+   "itinerary": "Tag 1 | Arusha nach Tarangire. Pirschfahrt. Übernachtung in Karatu.\nTag 2 | Tarangire in die Serengeti. Fahrt in die Serengeti. Übernachtung in Serengeti.\nTag 3 | Serengeti, ein ganzer Tag Pirschfahrten. Übernachtung in Serengeti.\nTag 4 | Serengeti nach Ngorongoro. Pirschfahrt am Morgen, dann nach Ngorongoro. Übernachtung in Karatu.\nTag 5 | Ngorongoro nach Arusha. Pirschfahrt im Krater, Rückfahrt nach Arusha.",
+   "included": "4x4-Safarijeep\nFahrer-Guide\nUnterkunft\nAlle Mahlzeiten\nTrinkwasser\nParkgebühren",
+   "facts": "Dauer | 5 Tage\nParks | Tarangire, Serengeti, Ngorongoro\nStart und Ende | Arusha"
+  },
+  "safari/vip-northern-circuit-maasai-village": {
+   "name": "VIP Northern Circuit + Massai-Dorf",
+   "summary": "Alles aus der klassischen Safari plus ein Besuch bei den Massai. Ideal für Familien und Paare.",
+   "duration": "5 Tage",
+   "tagline": "Die klassische Safari, plus Massai-Kultur.",
+   "itinerary": "Tag 1 | Arusha nach Tarangire. Pirschfahrt. Übernachtung in Karatu.\nTag 2 | Tarangire in die Serengeti. Fahrt in die Serengeti. Übernachtung in Serengeti.\nTag 3 | Serengeti, ein ganzer Tag Pirschfahrten. Übernachtung in Serengeti.\nTag 4 | Serengeti nach Ngorongoro. Pirschfahrt am Morgen, dann nach Ngorongoro. Übernachtung in Karatu.\nTag 5 | Ngorongoro, Massai-Dorf und Arusha. Krater und Massai-Dorf, dann Rückfahrt.",
+   "included": "4x4-Safarijeep\nFahrer-Guide\nUnterkunft\nAlle Mahlzeiten\nTrinkwasser\nParkgebühren",
+   "facts": "Dauer | 5 Tage\nParks | Tarangire, Serengeti, Ngorongoro\nKultur | Massai-Dorf\nStart und Ende | Arusha"
+  }
+ },
+ "pricelevel": {
+  "Budget": {
+   "lodge": "Lodge ca. 150 $ pro Person und Nacht",
+   "description": "Echte Safari, bestes Preis-Leistungs-Verhältnis"
+  },
+  "Middle": {
+   "lodge": "Lodge ca. 250 $ pro Person und Nacht",
+   "description": "Am beliebtesten, Komfort und gutes Preis-Leistungs-Verhältnis"
+  },
+  "Luxury": {
+   "lodge": "Lodge ca. 500 $ pro Person und Nacht",
+   "description": "Privater Service, Flitterwochen und VIP"
+  }
+ },
+ "sitesettings": {
+  "intro": "Touren, Safaris, Transfers und das Beste von Sansibar, gebucht mit einer WhatsApp-Nachricht.",
+  "footer_note": "Vertrauenswürdige lokale Experten auf Sansibar."
+ }
+}

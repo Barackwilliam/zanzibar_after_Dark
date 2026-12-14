@@ -15,6 +15,7 @@ from django.utils.text import slugify
 
 from apps.catalog.models import Category, Experience, Price, PriceLevel
 from apps.catalog.packages import SAFARI_CATEGORY, install_packages
+from apps.catalog.translation import install_seed_translations
 from apps.core.models import SiteSettings, Theme
 from apps.guest.stories import editorial_fields
 from apps.hotels.models import Hotel
@@ -157,6 +158,7 @@ class Command(BaseCommand):
         safari = Category.objects.filter(slug="safari").first()
         if safari:
             install_packages(safari, Experience, PriceLevel, Price)
+        install_seed_translations(Category, Experience, PriceLevel, SiteSettings)
 
         if not no_hotels:
             for name, area in DEMO_HOTELS:

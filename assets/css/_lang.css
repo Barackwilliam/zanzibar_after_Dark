@@ -1,0 +1,27 @@
+/* Kitufe cha lugha (scan, maelezo, ramani): <details> bila JS */
+@layer components {
+  .lang { position: relative; flex: none; z-index: 60; }
+  .lang summary { display: inline-flex; align-items: center; gap: .3rem; height: 2.3rem; padding: 0 .65rem; border-radius: 99px; cursor: pointer; list-style: none;
+    font-size: .7rem; font-weight: 800; letter-spacing: .06em; color: #0B1426; background: #fff; box-shadow: inset 0 0 0 1px rgba(11,20,38,.14);
+    -webkit-tap-highlight-color: transparent; }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang summary .icon { width: 1rem; height: 1rem; color: #9A7A35; }
+  .lang[open] summary { box-shadow: inset 0 0 0 1.5px #C9A24E; }
+  .lang-menu { position: absolute; right: 0; top: calc(100% + .45rem); display: grid; min-width: 11rem; padding: .35rem; border-radius: 1rem;
+    background: #fff; box-shadow: 0 0 0 1px rgba(11,20,38,.08), 0 22px 44px -18px rgba(11,20,38,.55); animation: lang-in .18s ease-out both; }
+  .lang-menu a { display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; padding: 0 .75rem; border-radius: .7rem; font-size: .88rem; font-weight: 600; color: #0B1426; }
+  .lang-menu a b { width: 1.7rem; font-size: .66rem; font-weight: 800; letter-spacing: .06em; color: #9A7A35; }
+  .lang-menu a:hover { background: #F7F2E7; }
+  .lang-menu a[aria-current] { background: #0B1426; color: #fff; }
+  .lang-menu a[aria-current] b { color: #E2C47F; }
+  /* Simu: menu inashuka chini ya upau wa juu, upande wa kulia, isitoke nje ya skrini */
+  @media (max-width: 40rem) {
+    .lang { position: static; }
+    .lang-menu { right: .75rem; top: calc(100% - .25rem); }
+  }
+  @media (max-width: 23.5rem) {
+    .lang summary { padding: 0 .55rem; }
+    .lang summary .icon { display: none; }
+  }
+  @keyframes lang-in { from { opacity: 0; transform: translateY(-4px); } }
+}

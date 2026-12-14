@@ -8,18 +8,28 @@ from django.contrib.staticfiles import finders
 from django.db.models import Prefetch
 
 from apps.catalog.models import Category, Experience, Price
+from apps.catalog.translation import localize
 from apps.core.models import SiteSettings, Theme
 
 DIRECT_TOKEN = "direct"  # ukurasa bila hoteli (mfano link ikishirikiwa). Haigongani na qr_token.
 DIRECT_REF = "WEB"
 
 
-def active_categories():
+def active_categories(lang: str = "en") -> list:
+    """Makundi hai + huduma zake + bei, kwa lugha ya mgeni (tafsiri zinawekwa kwa ajili ya kuchora tu)."""
     experiences = Experience.objects.filter(is_active=True).prefetch_related(
         Prefetch("prices", queryset=Price.objects.select_related("level"), to_attr="price_list"))
-    return Category.objects.filter(is_active=True).prefetch_related(
+    categories = list(Category.objects.filter(is_active=True).prefetch_related(
         Prefetch("experiences", queryset=experiences, to_attr="active_experiences")
-    )
+    ))
+    if lang != "en":
+        for category in categories:
+            localize(category, lang)
+            for experience in category.active_experiences:
+                localize(experience, lang)
+                for price in experience.price_list:
+                    localize(price.level, lang)
+    return categories
 
 
 def price_table(experience) -> dict | None:
@@ -100,7 +110,7 @@ def theme_for(hotel, site: SiteSettings) -> Theme:
 ICONS = {"Name": "👤", "Level": "🏷️", "People": "👥", "Start date": "📅", "Price per person": "💵"}
 
 
-def whatsapp_message(site: SiteSettings, hotel, category=None, experience=None, details=None) -> str:
+def whatsapp_message(site: SiteSettings, hotel, category=None, experience=None, details=None, lang: str = "en") -> str:
     """Ujumbe wa booking: salamu, huduma (bold), maelezo ya fomu, hoteli + Ref (gawio), na ombi la kuthibitisha."""
     lines = [f"Hello {site.brand_name} 👋", ""]
     if experience is not None:
@@ -121,14 +131,16 @@ def whatsapp_message(site: SiteSettings, hotel, category=None, experience=None, 
     elif room:
         lines.append(f"🚪 Room: {room}")
     lines.append(f"🔖 Ref: {hotel.ref_code if hotel else DIRECT_REF}")
+    if lang != "en":  # ujumbe unabaki Kiingereza kwa timu, lakini timu ijue imjibu mgeni kwa lugha gani
+        lines.append(f"🌐 Language: {dict(settings.LANGUAGES).get(lang, lang)}")
     lines += ["", "Please confirm availability and the total price. Thank you!"]
     return "\n".join(lines)
 
 
-def whatsapp_url(site: SiteSettings, hotel, category=None, experience=None, details=None) -> str:
+def whatsapp_url(site: SiteSettings, hotel, category=None, experience=None, details=None, lang: str = "en") -> str:
     """api.whatsapp.com moja kwa moja (wa.me inapitisha redirect inayoweza kuharibu emoji na herufi maalum)."""
     phone = "".join(ch for ch in site.whatsapp_number if ch.isdigit())
-    text = quote(whatsapp_message(site, hotel, category, experience, details), safe="")
+    text = quote(whatsapp_message(site, hotel, category, experience, details, lang), safe="")
     return f"https://api.whatsapp.com/send?phone={phone}&text={text}"
 
 

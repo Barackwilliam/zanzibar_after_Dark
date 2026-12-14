@@ -8,6 +8,8 @@ Maneno ni ya Kiingereza (UI ya mgeni). Hakuna bei wala ahadi za mwisho: kila kit
 kinathibitishwa kwenye WhatsApp.
 """
 
+from django.utils.translation import gettext_lazy as _
+
 STORIES = {
     # ---------------------------------------------------------------- Excursions (kundi)
     "zanzibar-excursions": {
@@ -473,17 +475,17 @@ STORIES = {
 }
 
 GENERIC = {
-    "tagline": "Planned by our local team, just for you.",
+    "tagline": _("Planned by our local team, just for you."),
     "story": [
-        "Tell us what you have in mind and our local team will plan every detail, from timing and transport "
-        "to the right guide for you.",
+        _("Tell us what you have in mind and our local team will plan every detail, from timing and transport "
+          "to the right guide for you."),
     ],
-    "highlights": ["Local Zanzibar team", "Planned around your dates", "Easy booking on WhatsApp"],
+    "highlights": [_("Local Zanzibar team"), _("Planned around your dates"), _("Easy booking on WhatsApp")],
     "plan": [
-        ("Message us", "Share your dates and group size on WhatsApp."),
-        ("Plan", "We suggest the best options for you."),
-        ("Confirm", "Agree the details and the price."),
-        ("Enjoy", "We take care of the rest."),
+        (_("Message us"), _("Share your dates and group size on WhatsApp.")),
+        (_("Plan"), _("We suggest the best options for you.")),
+        (_("Confirm"), _("Agree the details and the price.")),
+        (_("Enjoy"), _("We take care of the rest.")),
     ],
     "included": [],
     "bring": [],
@@ -493,8 +495,8 @@ GENERIC = {
 
 # Maswali ya kawaida kwa kila ukurasa wa huduma (yanaongezwa baada ya ya huduma yenyewe).
 COMMON_FAQ = [
-    ("How do I book?", "Tap Book on WhatsApp. Your message arrives with your hotel's reference and our team replies to confirm the details."),
-    ("When do I pay?", "Prices and payment are confirmed with our team on WhatsApp before anything is booked."),
+    (_("How do I book?"), _("Tap Book on WhatsApp. Your message arrives with your hotel's reference and our team replies to confirm the details.")),
+    (_("When do I pay?"), _("Prices and payment are confirmed with our team on WhatsApp before anything is booked.")),
 ]
 
 def editorial_fields(slug: str) -> dict:
