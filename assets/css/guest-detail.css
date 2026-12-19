@@ -16,8 +16,20 @@
   em { font-style: italic; color: var(--accent); }
   :root { --head: #fff; --line: rgba(255,255,255,.09); --line-2: rgba(255,255,255,.2); --scheme: dark; }
   /* Chini ya hero: sehemu nyepesi (pembe ya ndovu + navy); accent zinakolezwa ili zisomeke */
-  .light { --bg: #F7F2E7; --surface: #fff; --text: #0B1426; --muted: #5B6474; --head: #0B1426; --line: rgba(11,20,38,.1); --line-2: rgba(11,20,38,.22); --scheme: light;
-    --accent: var(--accent-dk); --accent-2: var(--accent-2-dk); padding-top: .6rem; padding-bottom: .1px; background: var(--bg); color: var(--text); }
+  .light { --bg: #fff; --surface: #fff; --text: #0B1426; --muted: #5B6474; --head: #0A8AA1; --line: rgba(11,20,38,.1); --line-2: rgba(11,20,38,.22); --scheme: light;
+    --accent: #0A8AA1; --accent-rgb: 10,138,161; --accent-2: var(--accent-2-dk); padding-top: .6rem; padding-bottom: .1px; background: var(--bg); color: var(--text); }
+  /* Rangi rasmi za mteja: safari = beige + kahawia; bei = nyekundu/orange; kitufe = kijani cha WhatsApp */
+  .light.safari { --bg: #F4EBDA; --surface: #FBF6EC; --text: #4A2E17; --muted: #6B5240; --head: #4A2E17; --line: rgba(74,46,23,.14); --line-2: rgba(74,46,23,.28);
+    --accent: #8A5A2B; --accent-rgb: 138,90,43; --accent-2: #8A5A2B; }
+  .pbox { display: grid; gap: .7rem; margin: .2rem 0 1.1rem; padding: 1rem 1.1rem 1.1rem; border-radius: 1.3rem; background: var(--surface);
+    border: 1px solid var(--line); box-shadow: 0 14px 30px -24px rgba(11,20,38,.55); }
+  .pbig { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; }
+  .pbig b { font-size: 2.4rem; font-weight: 800; line-height: 1; letter-spacing: -.02em; color: #D9480F; }
+  .pbig small { font-size: .82rem; font-weight: 600; color: var(--muted); }
+  .pbig small:first-child { width: 100%; font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+  .pick { display: flex; align-items: center; gap: .4rem; font-size: .86rem; font-weight: 600; }
+  .pick .icon { color: var(--head); }
+  .pbox .btn-wa { width: 100%; }
 }
 
 @layer components {
@@ -50,7 +62,7 @@
   .ptitle { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(1.9rem, 7vw, 2.8rem); line-height: 1.05; color: var(--head); }
   .pmeta { margin: .3rem 0 .9rem; font-size: .8rem; font-weight: 700; color: var(--accent-2); }
   .pmeta:empty { display: none; }
-  .intro .lede { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(1.25rem, 4.6vw, 1.7rem); line-height: 1.3; color: var(--head); }
+  .intro .lede { font-family: "Instrument Serif", Georgia, serif; font-size: clamp(1.25rem, 4.6vw, 1.7rem); line-height: 1.3; color: var(--text); }
   .intro p:not(.lede) { margin-top: .8rem; font-size: .95rem; color: color-mix(in srgb, var(--text) 82%, transparent); }
 
   .facts { display: grid; margin-top: 1.6rem; border-block: 1px solid var(--line); }
@@ -157,14 +169,14 @@
     box-shadow: 0 40px 80px -40px rgba(11,20,38,.35); }
   .book-card::before { content: ""; position: absolute; z-index: -1; top: -40%; right: -30%; width: 80%; height: 80%; border-radius: 50%; background: radial-gradient(rgba(var(--accent-rgb), .22), transparent 70%); }
   .book-card h2 { margin-top: .6rem; font-size: 2rem; line-height: 1.05; color: var(--head); }
-  .price { margin-top: 1.1rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--line); font-family: "Instrument Serif", Georgia, serif; font-size: 2.3rem; line-height: 1.1; color: var(--accent-2); }
+  .price { margin-top: 1.1rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--line); font-size: 2.3rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: #D9480F; }
   .price small { display: block; font-family: "Jakarta", ui-sans-serif, system-ui, sans-serif; font-size: .7rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
   .price small + small, .price small:last-child { margin-top: .2rem; letter-spacing: .04em; text-transform: none; font-weight: 500; }
   .mini { list-style: none; padding: 0; margin: 1.3rem 0 1.5rem; display: grid; gap: .7rem; font-size: .88rem; }
   .mini li { display: flex; align-items: center; gap: .7rem; }
   .mini span { display: grid; place-items: center; flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; font-size: .72rem; font-weight: 800; color: var(--accent); background: rgba(var(--accent-rgb), .13); }
   .btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: 1rem 1.6rem; border-radius: 99px; font-weight: 800; font-size: 1rem;
-    background: #25D366; color: #fff; box-shadow: 0 16px 36px -14px rgba(37,211,102,.8); transition: transform .2s, filter .2s; }
+    background: #1A9E50; color: #fff; box-shadow: 0 16px 36px -14px rgba(26,158,80,.8); transition: transform .2s, filter .2s; }
   .btn-wa:hover { transform: translateY(-2px); filter: brightness(1.08); }
   .btn-wa .icon { width: 1.2rem; height: 1.2rem; }
   .book-card .btn-wa { width: 100%; }
@@ -176,18 +188,9 @@
   .link { display: inline-flex; align-items: center; gap: .35rem; flex: none; font-size: .85rem; font-weight: 700; color: var(--accent); }
 
 
-  .foot { width: min(76rem, calc(100% - 2.4rem)); margin: 3rem auto 0; padding: 1.6rem 0 calc(6.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line);
+  .foot { width: min(76rem, calc(100% - 2.4rem)); margin: 3rem auto 0; padding: 1.6rem 0 calc(2rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line);
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; font-size: .78rem; color: var(--muted); }
 
-  /* Upau wa chini (simu) */
-  .bar { position: fixed; z-index: 30; left: .7rem; right: .7rem; bottom: calc(.7rem + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: .8rem;
-    padding: .5rem .5rem .5rem 1.2rem; border-radius: 99px; background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px solid rgba(255,255,255,.14);
-    backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%); box-shadow: 0 20px 40px -16px rgba(0,0,0,.7); }
-  .bar div { min-width: 0; font-size: .72rem; line-height: 1.3; color: var(--muted); }
-  .bar b { display: block; font-size: .92rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bar a { margin-left: auto; flex: none; display: inline-flex; gap: .5rem; align-items: center; background: #25D366; color: #fff; font-weight: 800; font-size: .92rem;
-    padding: .8rem 1.3rem; border-radius: 99px; box-shadow: 0 8px 20px -8px rgba(37,211,102,.7); }
-  .bar .icon { width: 1.2rem; height: 1.2rem; }
 
   /* Tablet */
   @media (min-width: 40rem) {
@@ -209,8 +212,8 @@
     .book-card { position: sticky; top: 6.5rem; }
     .trips { grid-template-columns: repeat(2, 1fr); }
     .foot { padding-bottom: 2.6rem; }
-    .bar { display: none; }
     .book-inline { display: none; }
+    .pbox { display: none; }
     .seasons { grid-template-columns: repeat(3, 1fr); }
     .ptable { font-size: .92rem; }
     .ptable th, .ptable td { padding: .8rem .8rem; }

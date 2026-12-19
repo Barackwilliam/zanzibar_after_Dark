@@ -85,6 +85,11 @@
    "bring": "De la place dans votre valise",
    "facts": "Livraison | À votre hôtel\nStyle | Artisanat local authentique\nIdéal pour | Cadeaux et souvenirs",
    "faq": "Puis-je payer par carte ? | Les modes de paiement sont confirmés avec notre équipe sur WhatsApp avant la livraison."
+  },
+  "zanzibar-tours": {
+   "name": "Tours à Zanzibar",
+   "headline": "Tours phares",
+   "description": "Petits groupes · Prise en charge incluse · Annulation gratuite jusqu'à 24 h avant"
   }
  },
  "experience": {
@@ -229,6 +234,78 @@
    "itinerary": "Jour 1 | D'Arusha à Tarangire. Safari. Nuit à Karatu.\nJour 2 | De Tarangire au Serengeti. Route vers le Serengeti. Nuit au Serengeti.\nJour 3 | Serengeti, une journée entière de safari. Nuit au Serengeti.\nJour 4 | Du Serengeti au Ngorongoro. Safari le matin, puis route vers le Ngorongoro. Nuit à Karatu.\nJour 5 | Ngorongoro, village masaï et Arusha. Cratère et village masaï, puis retour.",
    "included": "Jeep de safari 4x4\nChauffeur-guide\nHébergement\nTous les repas\nEau potable\nDroits d'entrée des parcs",
    "facts": "Durée | 5 jours\nParcs | Tarangire, Serengeti, Ngorongoro\nCulture | Village masaï\nDépart et retour | Arusha"
+  },
+  "safari/mikumi-safari": {
+   "name": "Safari à Mikumi en avion",
+   "duration": "10 heures",
+   "badge": "Meilleure vente",
+   "summary": "Vol de Zanzibar au parc national de Mikumi pour un safari parmi lions, éléphants, girafes et zèbres, retour le jour même.",
+   "included": "Vols aller-retour\nDroits d'entrée du parc\nDéjeuner\nGuide\nSafari en 4x4",
+   "facts": "Prise en charge | Tous les hôtels"
+  },
+  "zanzibar-tours/mnemba-snorkeling": {
+   "name": "Snorkeling à Mnemba + dauphins",
+   "duration": "4 heures",
+   "badge": "Activité nautique n° 1",
+   "summary": "Snorkeling sur le récif corallien de l'atoll de Mnemba : eau turquoise cristalline, poissons tropicaux et, avec un peu de chance, des dauphins.",
+   "included": "Bateau\nÉquipement de snorkeling\nFruits\nEau\nGuide\nTaxe du parc marin",
+   "facts": "Prise en charge | Nungwi et Kendwa"
+  },
+  "zanzibar-tours/stone-town-spice-prison-island": {
+   "name": "Stone Town + épices + Prison Island",
+   "duration": "7 à 8 heures",
+   "badge": "Combo le plus réservé",
+   "summary": "La vieille ville de Stone Town, une ferme aux épices et les tortues géantes de Prison Island, le tout en une journée.",
+   "included": "Transport\nGuide\nDroits d'entrée\nDéjeuner\nBateau",
+   "facts": "Prise en charge | Tous les hôtels"
+  },
+  "zanzibar-tours/jozani-forest-salaam-cave": {
+   "name": "Jozani + grotte de Salaam",
+   "duration": "5 heures",
+   "badge": "Favori des familles",
+   "summary": "Colobes roux dans la forêt de Jozani, puis baignade avec les tortues dans le bassin naturel de la grotte de Salaam.",
+   "included": "Transport\nGuide\nEntrée\nBaignade avec les tortues",
+   "facts": "Prise en charge | Tous les hôtels"
+  },
+  "zanzibar-tours/safari-blue-paradise": {
+   "name": "Safari Blue",
+   "duration": "Journée entière",
+   "badge": "Classique de Zanzibar",
+   "summary": "En boutre depuis Fumba, snorkeling dans les jardins de corail et barbecue de fruits de mer sur un banc de sable.",
+   "included": "Boutre\nSnorkeling\nBarbecue de fruits de mer\nFruits\nBoissons",
+   "facts": "Prise en charge | Tous les hôtels"
+  },
+  "zanzibar-tours/sunset-cruise-magic": {
+   "name": "Croisière au coucher du soleil en boutre",
+   "duration": "2 heures",
+   "badge": "Romantique",
+   "summary": "Regardez le ciel se teinter d'or depuis un boutre traditionnel tandis que le soleil se couche sur l'océan.",
+   "included": "Boutre traditionnel\nSodas\nEn-cas\nVue sur le coucher du soleil",
+   "facts": "Prise en charge | Nungwi et Kendwa"
+  },
+  "zanzibar-tours/quad-bike": {
+   "name": "Aventure en quad",
+   "duration": "2 h 30",
+   "badge": "Aventure",
+   "summary": "Partez en quad sur les pistes des villages, à travers les champs et la campagne de Zanzibar, avec un guide en tête.",
+   "included": "Quad\nCasque\nGuide\nVisite d'un village",
+   "facts": "Prise en charge | Secteur de Nungwi"
+  },
+  "zanzibar-tours/jet-ski-drone-video": {
+   "name": "Jet-ski + photos par drone",
+   "duration": "1 heure",
+   "badge": "Favori d'Instagram",
+   "summary": "Jet-ski sur l'eau turquoise, avec photos et vidéo de votre balade prises par drone en souvenir.",
+   "included": "Jet-ski\nGilet de sauvetage\nPhotos et vidéo par drone",
+   "facts": "Prise en charge | Nungwi et Kendwa"
+  },
+  "zanzibar-tours/kite-surfing-paje": {
+   "name": "Kitesurf à Paje",
+   "duration": "3 jours (9 heures)",
+   "badge": "Apprendre au paradis",
+   "summary": "Un stage de 3 jours avec moniteur IKO dans le lagon turquoise et peu profond de Paje, sous des alizés réguliers.",
+   "included": "Moniteur IKO\nTout l'équipement de kite\nThéorie et pratique",
+   "facts": "Prise en charge | Sur demande\nPrix | par stage de 3 jours"
   }
  },
  "pricelevel": {

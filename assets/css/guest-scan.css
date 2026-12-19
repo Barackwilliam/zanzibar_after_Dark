@@ -1,5 +1,6 @@
 /*
- * Ukurasa wa QR (simu + kompyuta): kichwa kidogo + kadi tu, rangi nyepesi (pembe ya ndovu + navy).
+ * Ukurasa wa QR (simu + kompyuta): kichwa kidogo + kadi tu. Rangi rasmi za mteja: beach = nyeupe + vichwa vya turquoise,
+ * safari = beige + kahawia, bei = nyekundu/orange kubwa, kitufe = kijani cha WhatsApp.
  * Inacompiliwa na Tailwind (preflight tu) na kuwekwa inline. Hakuna JS.
  */
 @import "tailwindcss/preflight" layer(base);
@@ -7,9 +8,9 @@
 @import "./_lang.css";
 
 @layer base {
-  :root { --top-h: 3.9rem; --gold: #C9A24E; }
+  :root { --top-h: 3.9rem; --gold: #C9A24E; --turq: #0A8AA1; --brown: #4A2E17; --beige: #F4EBDA; --price: #D9480F; --green: #1A9E50; }
   html { scroll-behavior: smooth; scroll-padding-top: calc(8.2rem + env(safe-area-inset-top)); -webkit-text-size-adjust: 100%; }
-  body { background: #F7F2E7; color: #0B1426; font-family: "Jakarta", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  body { background: #fff; color: #0B1426; font-family: "Jakarta", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   img { display: block; max-width: 100%; }
   a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
@@ -23,7 +24,7 @@
   /* Kichwa kidogo */
   .top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: .8rem;
     height: calc(var(--top-h) + env(safe-area-inset-top)); padding: env(safe-area-inset-top) max(1rem, calc((100% - 76rem) / 2)) 0;
-    background: #F7F2E7; box-shadow: 0 1px 0 rgba(11,20,38,.07), 0 10px 24px -20px rgba(11,20,38,.45); }
+    background: #fff; box-shadow: 0 1px 0 rgba(11,20,38,.07), 0 10px 24px -20px rgba(11,20,38,.45); }
   .who { display: flex; align-items: center; gap: .7rem; min-width: 0; }
   .who > div { min-width: 0; }
   .who img { border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #D9BC74, 0 8px 18px -6px rgba(11,20,38,.55); }
@@ -38,7 +39,7 @@
 
   /* Vitufe vya makundi */
   .chips { position: sticky; top: calc(var(--top-h) + env(safe-area-inset-top)); z-index: 25; display: flex; gap: .5rem; overflow-x: auto; padding: .6rem max(1rem, calc((100% - 76rem) / 2));
-    background: #F7F2E7; box-shadow: 0 12px 18px -16px rgba(11,20,38,.35); scrollbar-width: none; scroll-snap-type: x proximity; }
+    background: #fff; box-shadow: 0 12px 18px -16px rgba(11,20,38,.35); scrollbar-width: none; scroll-snap-type: x proximity; }
   .chips::-webkit-scrollbar { display: none; }
   .chips a { display: inline-flex; flex: none; align-items: center; gap: .45rem; min-height: 2.75rem; padding: .25rem .9rem .25rem .25rem; border-radius: 99px;
     font-size: .82rem; font-weight: 700; white-space: nowrap; background: #fff; border: 1px solid rgba(11,20,38,.08); scroll-snap-align: start;
@@ -66,13 +67,50 @@
   .wrap { width: min(76rem, calc(100% - 2rem)); margin: 0 auto; counter-reset: sec; }
   .sec { padding-top: 1.8rem; counter-increment: sec; }
   .sh h2::before { content: counter(sec, decimal-leading-zero); display: flex; align-items: center; gap: .55rem; margin-bottom: .3rem;
-    font-family: "Jakarta", ui-sans-serif, system-ui, sans-serif; font-size: .7rem; font-weight: 800; letter-spacing: .2em; color: #9A7A35; }
-  .sh h2::after { content: ""; display: block; width: 2.4rem; height: 2px; margin-top: .55rem; border-radius: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
+    font-family: "Jakarta", ui-sans-serif, system-ui, sans-serif; font-size: .7rem; font-weight: 800; letter-spacing: .2em; color: var(--turq); }
+  .sh h2::after { content: ""; display: block; width: 2.4rem; height: 2px; margin-top: .55rem; border-radius: 2px; background: linear-gradient(90deg, var(--turq), transparent); }
   .sh { display: flex; flex-direction: column; gap: .2rem; margin-bottom: .9rem; }
   @media (min-width: 40rem) { .sh { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 1rem; } }
-  .sh h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(1.75rem, 6vw, 2.6rem); line-height: 1.05; letter-spacing: -.01em; }
+  .sh h2 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: clamp(1.75rem, 6vw, 2.6rem); line-height: 1.05; letter-spacing: -.01em; color: var(--turq); }
+  .swipe { font-weight: 700; color: var(--turq); }
+
+  /* Safari = beige + kahawia (bendi ya upana wote) */
+  .safari-band { margin-top: 1.8rem; padding-bottom: 1.6rem; background: var(--beige); box-shadow: 0 0 0 100vmax var(--beige); clip-path: inset(0 -100vmax); }
+  .safari-band .sh h2, .safari-band .sh h2::before, .safari-band .swipe { color: var(--brown); }
+  .safari-band .sh h2::after { background: linear-gradient(90deg, var(--brown), transparent); }
+  .safari-band .sh span { color: #6B5240; }
+
+  /* Tours 9: kadi moja kwa zote (picha kubwa, jina kubwa, bei kubwa, muda + pickup, kitufe kijani) */
+  .tour { display: flex; flex-direction: column; overflow: hidden; border-radius: 1.4rem; background: #fff; border: 1px solid rgba(10,138,161,.16);
+    box-shadow: 0 18px 40px -30px rgba(11,20,38,.5); }
+  .tour.safari { background: var(--beige); border-color: rgba(74,46,23,.14); color: var(--brown); }
+  .tour-perks { margin: -.35rem 0 1rem; font-size: .84rem; font-weight: 700; color: var(--turq); }
+  .tour-im { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3;
+    background: radial-gradient(120% 90% at 80% 10%, #7FDCE8, transparent 60%), linear-gradient(150deg, #0A8AA1, #0B4F6C); }
+  .tour.safari .tour-im { background: linear-gradient(150deg, #B8864E, #4A2E17); }
+  .tour-im img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .tour-n { position: absolute; left: .8rem; top: .8rem; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%;
+    font-size: .95rem; font-weight: 800; color: var(--turq); background: #fff; box-shadow: 0 6px 14px -6px rgba(0,0,0,.45); }
+  .tour.safari .tour-n { color: var(--brown); }
+  .tour-tx { display: flex; flex: 1; flex-direction: column; gap: .55rem; padding: 1rem 1.1rem 1.15rem; }
+  .tour h3 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 2rem; line-height: 1.02; color: var(--turq); }
+  .tour.safari h3 { color: var(--brown); }
+  .tour-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .45rem; }
+  .tour-price b { font-size: 2.1rem; font-weight: 800; line-height: 1; letter-spacing: -.02em; color: var(--price); }
+  .tour-price small { font-size: .8rem; font-weight: 600; color: #5B6474; }
+  .tour.safari .tour-price small { color: #6B5240; }
+  .tour-meta { display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: .86rem; font-weight: 600; color: #3D4A5C; }
+  .tour.safari .tour-meta { color: var(--brown); }
+  .tour-meta span { display: inline-flex; align-items: center; gap: .35rem; }
+  .tour-meta .icon { color: var(--turq); }
+  .tour.safari .tour-meta .icon { color: #8A5A2B; }
+  .btn-wa { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3.2rem; margin-top: auto; padding: 0 1.2rem; border-radius: 99px;
+    font-size: 1.02rem; font-weight: 800; color: #fff; background: var(--green); box-shadow: 0 12px 22px -12px rgba(26,158,80,.8); transition: filter .2s, transform .2s; }
+  .btn-wa .icon { width: 1.3rem; height: 1.3rem; }
+  .btn-wa:hover { filter: brightness(1.08); }
+  .btn-wa:active { transform: scale(.97); }
+  .tour-tx .tour-meta + .btn-wa { margin-top: .4rem; }
   .sh span { flex: none; font-size: .74rem; font-weight: 600; color: #5B6474; }
-  .swipe { font-weight: 700; color: #9A7A35; }
 
   /* Simu: packages na huduma zinateleza (snap), huduma moja moja = vigae 2 */
   .grid.rail { display: flex; gap: .8rem; overflow-x: auto; margin: 0 -1rem; padding: .2rem 1rem 1.2rem; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; scrollbar-width: none; }
@@ -91,9 +129,8 @@
   .tiles .pkg-s, .tiles .from { display: none; }
   .tiles .pkg-foot { margin: 0; padding: 0; border: 0; }
   .tiles .acts { width: 100%; }
-  .tiles .pkg-more { flex: 1; justify-content: center; min-height: 2.6rem; padding: 0 .5rem; font-size: .82rem; color: #0B1426; background: #fff;
+  .tiles .pkg-more { flex: 1; justify-content: center; min-height: 2.6rem; padding: 0 .5rem; font-size: .82rem; color: #fff; background: var(--green);
     box-shadow: 0 10px 20px -10px rgba(0,0,0,.6); }
-  .tiles .pkg-more .icon { color: #1FAF5A; }
   .tiles .pkg-more.ghost { display: none; }  /* simu: picha ndiyo inafungua maelezo, Book inachukua upana wote */
 
 
@@ -112,11 +149,11 @@
   .pkg-tx > :first-child + .pkg-foot, .pkg-s + .pkg-foot { margin-top: 1rem; }
   .from { line-height: 1.1; }
   .from small { display: block; font-size: .68rem; color: #5B6474; }
-  .from b { display: block; margin: .12rem 0; font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 1.9rem; color: var(--accent-2-dk); }
+  .from b { display: block; margin: .12rem 0; font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; color: var(--price); }
   .from b.ask { font-size: 1.1rem; white-space: nowrap; }
   .acts { display: flex; gap: .4rem; }
   .pkg-more { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 99px; font-size: .84rem; font-weight: 700;
-    color: #fff; background: var(--accent-dk); white-space: nowrap; transition: filter .2s; }
+    color: #fff; background: var(--green); white-space: nowrap; transition: filter .2s; }
   .pkg-more:hover { filter: brightness(1.12); }
   .pkg-more:active, .pkg-im:active img { transform: scale(.97); }
   .pkg-more.ghost { color: #0B1426; background: transparent; border: 1px solid rgba(11,20,38,.2); }
@@ -127,10 +164,10 @@
 
   @media (hover: hover) {
     .pkg:hover { transform: translateY(-5px); box-shadow: 0 30px 50px -30px rgba(11,20,38,.55); }
-    .pkg:hover .pkg-im img { transform: scale(1.05); }
+    .pkg:hover .pkg-im img, .tour:hover .tour-im img { transform: scale(1.05); }
   }
   @supports (animation-timeline: view()) {
-    .pkg { animation: up linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+    .pkg, .tour { animation: up linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
   }
   @media (min-width: 40rem) {
     .grid, .grid.rail, .grid.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin: 0; padding: 0; overflow: visible; }
@@ -141,8 +178,6 @@
     .tiles .dd-cap { bottom: .85rem; }
     .tiles .pkg-tx { position: static; pointer-events: auto; }
     .tiles .pkg-more { box-shadow: none; }
-    .tiles .pkg-more:not(.ghost) { color: #fff; background: var(--accent-dk); }
-    .tiles .pkg-more .icon { color: inherit; }
     .tiles .pkg-foot { justify-content: flex-end; }
     .tiles .dd-cap h3 { font-size: 1.65rem; }
     .tiles .pkg-tx { padding: 1rem; }
@@ -152,6 +187,7 @@
     .tiles .pkg-more { flex: none; min-height: 2.75rem; padding: 0 1.1rem; font-size: .84rem; }
     .tiles .pkg-more.ghost { display: inline-flex; }
     .sec { padding-top: 2.6rem; }
+    .safari-band { margin-top: 2.6rem; padding-bottom: 2.4rem; }
   }
   @media (min-width: 64rem) {
     .grid, .grid.rail, .grid.tiles { grid-template-columns: repeat(3, 1fr); }

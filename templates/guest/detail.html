@@ -2,7 +2,8 @@
 {% load static guest_tags i18n %}
 {% comment %}
 Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template moja kwa simu na kompyuta
-(responsive). WhatsApp: kadi ya booking (kompyuta) / upau wa chini (simu) + CTA ya mwisho.
+(responsive). Bei kubwa + kitufe cha WhatsApp chini ya jina (simu/tablet; hakuna upau unaoelea, ulifunika bei),
+kadi ya booking inayonata (kompyuta). Safari = beige/kahawia, nyingine = nyeupe + vichwa vya turquoise.
 {% endcomment %}
 
 {% block title %}{{ item.name }} · {% if hotel %}{{ hotel.name }} · {% endif %}{{ site.brand_name }}{% endblock %}
@@ -21,7 +22,7 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
 {% block body %}
 
 
-<div class="light">
+<div class="light{% if is_safari %} safari{% endif %}">
 <header class="top">
   <a class="back" href="{{ back_url }}"><span class="flip">{% include "icons/arrow.svg" %}</span><span>{% translate "All experiences" %}</span></a>
   <a class="brand" href="{{ landing_url }}"><img src="{% if site.logo %}{{ site.logo.url }}{% else %}{% static 'brand/logo-128.webp' %}{% endif %}" width="34" height="34" alt="">{{ site.brand_name }}</a>
@@ -31,7 +32,13 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
   <main class="main">
     <section class="intro" id="story" aria-label="{% translate 'About' %}">
       <h1 class="ptitle">{{ item.name }}</h1>
-      <p class="pmeta">{% if experience %}{{ category.name }}{% endif %}{% if experience.duration %} · {{ experience.duration }}{% endif %}{% if table %} · {% blocktranslate with price=table.from|money:table.currency %}From {{ price }} pp{% endblocktranslate %}{% elif item.price_from %} · {% blocktranslate with price=item.price_from|money:item.currency %}From {{ price }}{% endblocktranslate %}{% endif %}</p>
+      <p class="pmeta">{% if experience %}{{ category.name }}{% endif %}{% if experience.duration %} · {{ experience.duration }}{% endif %}</p>
+      <div class="pbox">
+        {% if table %}<p class="pbig"><small>{% translate "From" %}</small><b>{{ table.from|money:table.currency }}</b><small>{% translate "per person" %}</small></p>
+        {% elif item.price_from %}<p class="pbig"><small>{% translate "From" %}</small><b>{{ item.price_from|money:item.currency }}</b><small>{% if experience.price_unit %}{{ experience.price_unit }}{% else %}{% translate "per person" %}{% endif %}</small></p>{% endif %}
+        {% if experience.pickup %}<p class="pick">{% include "icons/check.svg" %}{{ experience.pickup }}</p>{% endif %}
+        <a class="btn-wa" href="{% if table %}#book{% else %}{{ book_url }}{% endif %}"{% if not table %} rel="nofollow"{% endif %}>{% include "icons/whatsapp.svg" %}{% translate "Book on WhatsApp" %}</a>
+      </div>
       <p class="lede">{{ story.lede }}</p>
       {% if story.story %}<details class="more-text"><summary>{% translate "Read more" %}</summary>{% for p in story.story %}<p>{{ p }}</p>{% endfor %}</details>{% endif %}
     </section>
@@ -127,7 +134,7 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
       <p class="price"><small>{% translate "From" %}</small>{{ table.from|money:table.currency }}<small>{% translate "per person" %} · <a href="#prices">{% translate "see all prices" %}</a></small></p>
       {% include "guest/includes/book_form.html" %}
       {% else %}
-      <p class="price">{% if item.price_from %}<small>{% translate "From" %}</small>{{ item.price_from|money:item.currency }}<small>{% translate "per person" %}</small>{% else %}<small>{% translate "Price" %}</small>{% translate "Tailored to you" %}{% endif %}</p>
+      <p class="price">{% if item.price_from %}<small>{% translate "From" %}</small>{{ item.price_from|money:item.currency }}<small>{% if experience.price_unit %}{{ experience.price_unit }}{% else %}{% translate "per person" %}{% endif %}</small>{% else %}<small>{% translate "Price" %}</small>{% translate "Tailored to you" %}{% endif %}</p>
       <ol class="mini">
         <li><span>1</span>{% translate "Tap the button below" %}</li>
         <li><span>2</span>{% translate "Send the ready-made message" %}</li>
@@ -146,8 +153,4 @@ Ukurasa wa kifahari wa huduma moja (experience) au kundi (category). Template mo
 </footer>
 </div>
 
-<div class="bar">
-  <div><b>{% if table %}{% blocktranslate with price=table.from|money:table.currency %}From {{ price }}{% endblocktranslate %}{% elif item.price_from %}{% blocktranslate with price=item.price_from|money:item.currency %}From {{ price }}{% endblocktranslate %}{% else %}{{ item.name|truncatechars:26 }}{% endif %}</b>{% if table %}{% translate "per person" %}{% else %}{% translate "Reply on WhatsApp" %}{% endif %}</div>
-  <a href="{% if table %}#book{% else %}{{ book_url }}{% endif %}"{% if not table %} rel="nofollow"{% endif %}>{% include "icons/whatsapp.svg" %}{% translate "Book" %}</a>
-</div>
 {% endblock %}

@@ -40,14 +40,15 @@ class DeployCommandsTests(TestCase):
 
         call_command("seed_demo", "--no-hotels", "--once", stdout=io.StringIO())
         # maelezo ya kurasa za huduma yanajazwa ili mteja ayakute kwenye portal
-        safari_blue = Category.objects.get(slug="zanzibar-excursions").experiences.get(slug="safari-blue-paradise")
+        # Safari Blue imehamishwa kwenye "Zanzibar Tours" (tours 9) lakini maelezo yake yamebaki
+        safari_blue = Category.objects.get(slug="zanzibar-tours").experiences.get(slug="safari-blue-paradise")
         self.assertIn("Menai Bay", safari_blue.story)
         self.assertIn("Morning | ", safari_blue.itinerary)
         # packages 5 za safari, ngazi 3, bei 75 (5 x watu 5 x ngazi 3)
         from apps.catalog.models import Price
 
         safari = Category.objects.get(slug="safari")
-        self.assertEqual(safari.experiences.count(), 5)
+        self.assertEqual(safari.experiences.count(), 6)  # packages 5 + Mikumi Safari (tour)
         self.assertEqual(Price.objects.count(), 75)
         self.assertIn("30% deposit", safari.faq)
         self.assertIn("no show: no refund", safari.faq)

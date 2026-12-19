@@ -5,7 +5,7 @@ Ukurasa wa QR (simu + kompyuta, template moja): kichwa kidogo + kadi tu. Hakuna 
 kwa sababu mteja anaonyesha huduma (sio website ya kawaida). Packages kwanza, kisha kila kundi kwa kadi za mtindo huo huo.
 {% endcomment %}
 
-{% block theme_color %}#F7F2E7{% endblock %}
+{% block theme_color %}#FFFFFF{% endblock %}
 {% block preload %}
 <link rel="preload" href="{% static 'fonts/plus-jakarta-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{% static 'fonts/instrument-serif-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
@@ -35,13 +35,35 @@ kwa sababu mteja anaonyesha huduma (sio website ya kawaida). Packages kwanza, ki
 </section>
 
 <nav class="chips" aria-label="{% translate 'Services' %}">
+  {% if tours %}<a href="#tours">{% with first=tours.0 %}{% if first.image %}<img src="{{ first.image_small.url }}" alt="" decoding="async">{% endif %}{% endwith %}{% if tours_category.headline %}{{ tours_category.headline }}{% else %}{% translate "Top tours" %}{% endif %}</a>{% endif %}
   {% if packages %}<a href="#{{ package_category.slug|default:'packages' }}">{% if package_category.image %}<img src="{{ package_category.image_small.url }}" alt="" decoding="async">{% endif %}{% translate "Safari packages" %}</a>{% endif %}
-  {% for c in other_categories %}<a href="#{{ c.slug }}">{% if c.image %}<img src="{{ c.image_small.url }}" alt="" loading="lazy" decoding="async">{% endif %}{{ c.name|cut:"Zanzibar " }}</a>{% endfor %}
+  {% for c in story_categories %}<a href="#{{ c.slug }}">{% if c.image %}<img src="{{ c.image_small.url }}" alt="" loading="lazy" decoding="async">{% endif %}{{ c.name|cut:"Zanzibar " }}</a>{% endfor %}
+  {% if solo_categories %}<a href="#services">{% translate "More services" %}</a>{% endif %}
 </nav>
 
 <main class="wrap">
+{% if tours %}
+<section class="sec" id="tours" aria-labelledby="h-tours">
+  <div class="sh"><h2 id="h-tours">{% if tours_category.headline %}{{ tours_category.headline }}{% else %}{% translate "Top tours" %}{% endif %}</h2><span>{% blocktranslate count n=tours|length %}{{ n }} tour{% plural %}{{ n }} tours{% endblocktranslate %}</span></div>
+  {% if tours_category.description %}<p class="tour-perks">{{ tours_category.description }}</p>{% endif %}
+  <div class="grid tours">
+    {% for t in tours %}{% url 'guest:detail-experience' token t.category_slug t.slug as more %}
+    <article class="tour{% if t.is_safari %} safari{% endif %}">
+      <a class="tour-im" href="{{ more }}">{% if t.image %}<img src="{{ t.image_small.url }}" alt="{{ t.name }}" loading="{% if forloop.counter < 3 %}eager{% else %}lazy{% endif %}" decoding="async">{% endif %}<span class="tour-n">{{ forloop.counter }}</span>{% if t.badge %}<span class="ribbon">{{ t.badge }}</span>{% endif %}</a>
+      <div class="tour-tx">
+        <h3><a href="{{ more }}">{{ t.name }}</a></h3>
+        <p class="tour-price"><b>{{ t.price_from|money:t.currency }}</b><small>{% if t.price_unit %}{{ t.price_unit }}{% else %}{% translate "per person" %}{% endif %}</small></p>
+        <p class="tour-meta">{% if t.duration %}<span>{% include "icons/clock.svg" %}{{ t.duration }}</span>{% endif %}<span>{% include "icons/check.svg" %}{% if t.pickup %}{{ t.pickup }}{% else %}{% translate "Pickup included" %}{% endif %}</span></p>
+        <a class="btn-wa" href="{% url 'guest:book-experience' token t.category_slug t.slug %}" rel="nofollow">{% include "icons/whatsapp.svg" %}{% translate "Book on WhatsApp" %}</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 {% if packages %}
-<section class="sec" id="{{ package_category.slug|default:'packages' }}" aria-labelledby="h-pkg">
+<section class="sec safari-band" id="{{ package_category.slug|default:'packages' }}" aria-labelledby="h-pkg">
   <div class="sh"><h2 id="h-pkg">{% if package_category.headline %}{{ package_category.headline }}{% else %}{% translate "Safari packages" %}{% endif %}</h2><span>{% blocktranslate count n=packages|length %}{{ n }} safari · per person{% plural %}{{ n }} safaris · per person{% endblocktranslate %}<b class="swipe"> · {% translate "swipe →" %}</b></span></div>
   <div class="grid rail">
     {% for p in packages %}
@@ -55,7 +77,7 @@ kwa sababu mteja anaonyesha huduma (sio website ya kawaida). Packages kwanza, ki
         {% if p.route_map %}{% include "guest/includes/route_card.html" %}{% endif %}
         {% if p.days %}{% include "guest/includes/day_list.html" %}{% elif p.summary %}<p class="pkg-s">{{ p.summary }}</p>{% endif %}
         <div class="pkg-foot">
-          <p class="from"><small>{% translate "From" %}</small><b>{{ p.table.from|money:p.table.currency }}</b><small>{% translate "per person" %}</small></p>
+          <p class="from"><small>{% translate "From" %}</small><b>{{ p.table.from|money:p.table.currency }}</b><small>{% if t.price_unit %}{{ t.price_unit }}{% else %}{% translate "per person" %}{% endif %}</small></p>
           <a class="pkg-more" href="{% url 'guest:detail-experience' token p.category_slug p.slug %}">{% translate "Prices & booking" %}</a>
         </div>
       </div>
@@ -67,9 +89,9 @@ kwa sababu mteja anaonyesha huduma (sio website ya kawaida). Packages kwanza, ki
 
 {% for c in story_categories %}
 <section class="sec" id="{{ c.slug }}" aria-labelledby="h-{{ c.slug }}">
-  <div class="sh"><h2 id="h-{{ c.slug }}">{{ c.name }}</h2><span>{% blocktranslate count n=c.active_experiences|length %}{{ n }} experience{% plural %}{{ n }} experiences{% endblocktranslate %}<b class="swipe"> · {% translate "swipe →" %}</b></span></div>
+  <div class="sh"><h2 id="h-{{ c.slug }}">{{ c.name }}</h2><span>{% blocktranslate count n=c.rest|length %}{{ n }} experience{% plural %}{{ n }} experiences{% endblocktranslate %}<b class="swipe"> · {% translate "swipe →" %}</b></span></div>
   <div class="grid rail">
-    {% for e in c.active_experiences %}{% include "guest/includes/service_card.html" with cat=c exp=e title=e.name text=e.summary image=e.image_small duration=e.duration price=e.price_from currency=e.currency %}{% endfor %}
+    {% for e in c.rest %}{% include "guest/includes/service_card.html" with cat=c exp=e title=e.name text=e.summary image=e.image_small duration=e.duration price=e.price_from currency=e.currency %}{% endfor %}
   </div>
 </section>
 {% endfor %}

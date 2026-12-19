@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Zanzibar After Dark\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 05:38+0300\n"
+"POT-Creation-Date: 2026-12-20 02:08+0300\n"
 "PO-Revision-Date: 2026-12-14 00:00+0300\n"
 "Last-Translator: Zanzibar After Dark\n"
 "Language-Team: it\n"
@@ -127,163 +127,151 @@ msgstr ""
 "Prezzi e pagamento vengono confermati con il nostro team su WhatsApp prima "
 "di qualsiasi prenotazione."
 
-#: apps/guest/views.py:189
+#: apps/guest/views.py:222
 #, python-format
 msgid "from %(price)s"
 msgstr "da %(price)s"
 
-#: templates/guest/detail.html:26
+#: templates/guest/detail.html:27
 msgid "All experiences"
 msgstr "Tutte le esperienze"
 
-#: templates/guest/detail.html:32
+#: templates/guest/detail.html:33
 msgid "About"
 msgstr "Informazioni"
 
-#: templates/guest/detail.html:34
-#, python-format
-msgid "From %(price)s pp"
-msgstr "Da %(price)s a persona"
+#: templates/guest/detail.html:37 templates/guest/detail.html:38
+#: templates/guest/detail.html:134 templates/guest/detail.html:137
+#: templates/guest/includes/service_card.html:13 templates/guest/scan.html:80
+msgid "From"
+msgstr "Da"
 
-#: templates/guest/detail.html:34 templates/guest/detail.html:150
-#: templates/guest/includes/service_card.html:8
-#, python-format
-msgid "From %(price)s"
-msgstr "Da %(price)s"
+#: templates/guest/detail.html:37 templates/guest/detail.html:38
+#: templates/guest/detail.html:84 templates/guest/detail.html:134
+#: templates/guest/detail.html:137 templates/guest/scan.html:55
+#: templates/guest/scan.html:80
+msgid "per person"
+msgstr "a persona"
 
-#: templates/guest/detail.html:36
+#: templates/guest/detail.html:40 templates/guest/detail.html:107
+#: templates/guest/detail.html:143 templates/guest/includes/book_form.html:15
+#: templates/guest/scan.html:32 templates/guest/scan.html:57
+msgid "Book on WhatsApp"
+msgstr "Prenota su WhatsApp"
+
+#: templates/guest/detail.html:43
 msgid "Read more"
 msgstr "Leggi di più"
 
-#: templates/guest/detail.html:48
+#: templates/guest/detail.html:55
 msgid "Choose a trip"
 msgstr "Scegli un'escursione"
 
-#: templates/guest/detail.html:57 templates/guest/detail.html:107
+#: templates/guest/detail.html:64 templates/guest/detail.html:114
 #: templates/guest/includes/service_card.html:14
 msgid "Details"
 msgstr "Dettagli"
 
-#: templates/guest/detail.html:67 templates/guest/route.html:59
+#: templates/guest/detail.html:74 templates/guest/route.html:59
 msgid "Day by day"
 msgstr "Giorno per giorno"
 
-#: templates/guest/detail.html:67
+#: templates/guest/detail.html:74
 msgid "The day"
 msgstr "La giornata"
 
-#: templates/guest/detail.html:67
+#: templates/guest/detail.html:74
 msgid "How it works"
 msgstr "Come funziona"
 
-#: templates/guest/detail.html:77
+#: templates/guest/detail.html:84
 msgid "Prices"
 msgstr "Prezzi"
 
-#: templates/guest/detail.html:77 templates/guest/detail.html:127
-#: templates/guest/detail.html:130 templates/guest/detail.html:150
-#: templates/guest/scan.html:58
-msgid "per person"
-msgstr "a persona"
-
-#: templates/guest/detail.html:80
+#: templates/guest/detail.html:87
 msgid "High season"
 msgstr "Alta stagione"
 
-#: templates/guest/detail.html:81 templates/guest/detail.html:89
+#: templates/guest/detail.html:88 templates/guest/detail.html:96
 #: templates/guest/includes/book_form.html:11
 msgid "People"
 msgstr "Persone"
 
-#: templates/guest/detail.html:82 templates/guest/detail.html:90
+#: templates/guest/detail.html:89 templates/guest/detail.html:97
 #, python-format
 msgid "%(n)s pax"
 msgid_plural "%(n)s pax"
 msgstr[0] "%(n)s pers."
 msgstr[1] "%(n)s pers."
 
-#: templates/guest/detail.html:88
+#: templates/guest/detail.html:95
 msgid "Low season"
 msgstr "Bassa stagione"
 
-#: templates/guest/detail.html:95
+#: templates/guest/detail.html:102
 msgid "Payment & cancellation"
 msgstr "Pagamento e cancellazione"
 
-#: templates/guest/detail.html:96
+#: templates/guest/detail.html:103
 msgid ""
 "Same parks, same guide and same 4x4 at every level: only the lodge changes."
 msgstr ""
 "Stessi parchi, stessa guida e stesso 4x4 a ogni livello: cambia solo il "
 "lodge."
 
-#: templates/guest/detail.html:100 templates/guest/detail.html:136
-#: templates/guest/includes/book_form.html:15 templates/guest/scan.html:32
-msgid "Book on WhatsApp"
-msgstr "Prenota su WhatsApp"
-
-#: templates/guest/detail.html:109
+#: templates/guest/detail.html:116
 msgid "Included"
 msgstr "Incluso"
 
-#: templates/guest/detail.html:109
+#: templates/guest/detail.html:116
 msgid "Usually included"
 msgstr "Di solito incluso"
 
-#: templates/guest/detail.html:111
+#: templates/guest/detail.html:118
 msgid "Final inclusions are confirmed with you on WhatsApp."
 msgstr "Cosa è incluso esattamente te lo confermiamo su WhatsApp."
 
-#: templates/guest/detail.html:114
+#: templates/guest/detail.html:121
 msgid "What to bring"
 msgstr "Cosa portare"
 
-#: templates/guest/detail.html:122 templates/guest/detail.html:151
+#: templates/guest/detail.html:129
 #: templates/guest/includes/service_card.html:14
 msgid "Book"
 msgstr "Prenota"
 
-#: templates/guest/detail.html:124
+#: templates/guest/detail.html:131
 msgid "Reserve"
 msgstr "Prenota"
 
-#: templates/guest/detail.html:127 templates/guest/detail.html:130
-#: templates/guest/includes/service_card.html:13 templates/guest/scan.html:58
-msgid "From"
-msgstr "Da"
-
-#: templates/guest/detail.html:127
+#: templates/guest/detail.html:134
 msgid "see all prices"
 msgstr "vedi tutti i prezzi"
 
-#: templates/guest/detail.html:130
+#: templates/guest/detail.html:137
 #: templates/guest/includes/service_card.html:13
 msgid "Price"
 msgstr "Prezzo"
 
-#: templates/guest/detail.html:130
+#: templates/guest/detail.html:137
 msgid "Tailored to you"
 msgstr "Su misura per te"
 
-#: templates/guest/detail.html:132
+#: templates/guest/detail.html:139
 msgid "Tap the button below"
 msgstr "Tocca il pulsante qui sotto"
 
-#: templates/guest/detail.html:133
+#: templates/guest/detail.html:140
 msgid "Send the ready-made message"
 msgstr "Invia il messaggio già pronto"
 
-#: templates/guest/detail.html:134
+#: templates/guest/detail.html:141
 msgid "We confirm time, pick-up and price"
 msgstr "Confermiamo orario, prelievo e prezzo"
 
-#: templates/guest/detail.html:137
+#: templates/guest/detail.html:144
 msgid "No payment on this page"
 msgstr "Nessun pagamento su questa pagina"
-
-#: templates/guest/detail.html:150
-msgid "Reply on WhatsApp"
-msgstr "Risposta su WhatsApp"
 
 #: templates/guest/includes/book_form.html:5
 msgid "Your name"
@@ -342,6 +330,11 @@ msgstr "Il percorso"
 #: templates/guest/includes/route_card.html:7 templates/guest/route.html:27
 msgid "Live route"
 msgstr "Percorso live"
+
+#: templates/guest/includes/service_card.html:8
+#, python-format
+msgid "From %(price)s"
+msgstr "Da %(price)s"
 
 #: templates/guest/includes/service_card.html:8
 msgid "Price on request"
@@ -434,7 +427,7 @@ msgstr ""
 msgid "Full trip"
 msgstr "Viaggio completo"
 
-#: templates/guest/route.html:78 templates/guest/scan.html:59
+#: templates/guest/route.html:78 templates/guest/scan.html:81
 msgid "Prices & booking"
 msgstr "Prezzi e prenotazione"
 
@@ -470,47 +463,62 @@ msgstr "Confermiamo noi"
 msgid "Services"
 msgstr "Servizi"
 
-#: templates/guest/scan.html:38 templates/guest/scan.html:45
+#: templates/guest/scan.html:38 templates/guest/scan.html:47
+msgid "Top tours"
+msgstr "Tour migliori"
+
+#: templates/guest/scan.html:39 templates/guest/scan.html:67
 msgid "Safari packages"
 msgstr "Pacchetti safari"
 
-#: templates/guest/scan.html:45
+#: templates/guest/scan.html:41 templates/guest/scan.html:101
+msgid "More services"
+msgstr "Altri servizi"
+
+#: templates/guest/scan.html:47
+#, python-format
+msgid "%(n)s tour"
+msgid_plural "%(n)s tours"
+msgstr[0] "%(n)s tour"
+msgstr[1] "%(n)s tour"
+
+#: templates/guest/scan.html:56
+msgid "Pickup included"
+msgstr "Prelievo incluso"
+
+#: templates/guest/scan.html:67
 #, python-format
 msgid "%(n)s safari · per person"
 msgid_plural "%(n)s safaris · per person"
 msgstr[0] "%(n)s safari · a persona"
 msgstr[1] "%(n)s safari · a persona"
 
-#: templates/guest/scan.html:45 templates/guest/scan.html:70
+#: templates/guest/scan.html:67 templates/guest/scan.html:92
 msgid "swipe →"
 msgstr "scorri →"
 
-#: templates/guest/scan.html:52
+#: templates/guest/scan.html:74
 msgid "Safari"
 msgstr "Safari"
 
-#: templates/guest/scan.html:52
+#: templates/guest/scan.html:74
 msgid "Private 4x4"
 msgstr "4x4 privato"
 
-#: templates/guest/scan.html:70
+#: templates/guest/scan.html:92
 #, python-format
 msgid "%(n)s experience"
 msgid_plural "%(n)s experiences"
 msgstr[0] "%(n)s esperienza"
 msgstr[1] "%(n)s esperienze"
 
-#: templates/guest/scan.html:79
-msgid "More services"
-msgstr "Altri servizi"
-
-#: templates/guest/scan.html:79
+#: templates/guest/scan.html:101
 #, python-format
 msgid "%(n)s service"
 msgid_plural "%(n)s services"
 msgstr[0] "%(n)s servizio"
 msgstr[1] "%(n)s servizi"
 
-#: templates/guest/scan.html:89
+#: templates/guest/scan.html:111
 msgid "Questions? Chat with us"
 msgstr "Domande? Scrivici"

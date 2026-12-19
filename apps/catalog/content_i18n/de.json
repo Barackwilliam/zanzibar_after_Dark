@@ -85,6 +85,11 @@
    "bring": "Platz im Koffer",
    "facts": "Lieferung | In Ihr Hotel\nStil | Echte lokale Handwerkskunst\nIdeal für | Geschenke und Souvenirs",
    "faq": "Kann ich mit Karte zahlen? | Die Zahlungsmöglichkeiten werden vor der Lieferung mit unserem Team per WhatsApp abgestimmt."
+  },
+  "zanzibar-tours": {
+   "name": "Sansibar-Touren",
+   "headline": "Top-Touren",
+   "description": "Kleine Gruppen · Abholung inklusive · Kostenlose Stornierung bis 24 Std. vorher"
   }
  },
  "experience": {
@@ -229,6 +234,78 @@
    "itinerary": "Tag 1 | Arusha nach Tarangire. Pirschfahrt. Übernachtung in Karatu.\nTag 2 | Tarangire in die Serengeti. Fahrt in die Serengeti. Übernachtung in Serengeti.\nTag 3 | Serengeti, ein ganzer Tag Pirschfahrten. Übernachtung in Serengeti.\nTag 4 | Serengeti nach Ngorongoro. Pirschfahrt am Morgen, dann nach Ngorongoro. Übernachtung in Karatu.\nTag 5 | Ngorongoro, Massai-Dorf und Arusha. Krater und Massai-Dorf, dann Rückfahrt.",
    "included": "4x4-Safarijeep\nFahrer-Guide\nUnterkunft\nAlle Mahlzeiten\nTrinkwasser\nParkgebühren",
    "facts": "Dauer | 5 Tage\nParks | Tarangire, Serengeti, Ngorongoro\nKultur | Massai-Dorf\nStart und Ende | Arusha"
+  },
+  "safari/mikumi-safari": {
+   "name": "Mikumi-Safari mit Flug",
+   "duration": "10 Stunden",
+   "badge": "Bestseller",
+   "summary": "Flug von Sansibar in den Mikumi-Nationalpark zur Pirschfahrt zu Löwen, Elefanten, Giraffen und Zebras, Rückkehr am selben Tag.",
+   "included": "Hin- und Rückflug\nParkgebühren\nMittagessen\nGuide\nPirschfahrt",
+   "facts": "Abholung | Alle Hotels"
+  },
+  "zanzibar-tours/mnemba-snorkeling": {
+   "name": "Schnorcheln an Mnemba + Delfine",
+   "duration": "4 Stunden",
+   "badge": "Wasseraktivität Nr. 1",
+   "summary": "Schnorcheln am Korallenriff des Mnemba-Atolls: kristallklares türkisfarbenes Wasser, tropische Fische und mit etwas Glück Delfine.",
+   "included": "Boot\nSchnorchelausrüstung\nObst\nWasser\nGuide\nMeeresparkgebühr",
+   "facts": "Abholung | Nungwi & Kendwa"
+  },
+  "zanzibar-tours/stone-town-spice-prison-island": {
+   "name": "Stone Town + Gewürze + Prison Island",
+   "duration": "7 bis 8 Stunden",
+   "badge": "Meistgebuchte Kombi",
+   "summary": "Die Altstadt Stone Town, eine Gewürzfarm und die Riesenschildkröten von Prison Island, alles an einem Tag.",
+   "included": "Transport\nGuide\nEintrittsgelder\nMittagessen\nBoot",
+   "facts": "Abholung | Alle Hotels"
+  },
+  "zanzibar-tours/jozani-forest-salaam-cave": {
+   "name": "Jozani + Salaam-Höhle",
+   "duration": "5 Stunden",
+   "badge": "Familienliebling",
+   "summary": "Rote Stummelaffen im Jozani-Wald, danach Schwimmen mit Schildkröten im natürlichen Becken der Salaam-Höhle.",
+   "included": "Transport\nGuide\nEintritt\nSchwimmen mit Schildkröten",
+   "facts": "Abholung | Alle Hotels"
+  },
+  "zanzibar-tours/safari-blue-paradise": {
+   "name": "Safari Blue",
+   "duration": "Ganzer Tag",
+   "badge": "Sansibar-Klassiker",
+   "summary": "Mit der Dhau ab Fumba segeln, in Korallengärten schnorcheln und ein Seafood-BBQ auf einer Sandbank genießen.",
+   "included": "Dhau\nSchnorcheln\nSeafood-BBQ\nObst\nGetränke",
+   "facts": "Abholung | Alle Hotels"
+  },
+  "zanzibar-tours/sunset-cruise-magic": {
+   "name": "Sonnenuntergangsfahrt auf der Dhau",
+   "duration": "2 Stunden",
+   "badge": "Romantisch",
+   "summary": "Sehen Sie von einer traditionellen Dhau zu, wie sich der Himmel golden färbt und die Sonne im Meer versinkt.",
+   "included": "Traditionelle Dhau\nSoftdrinks\nSnacks\nSonnenuntergang",
+   "facts": "Abholung | Nungwi & Kendwa"
+  },
+  "zanzibar-tours/quad-bike": {
+   "name": "Quad-Abenteuer",
+   "duration": "2,5 Stunden",
+   "badge": "Abenteuer",
+   "summary": "Mit dem Quad über Dorfwege, Felder und durch das Hinterland Sansibars, mit einem Guide an der Spitze.",
+   "included": "Quad\nHelm\nGuide\nDorfbesuch",
+   "facts": "Abholung | Raum Nungwi"
+  },
+  "zanzibar-tours/jet-ski-drone-video": {
+   "name": "Jetski + Drohnenfotos",
+   "duration": "1 Stunde",
+   "badge": "Instagram-Liebling",
+   "summary": "Mit dem Jetski über das türkisfarbene Wasser, mit Drohnenfotos und -video Ihrer Fahrt als Erinnerung.",
+   "included": "Jetski\nSchwimmweste\nDrohnenfotos und -video",
+   "facts": "Abholung | Nungwi & Kendwa"
+  },
+  "zanzibar-tours/kite-surfing-paje": {
+   "name": "Kitesurfen in Paje",
+   "duration": "3 Tage (9 Stunden)",
+   "badge": "Lernen im Paradies",
+   "summary": "Ein 3-Tage-Kurs mit IKO-Lehrer in der flachen türkisfarbenen Lagune von Paje, bei beständigem Passatwind.",
+   "included": "IKO-Lehrer\nKomplette Kite-Ausrüstung\nTheorie und Praxis",
+   "facts": "Abholung | Auf Anfrage\nPreis | pro 3-Tage-Kurs"
   }
  },
  "pricelevel": {

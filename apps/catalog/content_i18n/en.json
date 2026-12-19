@@ -85,6 +85,11 @@
    "bring": "Space in your suitcase",
    "facts": "Delivery | To your hotel\nStyle | Genuine local crafts\nBest for | Gifts and souvenirs",
    "faq": "Can I pay by card? | Payment options are confirmed with our team on WhatsApp before delivery."
+  },
+  "zanzibar-tours": {
+   "name": "Zanzibar Tours",
+   "headline": "Top tours",
+   "description": "Small groups · Pickup included · Free cancellation up to 24h before"
   }
  },
  "experience": {
@@ -229,6 +234,78 @@
    "itinerary": "Day 1 | Arusha to Tarangire. Game drive. Overnight in Karatu.\nDay 2 | Tarangire to Serengeti. Drive to the Serengeti. Overnight in Serengeti.\nDay 3 | Serengeti full day of game drives. Overnight in Serengeti.\nDay 4 | Serengeti to Ngorongoro. Morning drive, then to Ngorongoro. Overnight in Karatu.\nDay 5 | Ngorongoro, Maasai village and Arusha. Crater and Maasai village, then drive back.",
    "included": "4x4 safari jeep\nDriver guide\nAccommodation\nAll meals\nDrinking water\nPark fees",
    "facts": "Duration | 5 days\nParks | Tarangire, Serengeti, Ngorongoro\nCulture | Maasai village\nStarts and ends | Arusha"
+  },
+  "safari/mikumi-safari": {
+   "name": "Mikumi Safari by Flight",
+   "duration": "10 hours",
+   "badge": "Best seller",
+   "summary": "Fly from Zanzibar to Mikumi National Park for a game drive among lions, elephants, giraffes and zebras, back the same day.",
+   "included": "Return flights\nPark fees\nLunch\nGuide\nGame drive",
+   "facts": "Pickup | All hotels"
+  },
+  "zanzibar-tours/mnemba-snorkeling": {
+   "name": "Mnemba Snorkeling + Dolphin",
+   "duration": "4 hours",
+   "badge": "#1 water activity",
+   "summary": "Snorkel the coral reef of Mnemba Atoll: crystal-clear turquoise water, tropical fish and, with luck, dolphins.",
+   "included": "Boat\nSnorkeling gear\nFruits\nWater\nGuide\nMarine fee",
+   "facts": "Pickup | Nungwi & Kendwa"
+  },
+  "zanzibar-tours/stone-town-spice-prison-island": {
+   "name": "Stone Town + Spice + Prison",
+   "duration": "7 to 8 hours",
+   "badge": "Most booked combo",
+   "summary": "Old Stone Town, a spice farm and the giant tortoises of Prison Island, all in one day.",
+   "included": "Transport\nGuide\nEntrance fees\nLunch\nBoat",
+   "facts": "Pickup | All hotels"
+  },
+  "zanzibar-tours/jozani-forest-salaam-cave": {
+   "name": "Jozani + Salaam Cave",
+   "duration": "5 hours",
+   "badge": "Family favourite",
+   "summary": "Red colobus monkeys in Jozani Forest, then a swim with turtles in the natural pool of Salaam Cave.",
+   "included": "Transport\nGuide\nEntrance\nSwim with turtles",
+   "facts": "Pickup | All hotels"
+  },
+  "zanzibar-tours/safari-blue-paradise": {
+   "name": "Safari Blue",
+   "duration": "Full day",
+   "badge": "Classic Zanzibar",
+   "summary": "Sail by dhow from Fumba, snorkel coral gardens and feast on a seafood BBQ on a sandbank.",
+   "included": "Dhow\nSnorkeling\nSeafood BBQ\nFruits\nDrinks",
+   "facts": "Pickup | All hotels"
+  },
+  "zanzibar-tours/sunset-cruise-magic": {
+   "name": "Sunset Dhow Cruise",
+   "duration": "2 hours",
+   "badge": "Romantic",
+   "summary": "Watch the sky turn gold from a traditional dhow as the sun sets over the ocean.",
+   "included": "Traditional dhow\nSoda\nSnacks\nSunset views",
+   "facts": "Pickup | Nungwi & Kendwa"
+  },
+  "zanzibar-tours/quad-bike": {
+   "name": "Quad Bike Adventure",
+   "duration": "2.5 hours",
+   "badge": "Adventure",
+   "summary": "Ride a quad bike along village tracks, farms and the countryside of Zanzibar, with a guide leading the way.",
+   "included": "Quad bike\nHelmet\nGuide\nVillage visit",
+   "facts": "Pickup | Nungwi area"
+  },
+  "zanzibar-tours/jet-ski-drone-video": {
+   "name": "Jet Ski + Drone Photos",
+   "duration": "1 hour",
+   "badge": "Instagram favourite",
+   "summary": "Ride a jet ski over the turquoise water, with drone photos and video of your ride to keep.",
+   "included": "Jet ski\nLife jacket\nDrone photos and video",
+   "facts": "Pickup | Nungwi & Kendwa"
+  },
+  "zanzibar-tours/kite-surfing-paje": {
+   "name": "Kite Surfing Paje",
+   "duration": "3 days (9 hours)",
+   "badge": "Learn in paradise",
+   "summary": "A 3-day course with an IKO instructor in the shallow turquoise lagoon of Paje, with steady trade winds.",
+   "included": "IKO instructor\nAll kite equipment\nTheory and practice",
+   "facts": "Pickup | On request\nPrice | per 3-day course"
   }
  },
  "pricelevel": {

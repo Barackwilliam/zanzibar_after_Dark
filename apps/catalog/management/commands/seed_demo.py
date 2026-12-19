@@ -15,6 +15,7 @@ from django.utils.text import slugify
 
 from apps.catalog.models import Category, Experience, Price, PriceLevel
 from apps.catalog.packages import SAFARI_CATEGORY, install_packages
+from apps.catalog.tours import install_tours
 from apps.catalog.translation import install_seed_translations
 from apps.core.models import SiteSettings, Theme
 from apps.guest.stories import editorial_fields
@@ -159,6 +160,8 @@ class Command(BaseCommand):
         if safari:
             install_packages(safari, Experience, PriceLevel, Price)
         install_seed_translations(Category, Experience, PriceLevel, SiteSettings)
+        if install_tours(Category, Experience):  # tours 9 za juu (Safari Blue/Sunset zinahamishwa kutoka Excursions)
+            install_seed_translations(Category, Experience, PriceLevel, SiteSettings)
 
         if not no_hotels:
             for name, area in DEMO_HOTELS:

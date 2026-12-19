@@ -11,6 +11,7 @@ from django.views.decorators.http import require_GET
 
 from apps.analytics.tracking import record_click, record_scan
 from apps.catalog.models import Category
+from apps.catalog.tours import FACT_LABELS, TOURS_CATEGORY
 from apps.catalog.translation import localize
 from apps.core.models import SiteSettings
 from apps.hotels.models import Hotel
@@ -23,6 +24,8 @@ from .i18n import finish, pick_language, switcher
 from .routes import day_list, route_for
 from .stories import COMMON_FAQ, story_for
 
+TOURS_SLUG = TOURS_CATEGORY["slug"]
+
 PAGE_CACHE_SECONDS = 600
 
 
@@ -34,6 +37,23 @@ def _hotel_or_none(token: str):
     if hotel is None:
         raise Http404("QR code haijulikani")
     return hotel if hotel.is_active else None
+
+
+_FACT_KEYS = {key: {label.casefold() for label in labels.values()} for key, labels in FACT_LABELS.items()}
+
+
+def _tour_facts(experience) -> None:
+    """Kadi ya tour: mahali pa pickup na kipimo cha bei (badala ya "per person") kutoka "Quick facts"."""
+    experience.pickup = experience.price_unit = ""
+    for line in (experience.facts or "").splitlines():
+        label, sep, value = line.partition("|")
+        label, value = label.strip(), value.strip()
+        if not sep or not value:
+            continue
+        if label.casefold() in _FACT_KEYS["pickup"] and not experience.pickup:
+            experience.pickup = f"{label}: {value}"
+        elif label.casefold() in _FACT_KEYS["price"] and not experience.price_unit:
+            experience.price_unit = value
 
 
 def _render_page(request, hotel, lang="en") -> str:
@@ -54,19 +74,28 @@ def _render_page(request, hotel, lang="en") -> str:
     html = None if settings.DEBUG else cache.get(key)
     if html is None:
         categories = active_categories(lang)
-        # Packages = huduma zenye bei (mfano safari 5). Zinakaa juu; kundi lao halirudiwi chini.
-        packages = []
+        # Packages = huduma zenye jedwali la bei (safari 5). Tours = huduma zenye bei moja (price_from) bila jedwali:
+        # tours 9 za juu kwa mpangilio wa mteja (sort_order). Zote mbili hazirudiwi kwenye makundi ya chini.
+        packages, tours = [], []
         for c in categories:
             for e in c.active_experiences:
                 e.table = price_table(e)
+                e.category_slug = c.slug
                 if e.table:
-                    e.category_slug = c.slug
                     e.days = day_list(e)
                     e.route_map = route_for(e, e.days)
                     packages.append(e)
+                elif e.price_from:
+                    e.is_safari = c.slug == "safari"
+                    _tour_facts(e)
+                    tours.append(e)
+        tours.sort(key=lambda e: (e.sort_order, e.name))
+        for c in categories:
+            c.rest = [e for e in c.active_experiences if not e.table and not e.price_from]
         package_categories = [c for c in categories if c.active_experiences
                               and all(getattr(e, "table", None) for e in c.active_experiences)]
-        # Ukurasa wa QR = kadi tu (simu na kompyuta, template moja): packages, kisha makundi mengine.
+        tours_category = next((c for c in categories if c.slug == TOURS_SLUG), None)
+        # Ukurasa wa QR = kadi tu (simu na kompyuta, template moja): tours, packages, kisha makundi mengine.
         html = render_to_string(
             "guest/scan.html",
             {
@@ -77,11 +106,13 @@ def _render_page(request, hotel, lang="en") -> str:
                 "theme": theme,
                 "token": hotel.qr_token if hotel else DIRECT_TOKEN,
                 "ref_code": hotel.ref_code if hotel else DIRECT_REF,
+                "tours": tours,
+                "tours_category": tours_category,
                 "packages": packages,
-                "package_category": package_categories[0] if package_categories else None,
-                "other_categories": [c for c in categories if c not in package_categories],
-                # Makundi yenye huduma ndogo = sehemu yake; yasiyo nazo = kadi moja kila moja kwenye gridi ya pamoja.
-                "story_categories": [c for c in categories if c.active_experiences and c not in package_categories],
+                "package_category": next((c for c in categories if c.slug == "safari"), None)
+                                    or (package_categories[0] if package_categories else None),
+                # Makundi yenye huduma ndogo zilizobaki = sehemu yake; yasiyo na huduma ndogo kabisa = vigae.
+                "story_categories": [c for c in categories if c.rest],
                 "solo_categories": [c for c in categories if not c.active_experiences],
                 "inline_css": inline_css("css/guest-scan.css"),
             },
@@ -169,6 +200,8 @@ def _render_detail(hotel, category_slug, experience_slug, lang="en") -> str:
         table = price_table(experience)
         experience.category_slug = category.slug
         experience.route_map = route_for(experience)
+        if not table and experience.price_from:
+            _tour_facts(experience)
     else:
         book_url = reverse("guest:book-category", args=[token, category.slug])
         table = None
@@ -207,7 +240,9 @@ def _render_detail(hotel, category_slug, experience_slug, lang="en") -> str:
             "table": table,
             "terms": terms,
             "book_url": book_url,
-            "back_url": f"{landing}#{category.slug}",
+            "is_safari": category.slug == "safari",
+            # Tour (bei moja, bila jedwali) inarudi kwenye sehemu ya "Top tours" ya ukurasa wa QR.
+            "back_url": f"{landing}#{'tours' if experience and not table and experience.price_from else category.slug}",
             "landing_url": landing,
             "trips": [_card(e.name, detail_url(category, e), e.image_small, trip_meta(e)) | {"summary": e.summary, "badge": e.badge}
                       for e in category.active_experiences] if not experience else [],
