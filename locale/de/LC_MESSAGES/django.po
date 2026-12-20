@@ -791,3 +791,7 @@ msgstr[1] "%(n)s Leistungen"
 #: templates/guest/scan.html:114
 msgid "Questions? Chat with us"
 msgstr "Fragen? Schreiben Sie uns"
+
+#: templates/guest/book.html:25
+msgid "Close"
+msgstr "Schließen"

@@ -343,10 +343,11 @@ def booking_form(request, token, category_slug, experience_slug=None):
             "back_url": reverse("guest:detail-experience", args=[token_value, category.slug, experience.slug])
                         if experience else reverse("guest:detail-category", args=[token_value, category.slug]),
             "action": reverse("guest:book-general", args=[token_value]),
-            "inline_css": inline_css("css/guest-detail.css"),
+            "inline_css": inline_css("css/guest-book.css"),
         })
     response = HttpResponse(html)
-    response["Cache-Control"] = "private, no-store"
+    # Majibu ya mgeni (kosa la fomu) hayawekwi cache; ukurasa mtupu unaruhusiwa ili prefetch ya browser (speculation rules) itumike.
+    response["Cache-Control"] = "private, no-store" if values.get("err") else "private, max-age=0"
     response["X-Robots-Tag"] = "noindex, nofollow"
     return finish(request, response, lang)
 

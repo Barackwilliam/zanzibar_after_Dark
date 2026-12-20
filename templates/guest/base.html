@@ -12,6 +12,8 @@
 <link rel="icon" href="{% static 'brand/favicon.ico' %}" sizes="any">
 <link rel="apple-touch-icon" href="{% static 'brand/apple-touch-icon.png' %}">
 {% block preload %}{% endblock %}
+{% block speculation %}{# Fomu ya booking inapakiwa mapema (kidole kikigusa / kukaribia kitufe) ili popup ifunguke papo hapo. JSON, sio JS. #}
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/h/*/book/"},"eagerness":"moderate"}],"prerender":[{"where":{"href_matches":"/h/*/book/"},"eagerness":"conservative"}]}</script>{% endblock %}
 <style>
 {% block fonts %}{% endblock %}
 :root{--bg:{{ theme.background }};--surface:{{ theme.surface }};--accent:{{ theme.accent }};--accent-2:{{ theme.accent_2 }};--text:{{ theme.text }};--muted:{{ theme.muted }};--accent-rgb:{{ theme.accent_rgb }};--accent-hi:{{ theme.accent }};--accent-dk:color-mix(in srgb,{{ theme.accent }} 52%,#0B1426);--accent-2-dk:color-mix(in srgb,{{ theme.accent_2 }} 58%,#2A1C08)}

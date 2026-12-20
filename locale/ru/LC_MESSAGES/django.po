@@ -802,3 +802,7 @@ msgstr[3] "%(n)s услуги"
 #: templates/guest/scan.html:114
 msgid "Questions? Chat with us"
 msgstr "Вопросы? Напишите нам"
+
+#: templates/guest/book.html:25
+msgid "Close"
+msgstr "Закрыть"
