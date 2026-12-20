@@ -1,5 +1,5 @@
 {% load guest_tags i18n %}{% comment %}Kadi ya huduma (mtindo sawa na kadi za packages). cat = kundi, exp = huduma au None (kundi lisilo na huduma ndogo).{% endcomment %}
-{% if exp %}{% url 'guest:detail-experience' token cat.slug exp.slug as more %}{% url 'guest:book-experience' token cat.slug exp.slug as go %}{% else %}{% url 'guest:detail-category' token cat.slug as more %}{% url 'guest:book-category' token cat.slug as go %}{% endif %}
+{% if exp %}{% url 'guest:detail-experience' token cat.slug exp.slug as more %}{% url 'guest:booking-form-experience' token cat.slug exp.slug as go %}{% else %}{% url 'guest:detail-category' token cat.slug as more %}{% url 'guest:booking-form-category' token cat.slug as go %}{% endif %}
 <article class="pkg svc"{% if anchor %} id="{{ anchor }}"{% endif %}>
   <a class="pkg-im dd-im" href="{{ more }}">
     {% if image %}<img src="{{ image.url }}" alt="" loading="lazy" decoding="async">{% endif %}

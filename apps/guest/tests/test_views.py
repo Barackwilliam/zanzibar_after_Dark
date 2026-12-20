@@ -50,7 +50,7 @@ class GuestViewTests(TestCase):
             self.assertContains(r, "More services")
             for marketing in ("Know the island", 'class="hero"', "Signature experience"):
                 self.assertNotContains(r, marketing)  # hakuna sehemu za matangazo
-        self.assertContains(self.get(url), f'href="/go/{self.hotel.qr_token}/zanzibar-excursions/safari-blue-paradise/"')
+        self.assertContains(self.get(url), f'href="/h/{self.hotel.qr_token}/zanzibar-excursions/safari-blue-paradise/book/"')
 
     def test_landing_cards_open_detail_pages(self):
         token = self.hotel.qr_token
@@ -66,7 +66,7 @@ class GuestViewTests(TestCase):
         response = self.get(f"/h/{token}/zanzibar-excursions/safari-blue-paradise/")
         self.assertContains(response, "<h1 class=\"ptitle\">Safari Blue Paradise</h1>", html=False)
         self.assertContains(response, "Menai Bay")  # maelezo ya editorial
-        self.assertContains(response, f'href="/go/{token}/zanzibar-excursions/safari-blue-paradise/"')
+        self.assertContains(response, f'href="/h/{token}/zanzibar-excursions/safari-blue-paradise/book/"')
         self.assertContains(response, "Ref " + self.hotel.ref_code)
         self.assertEqual(response["X-Robots-Tag"], "noindex, nofollow")
         self.assertEqual(ScanEvent.objects.count(), 0)  # ukurasa wa maelezo si scan
@@ -77,11 +77,11 @@ class GuestViewTests(TestCase):
         token = self.hotel.qr_token
         group = self.get(f"/h/{token}/zanzibar-excursions/")
         self.assertContains(group, f'href="/h/{token}/zanzibar-excursions/safari-blue-paradise/"')
-        self.assertContains(self.get(f"/h/{token}/transfers/"), f'href="/go/{token}/transfers/"')
+        self.assertContains(self.get(f"/h/{token}/transfers/"), f'href="/h/{token}/transfers/book/"')
         Category.objects.create(name="Yoga Retreats", description="Sunrise yoga on the beach.")
         custom = self.get(f"/h/{token}/yoga-retreats/")  # huduma mpya bila maelezo ya editorial
         self.assertContains(custom, "Sunrise yoga on the beach.")
-        self.assertContains(self.get("/h/direct/transfers/"), 'href="/go/direct/transfers/"')
+        self.assertContains(self.get("/h/direct/transfers/"), 'href="/h/direct/transfers/book/"')
 
     def test_detail_page_shows_what_the_client_wrote(self):
         Experience.objects.filter(pk=self.safari_blue.pk).update(
@@ -120,15 +120,18 @@ class GuestViewTests(TestCase):
             html = r.content.decode()
             self.assertLess(html.index("Northern Circuit Safaris"), html.index("Safari Blue Paradise"))  # packages juu
         # kadi ya package inafungua ukurasa wake (bei + fomu ya WhatsApp), kama kwenye design ya mteja
-        self.assertContains(self.get(f"/h/{token}/safari/serengeti-ngorongoro/"), f'action="/go/{token}/safari/serengeti-ngorongoro/"')
+        self.assertContains(self.get(f"/h/{token}/safari/serengeti-ngorongoro/"), f'href="/h/{token}/safari/serengeti-ngorongoro/book/"')
 
     def test_package_page_has_price_tables_terms_and_booking_form(self):
         safari, pkg, royal = self.make_package()
         r = self.get(f"/h/{self.hotel.qr_token}/safari/serengeti-ngorongoro/")
         for text in ["High season", "Low season", "$1,290", "$1,770", "Luxury", "1 Jun – 31 Oct",
-                     "What if I cancel?", f'action="/go/{self.hotel.qr_token}/safari/serengeti-ngorongoro/"',
-                     f'<option value="{royal.pk}"', '<option value="6">']:
+                     "What if I cancel?", f'href="/h/{self.hotel.qr_token}/safari/serengeti-ngorongoro/book/"']:
             self.assertContains(r, text, html=False)
+        # ngazi zinachaguliwa kwenye fomu ya booking ya package
+        form = self.get(f"/h/{self.hotel.qr_token}/safari/serengeti-ngorongoro/book/")
+        self.assertContains(form, f'<option value="{royal.pk}"')
+        self.assertContains(form, 'name="nationality"')
 
     def test_live_route_map_card_and_page(self):
         safari, pkg, _ = self.make_package()

@@ -110,6 +110,46 @@ def theme_for(hotel, site: SiteSettings) -> Theme:
 ICONS = {"Name": "👤", "Level": "🏷️", "People": "👥", "Start date": "📅", "Price per person": "💵"}
 
 
+LINE = "━━━━━━━━━━━━━━━━"
+
+
+def booking_message(site: SiteSettings, hotel, category, experience, booking: dict, lang: str = "en") -> str:
+    """Ujumbe wa kitaalamu wa fomu ya booking: kichwa, safari, bei, mgeni, pickup, maombi, Ref (gawio), lugha."""
+    from .booking import booking_lines
+    from .templatetags.guest_tags import money
+
+    parts = booking_lines(booking, experience, money)
+    item = experience.name if experience is not None else (category.name if category is not None else "Trip planning")
+    sub = [category.name] if experience is not None and category is not None else []
+    if experience is not None and experience.duration:
+        sub.append(experience.duration)
+    lines = ["✨ *NEW BOOKING REQUEST* ✨", f"_{site.brand_name}_", LINE, "", f"🌴 *{item}*"]
+    if sub:
+        lines.append(f"_{' · '.join(sub)}_")
+    lines.append("")
+    lines += [f"{icon} *{label}:* {value}" for icon, label, value in parts["trip"]]
+    if parts["price"]:
+        lines.append("")
+        lines += [f"{icon} *{label}:* {value}" for icon, label, value in parts["price"]]
+    lines += ["", "👤 *GUEST DETAILS*"] + [f"• {label}: {value}" for label, value in parts["guest"]]
+    stay = hotel.name if hotel else booking.get("accommodation", "")
+    room = booking.get("room", "")
+    pickup = []
+    if stay or room:
+        pickup.append(f"• Hotel: {stay or '-'}{f' · Room {room}' if room else ''}")
+    if booking.get("pickup_time"):
+        pickup.append(f"• Preferred time: {booking['pickup_time']}")
+    if pickup:
+        lines += ["", "🚐 *PICKUP*"] + pickup
+    if parts["extras"]:
+        lines += ["", "📝 *REQUESTS*"] + [f"• {label}: {value}" for label, value in parts["extras"]]
+    tail = f"🔖 Ref: {hotel.ref_code if hotel else DIRECT_REF}"
+    if lang != "en":
+        tail += f" · 🌐 {dict(settings.LANGUAGES).get(lang, lang)}"
+    lines += ["", tail, LINE, "Please confirm availability, pickup time and the final price. Thank you! 🙏"]
+    return "\n".join(lines)
+
+
 def whatsapp_message(site: SiteSettings, hotel, category=None, experience=None, details=None, lang: str = "en") -> str:
     """Ujumbe wa booking: salamu, huduma (bold), maelezo ya fomu, hoteli + Ref (gawio), na ombi la kuthibitisha."""
     lines = [f"Hello {site.brand_name} 👋", ""]
@@ -137,10 +177,13 @@ def whatsapp_message(site: SiteSettings, hotel, category=None, experience=None, 
     return "\n".join(lines)
 
 
-def whatsapp_url(site: SiteSettings, hotel, category=None, experience=None, details=None, lang: str = "en") -> str:
+def whatsapp_url(site: SiteSettings, hotel, category=None, experience=None, details=None, lang: str = "en",
+                 booking: dict | None = None) -> str:
     """api.whatsapp.com moja kwa moja (wa.me inapitisha redirect inayoweza kuharibu emoji na herufi maalum)."""
     phone = "".join(ch for ch in site.whatsapp_number if ch.isdigit())
-    text = quote(whatsapp_message(site, hotel, category, experience, details, lang), safe="")
+    message = (booking_message(site, hotel, category, experience, booking, lang) if booking is not None
+               else whatsapp_message(site, hotel, category, experience, details, lang))
+    text = quote(message, safe="")
     return f"https://api.whatsapp.com/send?phone={phone}&text={text}"
 
 

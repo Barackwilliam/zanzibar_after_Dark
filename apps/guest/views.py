@@ -18,6 +18,7 @@ from apps.hotels.models import Hotel
 
 from .templatetags.guest_tags import money
 
+from .booking import COUNTRIES, MAX_ADULTS, MAX_CHILDREN, parse_booking
 from .content import (DIRECT_REF, DIRECT_TOKEN, active_categories, booking_details, inline_css, price_table,
                       theme_for, whatsapp_url)
 from .i18n import finish, pick_language, switcher
@@ -198,14 +199,14 @@ def _render_detail(hotel, category_slug, experience_slug, lang="en") -> str:
         return reverse("guest:detail-experience" if e else "guest:detail-category", args=args)
 
     if experience:
-        book_url = reverse("guest:book-experience", args=[token, category.slug, experience.slug])
+        book_url = reverse("guest:booking-form-experience", args=[token, category.slug, experience.slug])
         table = price_table(experience)
         experience.category_slug = category.slug
         experience.route_map = route_for(experience)
         if not table and experience.price_from:
             _tour_facts(experience)
     else:
-        book_url = reverse("guest:book-category", args=[token, category.slug])
+        book_url = reverse("guest:booking-form-category", args=[token, category.slug])
         table = None
 
     story = story_for(item)
@@ -304,12 +305,79 @@ def detail(request, token, category_slug, experience_slug=None):
 
 
 @require_GET
+def booking_form(request, token, category_slug, experience_slug=None):
+    """Fomu ya booking (bila JS): safari, wageni, mgeni, pickup, maombi. Inatumwa kwenda /go/ (WhatsApp)."""
+    from datetime import date
+
+    hotel = _hotel_or_none(token)
+    lang = pick_language(request)
+    with translation.override(lang):
+        site = localize(SiteSettings.load(), lang)
+        categories = active_categories(lang)
+        category = next((c for c in categories if c.slug == category_slug), None)
+        if category is None:
+            raise Http404("Huduma haipo")
+        experience = None
+        if experience_slug:
+            experience = next((e for e in category.active_experiences if e.slug == experience_slug), None)
+            if experience is None:
+                raise Http404("Huduma haipo")
+        table = price_table(experience) if experience is not None else None
+        if experience is not None and not table and experience.price_from:
+            _tour_facts(experience)
+        selected = f"{category.slug}/{experience.slug}" if experience else category.slug
+        # Orodha ya kuchagua: tours + packages kwanza, kisha makundi mengine (optgroup kwa kundi).
+        groups = []
+        for c in categories:
+            options = [(f"{c.slug}/{e.slug}", e.name) for e in c.active_experiences] or [(c.slug, c.name)]
+            groups.append((c.name, options))
+        values = request.GET
+        token_value = hotel.qr_token if hotel else DIRECT_TOKEN
+        html = render_to_string("guest/book.html", {
+            "lang": lang, "langs": switcher(lang), "site": site, "hotel": hotel, "theme": theme_for(hotel, site),
+            "token": token_value, "ref_code": hotel.ref_code if hotel else DIRECT_REF,
+            "category": category, "experience": experience, "item": experience or category, "table": table,
+            "is_safari": category.slug == "safari", "groups": groups, "selected": values.get("t") or selected,
+            "countries": COUNTRIES, "adult_range": range(1, MAX_ADULTS + 1), "child_range": range(0, MAX_CHILDREN + 1),
+            "today": date.today().isoformat(), "v": values, "errors": values.get("err", "").split(","),
+            "back_url": reverse("guest:detail-experience", args=[token_value, category.slug, experience.slug])
+                        if experience else reverse("guest:detail-category", args=[token_value, category.slug]),
+            "action": reverse("guest:book-general", args=[token_value]),
+            "inline_css": inline_css("css/guest-detail.css"),
+        })
+    response = HttpResponse(html)
+    response["Cache-Control"] = "private, no-store"
+    response["X-Robots-Tag"] = "noindex, nofollow"
+    return finish(request, response, lang)
+
+
+@require_GET
 def book(request, token, category_slug=None, experience_slug=None):
-    """Inarekodi click ya Book kisha inampeleka mgeni WhatsApp na ujumbe uliojazwa."""
+    """Inarekodi click ya Book kisha inampeleka mgeni WhatsApp na ujumbe uliojazwa.
+
+    Fomu ya booking (`f=1`) inatuma huduma kwenye `t` ("kundi/huduma"); sehemu za lazima zikikosekana mgeni
+    anarudishwa kwenye fomu (majibu yake yamebaki).
+    """
     hotel = _hotel_or_none(token)
     site = SiteSettings.load()
     if not site.whatsapp_number:
         raise Http404("Namba ya WhatsApp haijawekwa")
+
+    if category_slug is None and request.GET.get("t"):
+        category_slug, _sep, experience_slug = request.GET["t"].partition("/")
+        experience_slug = experience_slug or None
+    booking = None
+    if request.GET.get("f") == "1" and category_slug:
+        booking, errors = parse_booking(request.GET)
+        if errors:
+            from urllib.parse import urlencode
+
+            args = [token, category_slug] + ([experience_slug] if experience_slug else [])
+            name = "guest:booking-form-experience" if experience_slug else "guest:booking-form-category"
+            query = {k: v for k, v in request.GET.items() if k not in ("err", "f")} | {"err": ",".join(errors)}
+            response = HttpResponseRedirect(f"{reverse(name, args=args)}?{urlencode(query)}#form")
+            response["Cache-Control"] = "no-store"
+            return response
 
     category = experience = None
     label = None
@@ -322,7 +390,10 @@ def book(request, token, category_slug=None, experience_slug=None):
 
     record_click(request, hotel, category, experience, label or "General enquiry")
     details = booking_details(request.GET, experience)
-    response = HttpResponseRedirect(whatsapp_url(site, hotel, category, experience, details, pick_language(request)))
+    if booking is not None and experience is not None and not experience.prices.exists() and experience.price_from:
+        _tour_facts(experience)  # kipimo cha bei (mfano "per 3-day course") kwa ujumbe
+    response = HttpResponseRedirect(whatsapp_url(site, hotel, category, experience, details, pick_language(request),
+                                                 booking=booking))
     response["Cache-Control"] = "no-store"
     response["X-Robots-Tag"] = "noindex, nofollow"
     return response

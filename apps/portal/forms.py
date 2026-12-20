@@ -97,7 +97,7 @@ class ExperienceForm(TranslationFormMixin, DetailPageFormMixin, forms.ModelForm)
 
     class Meta:
         model = Experience
-        fields = ["category", "name", "summary", "badge", "duration", "price_from", "currency", "image", "image_credit",
+        fields = ["category", "name", "summary", "badge", "duration", "price_from", "currency", "image", "image_2", "image_credit",
                   "sort_order", "is_active", *DETAIL_FIELDS, "route"]
         widgets = {**DETAIL_WIDGETS, "route": forms.Textarea(attrs={"rows": 5})}
         help_texts = {"sort_order": "Lower numbers appear first.",

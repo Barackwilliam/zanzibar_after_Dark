@@ -1,0 +1,107 @@
+{% extends "guest/base.html" %}
+{% load static guest_tags i18n %}
+{% comment %}
+Fomu ya booking (bila JS, GET kwenda /go/): sehemu 4 (safari, mgeni, pickup, maombi). Server inathibitisha na
+kumrudisha mgeni hapa (`err`) kama sehemu ya lazima imekosekana. Hakuna kinachohifadhiwa: kila kitu kinaenda WhatsApp.
+{% endcomment %}
+
+{% block title %}{% translate "Book" %} · {{ item.name }} · {{ site.brand_name }}{% endblock %}
+{% block theme_color %}#FFFFFF{% endblock %}
+
+{% block preload %}
+<link rel="preload" href="{% static 'fonts/plus-jakarta-sans-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+{% endblock %}
+
+{% block fonts %}@font-face{font-family:"Jakarta";font-style:normal;font-weight:200 800;font-display:swap;src:url("{% static 'fonts/plus-jakarta-sans-latin.woff2' %}") format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url("{% static 'fonts/instrument-serif-latin.woff2' %}") format("woff2")}{% endblock %}
+
+{% block body %}
+<div class="light{% if is_safari %} safari{% endif %}">
+<header class="top">
+  <a class="back" href="{{ back_url }}"><span class="flip">{% include "icons/arrow.svg" %}</span><span>{% translate "Back" %}</span></a>
+  <span class="top-r">{% include "guest/includes/lang.html" %}<span class="ref">Ref {{ ref_code }}</span></span>
+</header>
+
+<main class="bk">
+  <p class="eyebrow">{% translate "Booking request" %}</p>
+  <h1 class="ptitle">{% translate "Book your experience" %}</h1>
+
+  <div class="bk-sum">
+    {% if item.image %}<img src="{{ item.image_small.url }}" alt="" width="72" height="90" decoding="async">{% endif %}
+    <div>
+      <b>{{ item.name }}</b>
+      <span>{% if experience.duration %}{{ experience.duration }}{% endif %}{% if experience.pickup %}{% if experience.duration %} · {% endif %}{{ experience.pickup }}{% endif %}</span>
+      {% if table %}<strong>{% blocktranslate with price=table.from|money:table.currency %}From {{ price }}{% endblocktranslate %} <small>{% translate "per person" %}</small></strong>
+      {% elif item.price_from %}<strong>{{ item.price_from|money:item.currency }} <small>{% if experience.price_unit %}{{ experience.price_unit }}{% else %}{% translate "per person" %}{% endif %}</small></strong>{% endif %}
+    </div>
+  </div>
+
+  {% if v.err %}<p class="bk-err" role="alert">{% include "icons/shield.svg" %}{% translate "Please fill in the fields marked in red." %}</p>{% endif %}
+
+  <form class="bform bk-form" id="form" method="get" action="{{ action }}" rel="nofollow">
+    <input type="hidden" name="f" value="1">
+
+    <fieldset>
+      <legend><span>1</span>{% translate "Your trip" %}</legend>
+      <label><span>{% translate "Tour or package" %}</span>
+        <select name="t">{% for group, options in groups %}<optgroup label="{{ group }}">{% for value, name in options %}<option value="{{ value }}"{% if value == selected %} selected{% endif %}>{{ name }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
+      <div class="bform-row">
+        <label class="{% if 'date' in errors %}bad{% endif %}"><span>{% translate "Date" %} *</span><input type="date" name="date" min="{{ today }}" value="{{ v.date }}" required></label>
+        {% if table %}<label><span>{% translate "Level" %}</span>
+          <select name="level">{% for lv in table.levels %}<option value="{{ lv.id }}"{% if v.level == lv.id|stringformat:"s" or not v.level and forloop.counter == 2 %} selected{% endif %}>{{ lv.name }}</option>{% endfor %}</select></label>
+        {% else %}<label><span>{% translate "Pickup time" %}</span><input type="time" name="pickup_time" value="{{ v.pickup_time }}"></label>{% endif %}
+      </div>
+      <div class="bform-row">
+        <label class="{% if 'adults' in errors %}bad{% endif %}"><span>{% translate "Adults" %} *</span>
+          <select name="adults" required>{% for n in adult_range %}<option value="{{ n }}"{% if v.adults == n|stringformat:"s" or not v.adults and n == 2 %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+        <label><span>{% translate "Children" %}</span>
+          <select name="children">{% for n in child_range %}<option value="{{ n }}"{% if v.children == n|stringformat:"s" %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+      </div>
+      <label><span>{% translate "Children's ages" %} <i>({% translate "optional" %})</i></span><input type="text" name="ages" maxlength="30" value="{{ v.ages }}" placeholder="{% translate 'e.g. 4, 9' %}"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend><span>2</span>{% translate "About you" %}</legend>
+      <label class="{% if 'name' in errors %}bad{% endif %}"><span>{% translate "Full name" %} *</span><input type="text" name="name" maxlength="60" autocomplete="name" value="{{ v.name }}" placeholder="{% translate 'e.g. Anna Smith' %}" required></label>
+      <div class="bform-row">
+        <label class="{% if 'nationality' in errors %}bad{% endif %}"><span>{% translate "Nationality" %} *</span>
+          <select name="nationality" required><option value="">{% translate "Choose…" %}</option>{% for code, name in countries %}<option value="{{ code }}"{% if v.nationality == code %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+        <label><span>{% translate "If other" %}</span><input type="text" name="nationality_other" maxlength="40" value="{{ v.nationality_other }}" placeholder="{% translate 'Country' %}"></label>
+      </div>
+      <div class="bform-row">
+        <label><span>WhatsApp <i>({% translate "optional" %})</i></span><input type="tel" name="phone" maxlength="20" autocomplete="tel" inputmode="tel" value="{{ v.phone }}" placeholder="+49 …"></label>
+        <label><span>Email <i>({% translate "optional" %})</i></span><input type="email" name="email" maxlength="80" autocomplete="email" value="{{ v.email }}" placeholder="name@mail.com"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span>3</span>{% translate "Pickup" %}</legend>
+      {% if hotel %}<p class="bk-hotel">{% include "icons/check.svg" %}<span>{% translate "Hotel" %}: <b>{{ hotel.name }}</b></span></p>
+      {% else %}<label><span>{% translate "Hotel or accommodation" %}</span><input type="text" name="accommodation" maxlength="60" value="{{ v.accommodation }}" placeholder="{% translate 'e.g. Nungwi Beach Resort' %}"></label>{% endif %}
+      <div class="bform-row">
+        <label><span>{% translate "Room" %} <i>({% translate "optional" %})</i></span><input type="text" name="room" maxlength="20" value="{{ v.room }}" placeholder="{% translate 'e.g. 214' %}"></label>
+        {% if table %}<label><span>{% translate "Pickup time" %}</span><input type="time" name="pickup_time" value="{{ v.pickup_time }}"></label>{% endif %}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><span>4</span>{% translate "Anything else?" %}</legend>
+      <label><span>{% translate "Dietary needs or allergies" %}</span><input type="text" name="dietary" maxlength="80" value="{{ v.dietary }}" placeholder="{% translate 'e.g. vegetarian, no nuts' %}"></label>
+      <label><span>{% translate "Requests or questions" %}</span><textarea name="notes" maxlength="300" rows="3" placeholder="{% translate 'Anything we should know?' %}">{{ v.notes }}</textarea></label>
+    </fieldset>
+
+    <button class="btn-wa" type="submit">{% include "icons/whatsapp.svg" %}{% translate "Send booking on WhatsApp" %}</button>
+    <ul class="bk-trust">
+      <li>{% include "icons/check.svg" %}{% translate "No payment now" %}</li>
+      <li>{% include "icons/check.svg" %}{% translate "We confirm price and pickup on WhatsApp" %}</li>
+      {% if table %}<li>{% include "icons/check.svg" %}{% translate "No payment here · 30% deposit confirms" %}</li>{% else %}<li>{% include "icons/check.svg" %}{% translate "Free cancellation up to 24h before" %}</li>{% endif %}
+    </ul>
+  </form>
+</main>
+
+<footer class="foot">
+  <span>{{ site.brand_name }}</span>
+  <span>Ref {{ ref_code }}{% if hotel %} · {{ hotel.name }}{% endif %}</span>
+</footer>
+</div>
+{% endblock %}

@@ -37,7 +37,7 @@ kadi ya booking inayonata (kompyuta). Safari = beige/kahawia, nyingine = nyeupe 
         {% if table %}<p class="pbig"><small>{% translate "From" %}</small><b>{{ table.from|money:table.currency }}</b><small>{% translate "per person" %}</small></p>
         {% elif item.price_from %}<p class="pbig"><small>{% translate "From" %}</small><b>{{ item.price_from|money:item.currency }}</b><small>{% if experience.price_unit %}{{ experience.price_unit }}{% else %}{% translate "per person" %}{% endif %}</small></p>{% endif %}
         {% if experience.pickup %}<p class="pick">{% include "icons/check.svg" %}{{ experience.pickup }}</p>{% endif %}
-        <a class="btn-wa" href="{% if table %}#book{% else %}{{ book_url }}{% endif %}"{% if not table %} rel="nofollow"{% endif %}>{% include "icons/whatsapp.svg" %}{% translate "Book on WhatsApp" %}</a>
+        <a class="btn-wa" href="{{ book_url }}" rel="nofollow">{% include "icons/whatsapp.svg" %}{% translate "Book on WhatsApp" %}</a>
       </div>
       <p class="lede">{{ story.lede }}</p>
       {% if story.story %}<details class="more-text"><summary>{% translate "Read more" %}</summary>{% for p in story.story %}<p>{{ p }}</p>{% endfor %}</details>{% endif %}

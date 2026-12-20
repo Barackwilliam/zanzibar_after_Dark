@@ -36,15 +36,15 @@ def _facts(pickup: str, price: str = "") -> str:
 # (inahamishwa badala ya kunakiliwa, maelezo yake yanabaki).
 TOURS = [
     dict(slug="mikumi-safari", cat="safari", name="Mikumi Safari by Flight", price=445, duration="10 hours",
-         badge="Best seller", image="mikumi-safari",
+         badge="Best seller", image="mikumi-safari", image_2="mikumi-safari-2",
          summary="Fly from Zanzibar to Mikumi National Park for a game drive among lions, elephants, giraffes and zebras, back the same day.",
          included="Return flights\nPark fees\nLunch\nGuide\nGame drive", facts=_facts("All hotels")),
     dict(slug="mnemba-snorkeling", cat="zanzibar-tours", name="Mnemba Snorkeling + Dolphin", price=50, duration="4 hours",
-         badge="#1 water activity", image="mnemba-snorkeling",
+         badge="#1 water activity", image="mnemba-snorkeling", image_2="mnemba-snorkeling-2",
          summary="Snorkel the coral reef of Mnemba Atoll: crystal-clear turquoise water, tropical fish and, with luck, dolphins.",
          included="Boat\nSnorkeling gear\nFruits\nWater\nGuide\nMarine fee", facts=_facts("Nungwi & Kendwa")),
     dict(slug="stone-town-spice-prison-island", cat="zanzibar-tours", name="Stone Town + Spice + Prison", price=120,
-         duration="7 to 8 hours", badge="Most booked combo", image="stone-town-combo",
+         duration="7 to 8 hours", badge="Most booked combo", image="stone-town-combo", image_2="stone-town-combo-2",
          summary="Old Stone Town, a spice farm and the giant tortoises of Prison Island, all in one day.",
          included="Transport\nGuide\nEntrance fees\nLunch\nBoat", facts=_facts("All hotels")),
     dict(slug="jozani-forest-salaam-cave", cat="zanzibar-tours", name="Jozani + Salaam Cave", price=55, duration="5 hours",
@@ -52,15 +52,15 @@ TOURS = [
          summary="Red colobus monkeys in Jozani Forest, then a swim with turtles in the natural pool of Salaam Cave.",
          included="Transport\nGuide\nEntrance\nSwim with turtles", facts=_facts("All hotels")),
     dict(slug="safari-blue-paradise", cat="zanzibar-tours", name="Safari Blue", price=110, duration="Full day",
-         badge="Classic Zanzibar", image="safari-blue-dhow", old="safari-blue-paradise",
+         badge="Classic Zanzibar", image="safari-blue-dhow", image_2="safari-blue-dhow-2", old="safari-blue-paradise",
          summary="Sail by dhow from Fumba, snorkel coral gardens and feast on a seafood BBQ on a sandbank.",
          included="Dhow\nSnorkeling\nSeafood BBQ\nFruits\nDrinks", facts=_facts("All hotels")),
     dict(slug="sunset-cruise-magic", cat="zanzibar-tours", name="Sunset Dhow Cruise", price=35, duration="2 hours",
-         badge="Romantic", image="sunset-dhow", old="sunset-cruise-magic",
+         badge="Romantic", image="sunset-dhow", image_2="sunset-dhow-2", old="sunset-cruise-magic",
          summary="Watch the sky turn gold from a traditional dhow as the sun sets over the ocean.",
          included="Traditional dhow\nSoda\nSnacks\nSunset views", facts=_facts("Nungwi & Kendwa")),
     dict(slug="quad-bike", cat="zanzibar-tours", name="Quad Bike Adventure", price=110, duration="2.5 hours",
-         badge="Adventure", image="quad-bike",
+         badge="Adventure", image="quad-bike", image_2="quad-bike-2",
          summary="Ride a quad bike along village tracks, farms and the countryside of Zanzibar, with a guide leading the way.",
          included="Quad bike\nHelmet\nGuide\nVillage visit", facts=_facts("Nungwi area")),
     dict(slug="jet-ski-drone-video", cat="zanzibar-tours", name="Jet Ski + Drone Photos", price=90, duration="1 hour",
@@ -76,16 +76,34 @@ TOURS = [
 TEXT_FIELDS = ("name", "duration", "badge", "summary", "included", "facts")
 
 
-def _attach(experience, image: str | None) -> None:
+def _attach(experience, image: str | None, field: str = "image") -> None:
     from django.core.files.base import ContentFile
 
     from apps.core.images import optimize_image_fields
 
+    if field not in {f.name for f in experience._meta.get_fields()}:
+        return  # historical model ya migration ya zamani (kabla ya image_2)
     path = IMAGES / f"{image}.webp" if image else None
     if path and path.exists():
-        experience.image = ContentFile(path.read_bytes(), name=f"{experience.slug}.webp")
-        optimize_image_fields(experience, "image", "image_small")
+        name = experience.slug if field == "image" else f"{experience.slug}-2"
+        setattr(experience, field, ContentFile(path.read_bytes(), name=f"{name}.webp"))
+        optimize_image_fields(experience, field, f"{field}_small")
         experience.image_credit = CLIENT_CREDIT
+
+
+def install_second_photos(Experience) -> int:
+    """Picha ya pili ya kadi ya tour (kwa tours zilizopo bila picha ya pili). Inarudisha idadi."""
+    changed = 0
+    for tour in TOURS:
+        if not tour.get("image_2"):
+            continue
+        experience = Experience.objects.filter(category__slug=tour["cat"], slug=tour["slug"]).first()
+        if experience is None or experience.image_2:
+            continue
+        _attach(experience, tour["image_2"], "image_2")
+        experience.save()
+        changed += 1
+    return changed
 
 
 def install_tours(Category, Experience, with_images: bool = True) -> int:
@@ -118,6 +136,8 @@ def install_tours(Category, Experience, with_images: bool = True) -> int:
             experience = Experience(category=category, slug=tour["slug"], **fields)
         if with_images and tour["image"]:
             _attach(experience, tour["image"])
+        if with_images and tour.get("image_2"):
+            _attach(experience, tour["image_2"], "image_2")
         experience.save()
         changed += 1
     return changed

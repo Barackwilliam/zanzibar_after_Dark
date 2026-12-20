@@ -105,6 +105,11 @@
   .tour-perks { margin: -.35rem 0 1rem; font-size: .84rem; font-weight: 700; color: var(--turq); }
   .tour-im { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3;
     background: radial-gradient(120% 90% at 80% 10%, #7FDCE8, transparent 60%), linear-gradient(150deg, #0A8AA1, #0B4F6C); }
+  /* Picha mbili pembeni kwa pembeni (kama album ya simu) */
+  .tour-im.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: #fff; }
+  .tour.safari .tour-im.duo { background: var(--beige); }
+  .tour-im.duo img:first-child { border-radius: 0 .5rem .5rem 0; }
+  .tour-im.duo img + img { border-radius: .5rem 0 0 .5rem; }
   .tour.safari .tour-im { background: linear-gradient(150deg, #B8864E, #4A2E17); }
   .tour-im img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
   .tour-n { position: absolute; left: .8rem; top: .8rem; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%;

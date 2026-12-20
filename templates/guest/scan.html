@@ -52,12 +52,12 @@ kwa sababu mteja anaonyesha huduma (sio website ya kawaida). Packages kwanza, ki
   <div class="grid tours">
     {% for t in tours %}{% url 'guest:detail-experience' token t.category_slug t.slug as more %}
     <article class="tour{% if t.is_safari %} safari{% endif %}">
-      <a class="tour-im" href="{{ more }}">{% if t.image %}<img src="{{ t.image_small.url }}" alt="{{ t.name }}" loading="{% if forloop.counter < 3 %}eager{% else %}lazy{% endif %}" decoding="async">{% endif %}<span class="tour-n">{{ forloop.counter }}</span>{% if t.badge %}<span class="ribbon">{{ t.badge }}</span>{% endif %}</a>
+      <a class="tour-im{% if t.image and t.image_2 %} duo{% endif %}" href="{{ more }}">{% if t.image %}<img src="{{ t.image_small.url }}" alt="{{ t.name }}" loading="{% if forloop.counter < 3 %}eager{% else %}lazy{% endif %}" decoding="async">{% if t.image_2 %}<img src="{{ t.image_2_small.url }}" alt="" loading="{% if forloop.counter < 3 %}eager{% else %}lazy{% endif %}" decoding="async">{% endif %}{% endif %}<span class="tour-n">{{ forloop.counter }}</span>{% if t.badge %}<span class="ribbon">{{ t.badge }}</span>{% endif %}</a>
       <div class="tour-tx">
         <h3><a href="{{ more }}">{{ t.name }}</a></h3>
         <p class="tour-price"><b>{{ t.price_from|money:t.currency }}</b><small>{% if t.price_unit %}{{ t.price_unit }}{% else %}{% translate "per person" %}{% endif %}</small></p>
         <p class="tour-meta">{% if t.duration %}<span>{% include "icons/clock.svg" %}{{ t.duration }}</span>{% endif %}<span>{% include "icons/check.svg" %}{% if t.pickup %}{{ t.pickup }}{% else %}{% translate "Pickup included" %}{% endif %}</span></p>
-        <a class="btn-wa" href="{% url 'guest:book-experience' token t.category_slug t.slug %}" rel="nofollow">{% include "icons/whatsapp.svg" %}{% translate "Book on WhatsApp" %}</a>
+        <a class="btn-wa" href="{% url 'guest:booking-form-experience' token t.category_slug t.slug %}" rel="nofollow">{% include "icons/whatsapp.svg" %}{% translate "Book on WhatsApp" %}</a>
       </div>
     </article>
     {% endfor %}

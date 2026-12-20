@@ -12,6 +12,10 @@ urlpatterns = [
     # Link ya QR: HAIBADILIKI KAMWE (QR zilizochapishwa zinategemea hii).
     path("h/<str:token>", views.hotel_page, name="hotel"),
     # Kurasa za maelezo ya kila huduma (hazihesabu scan; Book bado inabeba Ref ya hoteli).
+    # Fomu ya booking (kabla ya kurasa za maelezo ili "book" isichukuliwe kama slug ya huduma).
+    path("h/<str:token>/<slug:category_slug>/book/", views.booking_form, name="booking-form-category"),
+    path("h/<str:token>/<slug:category_slug>/<slug:experience_slug>/book/", views.booking_form,
+         name="booking-form-experience"),
     path("h/<str:token>/<slug:category_slug>/", views.detail, name="detail-category"),
     path("h/<str:token>/<slug:category_slug>/<slug:experience_slug>/", views.detail, name="detail-experience"),
     path("h/<str:token>/<slug:category_slug>/<slug:experience_slug>/route/", views.route, name="route"),

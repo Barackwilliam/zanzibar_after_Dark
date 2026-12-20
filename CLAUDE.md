@@ -63,6 +63,7 @@ apps/bookings/   # Booking iliyothibitishwa + gawio (asilimia inanakiliwa wakati
 apps/guest/      # kurasa za wageni: / = ukurasa wa services (umma), /admin = redirect kwenda /portal/ (dashboard), /h/<token> (scan; /h/direct = bila hoteli), /h/<token>/<kundi>/[<huduma>/] (maelezo), /go/<token>/<kundi>/<huduma>/ (click -> WhatsApp)
 apps/guest/routes.py  # live route: maeneo (lon/lat), njia ya kila siku, km za makadirio, link za Google Maps
 apps/guest/stories.py # maudhui ya MWANZO ya kurasa za huduma (seed/migration), kusoma fields (story_for)
+apps/guest/booking.py # fomu ya booking: mataifa, uthibitisho (parse_booking), mistari ya ujumbe; content.booking_message = template ya WhatsApp
 apps/guest/i18n.py    # lugha ya mgeni (?lang > cookie zad_lang > simu > en) + switcher; apps/catalog/translation.py = localize + tafsiri za mwanzo (content_i18n/<lang>.json)
 locale/          # .po/.mo za maneno ya mfumo (de/it/fr/es/ru); .mo ziko kwenye git
 apps/catalog/management/commands/seed_demo.py  # maudhui ya mwanzo (huduma 8 za mteja) + hoteli 3 za mfano
@@ -161,7 +162,8 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (ambayo haiko kwenye git).
 - Kadi za packages ni "Day by day": picha yenye jina, kisanduku cha ramani ndogo + "View live route", ratiba ya siku (kichwa, maelezo, Night) kutoka `itinerary`, From + Book. Mmiliki alichagua design hii kati ya 6.
 - Live route (`/h/<token>/<kundi>/<huduma>/route/`): msingi ni picha moja ya WebP (~66KB) ya miinuko halisi (Mapzen Terrain Tiles, AWS Open Data; credit iko chini ya ramani) yenye hillshade, maziwa na Kilimanjaro, ndani ya fremu ya atlas (mraba; mstari wa dhahabu, dira, kipimo cha km, gridi ya lon/lat, cartouche) kwa sababu mmiliki alitaka iwe premium; njia ni SVG (sio Google/GPS), alama na majina ni HTML kwa asilimia (ukubwa sawa simu/kompyuta); njia inajichora kwa CSS, gari linaendesha kwa SVG animateMotion, kuchagua siku = radio + :checked; hakuna JS wala huduma ya nje, kwa sababu ya lengo la <1s. Google Maps inafunguka kwa kubonyeza tu (siku moja au safari nzima). Njia inaandikwa na mteja kwenye `Experience.route` (mstari kwa siku, "Arusha > Tarangire > Karatu"); km ni makadirio (mstari ulionyooka x1.3).
 - Ngazi zinaitwa Budget / Middle / Luxury (brochure mpya); bei zimethibitishwa na mteja na zinaonekana kwa mgeni (Flow V3 ilisema "no prices", mmiliki ameamua bei zionekane).
-- Booking ya package: fomu ya GET (ngazi, watu, tarehe) kwenda /go/; server inathibitisha na kuongeza mistari Level/People/Start date kwenye ujumbe wa WhatsApp. Hakuna JS.
+- Booking: kila kitufe cha Book (tours, packages, huduma, kurasa za maelezo) kinafungua FOMU (`/h/<token>/<kundi>/[<huduma>/]book/`, bila JS, haiwekwi cache) yenye sehemu 4: safari (tour/package ya kuchagua, tarehe*, ngazi kwa package au muda wa pickup, watu wazima*, watoto + umri), mgeni (jina*, taifa* + "Other", WhatsApp, email), pickup (hoteli kutoka QR au kuandika, chumba), maombi (chakula, maswali). Inatumwa GET kwenda `/go/<token>/?f=1&t=kundi/huduma`; server inathibitisha (`parse_booking`), sehemu ya lazima ikikosekana mgeni anarudishwa kwenye fomu (`err`, majibu yamebaki) na click haihesabiwi. Hakuna kinachohifadhiwa kwenye DB. Ujumbe wa WhatsApp (`booking_message`, Kiingereza) una kichwa "NEW BOOKING REQUEST", safari, bei + "Estimated total" (tour: price_from x watu wazima, watoto = "price confirmed on WhatsApp"; package: bei ya jedwali ya ngazi/watu), mgeni, pickup, maombi, Ref + lugha. Kwa sababu mmiliki alitaka fomu ya kitaalamu yenye taarifa zote za msingi za watalii. Kitufe cha WhatsApp cha juu (maswali) bado kinaenda WhatsApp moja kwa moja.
+- Kadi ya tour ina picha MBILI pembeni kwa pembeni (`Experience.image_2`, migration 0010 inaweka picha za pili za mteja), kama mfano wa mmiliki; bila picha ya pili = picha moja pana.
 - Migrations 0005/0006 zinaweka packages, njia, majina mapya ya ngazi, ratiba na masharti kwenye DB iliyopo, lakini zinabadilisha maandishi tu kama bado ni ya seed ya zamani (haziharibu ya mteja).
 - Picha: za mteja kwanza (hero, tours 8 kati ya 9, excursions zote 8, kundi la Excursions, Place to Eat; `CLIENT_PHOTOS` kwenye seed; Jozani+Salaam haina picha kwa ombi la mmiliki, kadi inaonyesha rangi ya turquoise), zilizobaki (Safari, Mountain Climbing, Bus Tickets, Culture Tourism, Transfers, Curio Shops) ni Unsplash/Pexels (leseni huru) hadi mteja atume zake.
 - Hoteli zote zinaanza na theme moja, lakini kila hoteli inaweza kupewa theme yake baadaye.
@@ -180,7 +182,7 @@ Imekamilika:
 - Kurasa za mgeni: `/` = services, ukurasa wa QR wa kadi tu, packages 5 (bei 75, ngazi 3, Day by day, live route ya atlas), kurasa 16 za maelezo; simu + kompyuta zimekaguliwa kwa screenshots.
 - Portal kamili (premium, simu kwanza): dashboard, hoteli + QR (poster A4/A6, ZIP kwa maandalizi + cache), huduma + gridi ya bei, muonekano, bookings + gawio, ripoti PDF/Excel, loading kwenye kila kitufe; `/admin` = dashboard.
 - Lugha 6 kwa kurasa za mgeni (maneno ya mfumo + maudhui yote + sehemu za tafsiri kwenye portal); imekaguliwa 320/390 kwa kila lugha.
-- Marekebisho ya mteja: Top tours 9 (kadi moja, picha za mteja), rangi rasmi, bei juu bila upau unaoelea kwenye ukurasa wa maelezo. Tests 73 zinapita.
+- Marekebisho ya mteja: Top tours 9 (kadi moja, picha za mteja), rangi rasmi, bei juu bila upau unaoelea kwenye ukurasa wa maelezo; picha mbili kwa kila tour; fomu ya booking + ujumbe wa kitaalamu wa WhatsApp. Tests 79 zinapita.
 
 Inaendelea:
 - Hakuna.
@@ -194,9 +196,9 @@ Inaendelea:
 2. Kuweka `PUBLIC_BASE_URL=https://zanzibarafterdark.com` kwenye Render (Environment), bila hiyo QR zinatumia link ya onrender.com; kisha kupakua QR upya KABLA ya kuchapisha.
 3. Kilimanjaro: njia 4 (Marangu 5, Machame 6, Lemosho 7, Rongai 7) zenye ratiba, tips/crew, malipo kwa hatua 3 ($300 deposit) na ramani ya mlima (camps + urefu; mmiliki amekubali). Bei za Kili hazijatumwa (mfano mmoja tu: Lemosho watu 2 $1,905): zinahitajika kutoka kwa mteja.
    Flow V3 ya mteja (programs 8 juu, ukurasa wa excursions 20, fomu yenye hoteli/chumba, USD/EUR, malipo ya kadi, CRM) haijaamuliwa: muulize mmiliki kipi kifanyike.
-4. Kutoka kwa mteja: picha ya Jozani + Salaam Cave na ya Jet Ski kubwa zaidi (ya sasa 402px), picha halisi za safari 5 (za sasa ni za muda), athibitishe bei/ratiba kwenye portal; orodha ya hoteli 20 (jina, eneo, asilimia ya gawio), picha halisi zilizobaki (kama files, upande mrefu >=1600px; za sasa nyingi ni 570-900px tu, hasa Prison Island), bei (hiari) na maoni halisi ya wateja.
+4. Kutoka kwa mteja: picha (2) ya Jozani + Salaam Cave, picha ya pili ya Jet Ski na Kite, Jet Ski kubwa zaidi (ya sasa 402px), picha halisi za safari 5 (za sasa ni za muda), athibitishe bei/ratiba kwenye portal; orodha ya hoteli 20 (jina, eneo, asilimia ya gawio), picha halisi zilizobaki (kama files, upande mrefu >=1600px; za sasa nyingi ni 570-900px tu, hasa Prison Island), bei (hiari) na maoni halisi ya wateja.
 5. Mteja apitie maneno ya kurasa za huduma kwenye portal (Services > huduma > Guest detail page), hasa "Usually included", na tafsiri (sehemu "Translations"; mzungumzaji wa kila lugha akiwezekana).
 6. Kupunguza uzito wa simu: picha ndogo (thumbnail ~200px) kwa duara/orodha; inahitaji field mpya kwenye Category (ruhusa ya schema kwanza).
 7. Hiari (haijaamuliwa kama ni ya ziada): link ya siri ya ripoti kwa kila hoteli.
 
-Ilisasishwa mwisho: 2026-12-19 (Top tours 9 + rangi rasmi)
+Ilisasishwa mwisho: 2026-12-20 (fomu ya booking + picha mbili)

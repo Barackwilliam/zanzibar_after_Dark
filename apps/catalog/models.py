@@ -80,6 +80,9 @@ class Experience(DetailPage):
     image = models.ImageField(upload_to="experiences/", blank=True)
     image_small = models.ImageField(upload_to="experiences/", blank=True, editable=False)
     image_credit = models.CharField(max_length=160, blank=True)
+    image_2 = models.ImageField("Second photo", upload_to="experiences/", blank=True,
+                                help_text="Optional. Shown next to the main photo on the tour card.")
+    image_2_small = models.ImageField(upload_to="experiences/", blank=True, editable=False)
     sort_order = models.PositiveSmallIntegerField(default=0)
     is_active = models.BooleanField(default=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -97,6 +100,9 @@ class Experience(DetailPage):
         if not self.slug:
             self.slug = slugify(self.name)[:110]
         optimize_image_fields(self, "image", "image_small")
+        optimize_image_fields(self, "image_2", "image_2_small")
+        if not self.image_2:
+            self.image_2_small = ""
         super().save(*args, **kwargs)
         bump_content_version()
 
