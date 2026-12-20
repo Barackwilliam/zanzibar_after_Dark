@@ -24,7 +24,10 @@ kwa sababu mteja anaonyesha huduma (sio website ya kawaida). Packages kwanza, ki
   <div class="top-r">{% include "guest/includes/lang.html" %}<span class="ref"><i>Ref </i>{{ ref_code }}</span><a class="wa" href="{% url 'guest:book-general' token %}" rel="nofollow" aria-label="{% translate 'Chat with us on WhatsApp' %}">{% include "icons/whatsapp.svg" %}</a></div>
 </header>
 
-<section class="hello" aria-label="{% translate 'Welcome' %}">
+<section class="hello{% if slides|length > 1 %} has-bg{% endif %}" aria-label="{% translate 'Welcome' %}">
+  {% if slides|length > 1 %}<div class="hello-bg" aria-hidden="true">{% for t in slides %}
+    <figure style="--i:{{ forloop.counter0 }}"><picture><source media="(min-width: 40rem)" srcset="{{ t.image.url }}"><img src="{{ t.image_small.url }}" alt="" decoding="async"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}></picture><figcaption>{{ t.name }}</figcaption></figure>{% endfor %}
+  </div>{% endif %}
   <p class="hello-k">{% include "icons/sparkle.svg" %}{{ site.brand_name }}</p>
   <h1>{% blocktranslate %}Your safari &amp; island <em>concierge</em>{% endblocktranslate %}</h1>
   <ol class="steps">

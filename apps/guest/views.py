@@ -108,6 +108,8 @@ def _render_page(request, hotel, lang="en") -> str:
                 "ref_code": hotel.ref_code if hotel else DIRECT_REF,
                 "tours": tours,
                 "tours_category": tours_category,
+                # Picha 5 zinazobadilika nyuma ya kadi ya karibu (CSS tu): tours zenye picha, kwa mpangilio wa mteja.
+                "slides": [t for t in tours if t.image][:5],
                 "packages": packages,
                 "package_category": next((c for c in categories if c.slug == "safari"), None)
                                     or (package_categories[0] if package_categories else None),
