@@ -67,8 +67,8 @@ kwa sababu mteja anaonyesha huduma (sio website ya kawaida). Packages kwanza, ki
 
 {% if packages %}
 <section class="sec safari-band" id="{{ package_category.slug|default:'packages' }}" aria-labelledby="h-pkg">
-  <div class="sh"><h2 id="h-pkg">{% if package_category.headline %}{{ package_category.headline }}{% else %}{% translate "Safari packages" %}{% endif %}</h2><span>{% blocktranslate count n=packages|length %}{{ n }} safari · per person{% plural %}{{ n }} safaris · per person{% endblocktranslate %}<b class="swipe"> · {% translate "swipe →" %}</b></span></div>
-  <div class="grid rail">
+  <div class="sh"><h2 id="h-pkg">{% if package_category.headline %}{{ package_category.headline }}{% else %}{% translate "Safari packages" %}{% endif %}</h2><span>{% blocktranslate count n=packages|length %}{{ n }} safari · per person{% plural %}{{ n }} safaris · per person{% endblocktranslate %}</span></div>
+  <div class="grid">
     {% for p in packages %}
     <article class="pkg">
       <a class="pkg-im dd-im" href="{% url 'guest:detail-experience' token p.category_slug p.slug %}">
