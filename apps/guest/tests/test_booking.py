@@ -38,7 +38,11 @@ class BookingFormTests(TestCase):
         for text in ['name="nationality"', 'name="adults"', 'name="children"', 'name="date"', "Coral Bay",
                      'value="zanzibar-tours/mnemba-snorkeling" selected', f'action="/go/{token}/"']:
             self.assertContains(page, text)
-        self.assertEqual(page["Cache-Control"], "private, no-store")
+        self.assertEqual(page["Cache-Control"], "private, max-age=0")  # prefetch ya browser inaruhusiwa
+        self.assertContains(page, 'class="sheet"')
+        self.assertNotContains(page, "speculationrules")
+        self.assertContains(self.client.get(f"/h/{token}"), "speculationrules")
+        self.assertEqual(self.client.get(form_url + "?err=name&name=x")["Cache-Control"], "private, no-store")
 
     def test_missing_required_fields_go_back_to_the_form_with_answers(self):
         r = self.client.get(f"/go/{self.hotel.qr_token}/", {"f": "1", "t": "zanzibar-tours/quad-bike", "adults": "3",

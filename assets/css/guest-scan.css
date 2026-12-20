@@ -7,6 +7,10 @@
 @import "./_route-map.css";
 @import "./_lang.css";
 
+/* Mpito laini kati ya kurasa (bila JS) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+
 @layer base {
   :root { --top-h: 3.9rem; --gold: #C9A24E; --turq: #0A8AA1; --brown: #4A2E17; --beige: #F4EBDA; --price: #D9480F; --green: #1A9E50; }
   html { scroll-behavior: smooth; scroll-padding-top: calc(8.2rem + env(safe-area-inset-top)); -webkit-text-size-adjust: 100%; }
