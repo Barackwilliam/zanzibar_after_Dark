@@ -48,7 +48,7 @@ TOURS = [
          summary="Old Stone Town, a spice farm and the giant tortoises of Prison Island, all in one day.",
          included="Transport\nGuide\nEntrance fees\nLunch\nBoat", facts=_facts("All hotels")),
     dict(slug="jozani-forest-salaam-cave", cat="zanzibar-tours", name="Jozani + Salaam Cave", price=55, duration="5 hours",
-         badge="Family favourite", image=None,
+         badge="Family favourite", image="jozani-colobus", image_2="jozani-colobus-2",
          summary="Red colobus monkeys in Jozani Forest, then a swim with turtles in the natural pool of Salaam Cave.",
          included="Transport\nGuide\nEntrance\nSwim with turtles", facts=_facts("All hotels")),
     dict(slug="safari-blue-paradise", cat="zanzibar-tours", name="Safari Blue", price=110, duration="Full day",
@@ -92,17 +92,20 @@ def _attach(experience, image: str | None, field: str = "image") -> None:
 
 
 def install_second_photos(Experience) -> int:
-    """Picha ya pili ya kadi ya tour (kwa tours zilizopo bila picha ya pili). Inarudisha idadi."""
+    """Picha za tours zilizopo: kuu (kama haina) na ya pili (kama haina). Hazigusi picha za mteja."""
     changed = 0
     for tour in TOURS:
-        if not tour.get("image_2"):
-            continue
         experience = Experience.objects.filter(category__slug=tour["cat"], slug=tour["slug"]).first()
-        if experience is None or experience.image_2:
+        if experience is None:
             continue
-        _attach(experience, tour["image_2"], "image_2")
-        experience.save()
-        changed += 1
+        before = (bool(experience.image), bool(getattr(experience, "image_2", None)))
+        if tour["image"] and not experience.image:
+            _attach(experience, tour["image"])
+        if tour.get("image_2") and not getattr(experience, "image_2", None):
+            _attach(experience, tour["image_2"], "image_2")
+        if (bool(experience.image), bool(getattr(experience, "image_2", None))) != before:
+            experience.save()
+            changed += 1
     return changed
 
 
